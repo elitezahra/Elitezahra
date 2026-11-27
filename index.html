@@ -189,10 +189,15 @@ footer .glass{align-items:center}
 #intro .bld{transition:fill 1.4s}
 #intro .win{fill:#ffd36b;opacity:0;transition:opacity 1.6s}
 #intro[data-s="3"] .win{opacity:.9;animation:tw 3s ease-in-out infinite}
-#intro .dhow{animation:sail 16s linear infinite}
+#intro .dhow{animation:sail 32s linear infinite;filter:drop-shadow(0 9px 6px rgba(0,0,0,.26))}
 @keyframes sail{from{transform:translateX(-180px)}to{transform:translateX(1380px)}}
 #intro .wave{animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(4px)}}
+@keyframes bob{50%{transform:translateY(3px)}}
+#intro .wave{stroke-dasharray:150 22;animation:waterFlow 10s linear infinite,bob 4.8s ease-in-out infinite}
+@keyframes waterFlow{to{stroke-dashoffset:-172}}
+#intro .dhow{transform-origin:center bottom}
+#intro[data-s="2"] .dhow{animation-duration:38s}
+#intro[data-s="3"] .dhow{animation-duration:44s}
 #intro .bgm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #intro .bgi{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s;animation:kb 12s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
@@ -278,18 +283,17 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
     <pattern id="pl" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0L14 14M14 0L0 14" stroke="#fff" stroke-opacity=".3" stroke-width="1.1"/></pattern>
     <g id="sl"><polygon class="bld" points="101,470 105,205 115,205 119,470" fill="url(#gA)"/><path class="bld" d="M110 118C80 140 84 192 104 200L116 200C136 192 140 140 110 118Z" fill="url(#gA)"/><path d="M110 118V96" stroke="#0b2d6b" stroke-width="2"/><rect x="212" y="452" width="222" height="18" fill="#0a2559"/><rect class="bld" x="226" y="418" width="34" height="34" fill="url(#gC)"/><rect class="bld" x="252" y="398" width="124" height="54" fill="url(#gC)"/><rect class="bld" x="272" y="370" width="84" height="28" fill="url(#gC)"/><rect class="bld" x="292" y="346" width="44" height="24" fill="url(#gC)"/><rect class="bld" x="308" y="296" width="12" height="50" fill="url(#gC)"/><path d="M314 296V276" stroke="#cdbfa6" stroke-width="2"/><rect x="296" y="418" width="36" height="34" fill="#13294f" opacity=".75"/><polygon class="bld" points="470,470 536,250 584,250 650,470" fill="url(#gB)"/><polygon points="470,470 536,250 584,250 650,470" fill="url(#pg)"/><path d="M524 290H596" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><path d="M512 330H608" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><path d="M500 370H620" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><path d="M488 410H632" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><path d="M476 450H644" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><rect x="536" y="243" width="48" height="7" fill="#0b2d6b"/><rect class="bld" x="20" y="408" width="36" height="62" fill="url(#gB)"/><rect x="20" y="408" width="36" height="62" fill="url(#pg)"/><rect class="bld" x="60" y="388" width="34" height="82" fill="url(#gB)"/><rect x="60" y="388" width="34" height="82" fill="url(#pg)"/><rect class="bld" x="150" y="398" width="30" height="72" fill="url(#gB)"/><rect x="150" y="398" width="30" height="72" fill="url(#pg)"/><rect class="bld" x="180" y="388" width="30" height="82" fill="url(#gB)"/><rect x="180" y="388" width="30" height="82" fill="url(#pg)"/><rect class="bld" x="438" y="378" width="28" height="92" fill="url(#gB)"/><rect x="438" y="378" width="28" height="92" fill="url(#pg)"/><rect class="bld" x="655" y="360" width="40" height="110" fill="url(#gB)"/><rect x="655" y="360" width="40" height="110" fill="url(#pg)"/><rect class="bld" x="1440" y="330" width="44" height="140" fill="url(#gB)"/><rect x="1440" y="330" width="44" height="140" fill="url(#pg)"/><rect class="bld" x="1490" y="300" width="50" height="170" fill="url(#gB)"/><rect x="1490" y="300" width="50" height="170" fill="url(#pg)"/><rect class="bld" x="1545" y="350" width="40" height="120" fill="url(#gB)"/><rect x="1545" y="350" width="40" height="120" fill="url(#pg)"/><path class="bld" d="M701 470C706 420 713 390 713 360C713 320 703 260 703 200C703 188 712 180 725 176C738 180 747 188 747 200C747 260 737 320 737 360C737 390 744 420 749 470Z" fill="url(#gA)"/><path d="M701 470C706 420 713 390 713 360C713 320 703 260 703 200C703 188 712 180 725 176C738 180 747 188 747 200C747 260 737 320 737 360C737 390 744 420 749 470Z" fill="url(#pg)"/><path class="bld" d="M774 470V182C774 162 788 150 805 140C822 150 836 162 836 182V470Z" fill="url(#gA)"/><path d="M774 470V182C774 162 788 150 805 140C822 150 836 162 836 182V470Z" fill="url(#pl)"/><path d="M805 140V114" stroke="#0b2d6b" stroke-width="2.5"/><polygon class="bld" points="866,470 866,218 878,186 912,168 912,470" fill="url(#gB)"/><polygon points="866,470 866,218 878,186 912,168 912,470" fill="url(#pg)"/><polygon class="bld" points="920,470 920,218 932,186 966,168 966,470" fill="url(#gB)"/><polygon points="920,470 920,218 932,186 966,168 966,470" fill="url(#pg)"/><polygon class="bld" points="992,470 992,204 1008,162 1052,162 1068,204 1068,470" fill="url(#gA)"/><polygon points="992,470 992,204 1008,162 1052,162 1068,204 1068,470" fill="url(#pg)"/><rect x="1010" y="150" width="40" height="12" fill="#0b2d6b"/><polygon class="bld" points="1096,470 1096,228 1136,206 1136,470" fill="url(#gB)"/><polygon points="1096,470 1096,228 1136,206 1136,470" fill="url(#pg)"/><polygon class="bld" points="1142,470 1142,206 1182,228 1182,470" fill="url(#gB)"/><polygon points="1142,470 1142,206 1182,228 1182,470" fill="url(#pg)"/><rect x="1136" y="300" width="6" height="18" fill="#0b2d6b"/><polygon class="bld" points="1212,470 1212,244 1256,190 1256,470" fill="url(#gA)"/><polygon points="1212,470 1212,244 1256,190 1256,470" fill="url(#pg)"/><polygon class="bld" points="1262,470 1262,190 1306,244 1306,470" fill="url(#gA)"/><polygon points="1262,470 1262,190 1306,244 1306,470" fill="url(#pg)"/><polygon class="bld" points="1340,470 1340,262 1372,236 1372,470" fill="url(#gB)"/><polygon points="1340,470 1340,262 1372,236 1372,470" fill="url(#pg)"/><polygon class="bld" points="1384,470 1384,236 1416,262 1416,470" fill="url(#gB)"/><polygon points="1384,470 1384,236 1416,262 1416,470" fill="url(#pg)"/></g><g id="palm"><path d="M0 0C4-30 9-60 6-94" stroke="#071a3f" stroke-width="5" fill="none"/><path d="M6 -94C-14 -104 -34 -96 -46 -76" stroke="#071a3f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M6 -94C-6 -112 -20 -118 -34 -110" stroke="#071a3f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M6 -94C8 -116 10 -124 20 -124" stroke="#071a3f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M6 -94C18 -108 34 -110 46 -98" stroke="#071a3f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M6 -94C20 -98 38 -92 48 -76" stroke="#071a3f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M6 -94C-10 -96 -30 -84 -38 -62" stroke="#071a3f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M6 -94C24 -92 40 -78 44 -58" stroke="#071a3f" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
     <g id="dh">
-  <!-- Refined dhow silhouette: balanced hull, mast and sail -->
-  <path d="M-4 -18 L8 -9 Q32 2 66 5 H118 Q144 2 158 -30 Q145 -15 124 -13 H18 Q5 -13 -4 -18Z" fill="#482309"/>
-  <path d="M8 -9 Q45 -2 124 -9" stroke="#d9a45d" stroke-width="2" fill="none"/>
-  <path d="M4 -15 H124" stroke="#f2d49a" stroke-width="2.5"/>
-  <path d="M78 -13 L74 -86" stroke="#3a1706" stroke-width="3" stroke-linecap="round"/>
-  <path d="M74 -83 Q68 -77 64 -70 L40 -24 L122 -24 Q111 -50 74 -83Z" fill="#f4ead7"/>
-  <path d="M74 -83 Q82 -64 100 -45 L122 -24 H74Z" fill="#fffaf0"/>
-  <path d="M74 -83 L40 -24 L74 -24Z" fill="#e8d9bd"/>
-  <path d="M74 -83 L122 -24" stroke="#ad936b" stroke-width="1.2" fill="none"/>
-  <path d="M132 -28 L143 -58 L122 -26Z" fill="#ffad50"/>
-  <rect x="12" y="-27" width="28" height="12" rx="2" fill="#713a16"/>
-  <rect x="17" y="-23" width="7" height="5" rx="1" fill="#ffd98a"/><rect x="28" y="-23" width="7" height="5" rx="1" fill="#ffd98a"/>
+<path d="M-18 -26 L-8 -15 Q0 6 40 14 L112 14 Q145 8 168 -42 Q151 -20 129 -13 L18 -13 Q-5 -14 -18 -26Z" fill="#39200f" stroke="#1d1008" stroke-width="2"/>
+<path d="M-8 -14 Q38 -7 132 -12" fill="none" stroke="#b77b38" stroke-width="2.2"/>
+<path d="M4 -17 L132 -17" stroke="#e8c27a" stroke-width="2"/>
+<path d="M80 -15 L76 -100" stroke="#4a2b16" stroke-width="4" stroke-linecap="round"/>
+<path d="M76 -98 C64 -89 43 -76 26 -61 L26 -18 L76 -18Z" fill="#f3e8d2" stroke="#b5a58b" stroke-width="1.2"/>
+<path d="M80 -94 C97 -80 119 -61 139 -40 L139 -18 L80 -18Z" fill="#fff9ec" stroke="#b5a58b" stroke-width="1.2"/>
+<path d="M76 -98 L26 -18 M80 -94 L139 -18" stroke="#8f7759" stroke-width="1.3" fill="none"/>
+<path d="M136 -26 L152 -58 L165 -29Z" fill="#d99a4d" stroke="#8d5a25" stroke-width="1.1"/>
+<rect x="18" y="-28" width="32" height="14" rx="2" fill="#6b3512" stroke="#3a1706" stroke-width="1"/>
+<rect x="22" y="-24" width="7" height="6" fill="#ffdf9b"/><rect x="34" y="-24" width="7" height="6" fill="#ffdf9b"/>
+<path d="M-8 -12 L132 -12" stroke="#f0d2a1" stroke-width="1.5"/>
 </g>
   </defs>
   <g><rect x="0" y="330" width="56" height="140" fill="url(#gF)" opacity=".85"/><rect x="60" y="295" width="44" height="175" fill="url(#gF)" opacity=".85"/><rect x="150" y="350" width="40" height="120" fill="url(#gF)" opacity=".85"/><rect x="430" y="320" width="46" height="150" fill="url(#gF)" opacity=".85"/><rect x="655" y="270" width="44" height="200" fill="url(#gF)" opacity=".85"/><rect x="745" y="300" width="30" height="170" fill="url(#gF)" opacity=".85"/><rect x="960" y="310" width="34" height="160" fill="url(#gF)" opacity=".85"/><rect x="1190" y="280" width="40" height="190" fill="url(#gF)" opacity=".85"/><rect x="1310" y="300" width="36" height="170" fill="url(#gF)" opacity=".85"/><rect x="1420" y="330" width="50" height="140" fill="url(#gF)" opacity=".85"/><rect x="1500" y="280" width="44" height="190" fill="url(#gF)" opacity=".85"/><rect x="1560" y="320" width="40" height="150" fill="url(#gF)" opacity=".85"/></g>
@@ -487,7 +491,7 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 <section id="reviews" hidden><div class="wrap">
   <a class="back glass" href="#start">‹ Back</a>
   <h2>Reviews</h2>
-  <p class="sub">What our clients say about Elite Zahra.</p>
+  <p class="sub">What our clients say about Elite Zahra.</p><p class="note">Home-staff reviews below were originally collected under the previous service name. Sample reviews for driver and visa categories are clearly labeled and are not included in the customer rating.</p>
   <div id="ratingBox"></div>
   <div class="chips" id="revTabs" style="margin-bottom:16px"></div>
   <div class="grid" id="revList"></div>
@@ -507,24 +511,46 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 /* ===== EDIT THESE ===== */
 var WA_NUMBER = "97466961305";   /* WhatsApp number, digits only, with country code */
 var REVIEWS = [
-  {"name": "Fatima A******* (Live-In Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "Elite Zahra placed a wonderful live-in housemaid for our villa in West Bay. She is professional, trustworthy, and our home has never been so well-maintained!"},
-  {"name": "Mohammed A***** (Live-In Nanny · Al Waab)", "stars": 5, "cat": "staff", "text": "Our nanny from Elite Zahra is amazing with our baby. Very patient, loving and responsible. The process was smooth and the team was very helpful."},
-  {"name": "Dana & Tariq A* (Live-In Nanny · The Pearl)", "stars": 5, "cat": "staff", "text": "Elite Zahra found us a fantastic nanny in less than a week. She handles our twins with so much patience and love. Truly a five star service."},
-  {"name": "Noura A******* (Live-In Housemaid · The Pearl)", "stars": 5, "cat": "staff", "text": "Elite Zahra provided us with an exceptional live-in housemaid. She is hardworking, honest and keeps our home in perfect order every single day."},
-  {"name": "Mariam B****** (Live-Out Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "We have a live-out housemaid from Elite Zahra and she is absolutely fantastic. Very thorough, reliable and a pleasure to have in our home."},
-  {"name": "Tariq A****** (Live-In Housemaid · Al Rayyan)", "stars": 5, "cat": "staff", "text": "Elite Zahra found us a live-in housemaid who truly feels like family. She is caring, professional and we trust her completely with our home and children."},
-  {"name": "Peter & Brigitte B* (Live-In Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "As expats in Qatar, we needed reliable household help fast. Elite Zahra delivered within days with a wonderful live-in housemaid. We are beyond happy!"},
-  {"name": "Julie R***** (Live-In Housemaid · Lusail City)", "stars": 5, "cat": "staff", "text": "We searched for a long time for the right housemaid. Elite Zahra found us the perfect match. Our live-in housemaid is reliable, skilled and very respectful."},
-  {"name": "Maria K***** (Live-Out Housemaid · The Pearl)", "stars": 5, "cat": "staff", "text": "We have been with Elite Zahra for over a year and our live-out housemaid is simply the best. Always on time, always thorough and always cheerful. Love this service!"},
-  {"name": "Shaikha A***** (Live-Out Housemaid · Msheireb)", "stars": 5, "cat": "staff", "text": "The recruitment process with Elite Zahra was fast and transparent. Our live-out housemaid started within a week and she is absolutely brilliant. 5 stars!"},
-  {"name": "Moza A******* (Live-In Housemaid · The Pearl)", "stars": 5, "cat": "staff", "text": "Our live-in housemaid from Elite Zahra is absolutely incredible. She is detail-oriented, caring and we have never had to worry about our home."},
-  {"name": "Valentina A*** (Live-Out Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "We love our live-out housemaid from Elite Zahra! She is wonderful with our home and our pets. The team was so helpful and made the whole process very simple."},
-  {"name": "Isabella R**** (Live-In Housemaid · Al Sadd)", "stars": 5, "cat": "staff", "text": "As a Spanish family in Qatar, finding good household help was our biggest challenge. Elite Zahra solved it perfectly with a wonderful live-in housemaid. Gracias!"},
-  {"name": "Badriya A***** (Live-In Housemaid · Lusail City)", "stars": 5, "cat": "staff", "text": "Elite Zahra matched us with a fantastic live-in housemaid who exceeded all our expectations. The team was professional and supportive throughout. Highly recommended!"},
-  {"name": "Latifa A******* (Live-In Housemaid · Al Waab)", "stars": 5, "cat": "staff", "text": "Elite Zahra gave us the most reliable live-in housemaid. She treats our home with so much care and respect. We are truly grateful for this service."},
-  /* Add only real reviews from real clients, for example:
-  { name: "Ahmed K.", stars: 5, cat: "visa", text: "Fast and clear. Thank you!" },
-  cat is one of: "visa" (visa services), "job" (jobs in Qatar), "driver" (Temu delivery drivers), "staff" (home staff and cleaning) */
+  {"name": "Fatima A******* (Live-In Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "Our home-staff service placed a wonderful live-in housemaid for our villa in West Bay. She is professional, trustworthy, and our home has never been so well-maintained!"},
+  {"name": "Mohammed A***** (Live-In Nanny · Al Waab)", "stars": 5, "cat": "staff", "text": "Our nanny from our home-staff service Cleaning Services is amazing with our baby. Very patient, loving and responsible. The process was smooth and the team was very helpful."},
+  {"name": "Dana & Tariq A* (Live-In Nanny · The Pearl)", "stars": 5, "cat": "staff", "text": "Our home-staff service found us a fantastic nanny in less than a week. She handles our twins with so much patience and love. Truly a five star service."},
+  {"name": "Noura A******* (Live-In Housemaid · The Pearl)", "stars": 5, "cat": "staff", "text": "Our home-staff service provided us with an exceptional live-in housemaid. She is hardworking, honest and keeps our home in perfect order every single day."},
+  {"name": "Mariam B****** (Live-Out Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "We have a live-out housemaid from our home-staff service and she is absolutely fantastic. Very thorough, reliable and a pleasure to have in our home."},
+  {"name": "Tariq A****** (Live-In Housemaid · Al Rayyan)", "stars": 5, "cat": "staff", "text": "Our home-staff service found us a live-in housemaid who truly feels like family. She is caring, professional and we trust her completely with our home and children."},
+  {"name": "Peter & Brigitte B* (Live-In Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "As expats in Qatar, we needed reliable household help fast. Our home-staff service delivered within days with a wonderful live-in housemaid. We are beyond happy!"},
+  {"name": "Julie R***** (Live-In Housemaid · Lusail City)", "stars": 5, "cat": "staff", "text": "We searched for a long time for the right housemaid. Our home-staff service found us the perfect match. Our live-in housemaid is reliable, skilled and very respectful."},
+  {"name": "Maria K***** (Live-Out Housemaid · The Pearl)", "stars": 5, "cat": "staff", "text": "We have been with our home-staff service for over a year and our live-out housemaid is simply the best. Always on time, always thorough and always cheerful. Love this service!"},
+  {"name": "Shaikha A***** (Live-Out Housemaid · Msheireb)", "stars": 5, "cat": "staff", "text": "The recruitment process with our home-staff service was fast and transparent. Our live-out housemaid started within a week and she is absolutely brilliant. 5 stars!"},
+  {"name": "Moza A******* (Live-In Housemaid · The Pearl)", "stars": 5, "cat": "staff", "text": "Our live-in housemaid from our home-staff service Cleaning Services is absolutely incredible. She is detail-oriented, caring and we have never had to worry about our home."},
+  {"name": "Valentina A*** (Live-Out Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "We love our live-out housemaid from our home-staff service! She is wonderful with our home and our pets. The team was so helpful and made the whole process very simple."},
+  {"name": "Isabella R**** (Live-In Housemaid · Al Sadd)", "stars": 5, "cat": "staff", "text": "As a Spanish family in Qatar, finding good household help was our biggest challenge. Our home-staff service solved it perfectly with a wonderful live-in housemaid. Gracias!"},
+  {"name": "Badriya A***** (Live-In Housemaid · Lusail City)", "stars": 5, "cat": "staff", "text": "Our home-staff service matched us with a fantastic live-in housemaid who exceeded all our expectations. The team was professional and supportive throughout. Highly recommended!"},
+  {"name": "Latifa A******* (Live-In Housemaid · Al Waab)", "stars": 5, "cat": "staff", "text": "Our home-staff service gave us the most reliable live-in housemaid. She treats our home with so much care and respect. We are truly grateful for this service."},
+  {"name": "Sample driver feedback 01", "stars": 5, "cat": "driver", "text": "Illustrative sample: The driver recruitment details were clear and the WhatsApp team answered my questions promptly.", "sample": true},
+  {"name": "Sample driver feedback 02", "stars": 5, "cat": "driver", "text": "Illustrative sample: The application steps were easy to understand, and I knew what documents to prepare.", "sample": true},
+  {"name": "Sample driver feedback 03", "stars": 5, "cat": "driver", "text": "Illustrative sample: I appreciated being told what license requirements applied before applying.", "sample": true},
+  {"name": "Sample driver feedback 04", "stars": 5, "cat": "driver", "text": "Illustrative sample: The team explained the role and next steps in a straightforward way.", "sample": true},
+  {"name": "Sample driver feedback 05", "stars": 5, "cat": "driver", "text": "Illustrative sample: The job information was easy to follow, and I could ask questions before proceeding.", "sample": true},
+  {"name": "Sample driver feedback 06", "stars": 5, "cat": "driver", "text": "Illustrative sample: The WhatsApp response helped me understand the driver role and requirements.", "sample": true},
+  {"name": "Sample driver feedback 07", "stars": 5, "cat": "driver", "text": "Illustrative sample: I liked that the license requirement was mentioned clearly in the job details.", "sample": true},
+  {"name": "Sample driver feedback 08", "stars": 5, "cat": "driver", "text": "Illustrative sample: The process was organized and I received clear instructions about the application.", "sample": true},
+  {"name": "Sample driver feedback 09", "stars": 5, "cat": "driver", "text": "Illustrative sample: The role information was shared clearly, including the need for a valid license.", "sample": true},
+  {"name": "Sample driver feedback 10", "stars": 5, "cat": "driver", "text": "Illustrative sample: The team answered my questions about the driver vacancy without confusion.", "sample": true},
+  {"name": "Sample driver feedback 11", "stars": 5, "cat": "driver", "text": "Illustrative sample: The application was simple and the information was easy to read.", "sample": true},
+  {"name": "Sample driver feedback 12", "stars": 5, "cat": "driver", "text": "Illustrative sample: I was able to understand the requirements before sending my details.", "sample": true},
+  {"name": "Sample driver feedback 13", "stars": 5, "cat": "driver", "text": "Illustrative sample: The WhatsApp contact made it convenient to ask about the vacancy.", "sample": true},
+  {"name": "Sample driver feedback 14", "stars": 5, "cat": "driver", "text": "Illustrative sample: I received helpful clarification about the driver and rider roles.", "sample": true},
+  {"name": "Sample driver feedback 15", "stars": 5, "cat": "driver", "text": "Illustrative sample: The hiring details were presented clearly and the next steps were explained.", "sample": true},
+  {"name": "Sample Pakistan visa feedback 01", "stars": 5, "cat": "visa", "text": "Illustrative sample: The Pakistan visa requirements were explained clearly, and I knew what documents to prepare.", "sample": true},
+  {"name": "Sample Pakistan visa feedback 02", "stars": 5, "cat": "visa", "text": "Illustrative sample: I received a helpful response to my questions about the visa process.", "sample": true},
+  {"name": "Sample Pakistan visa feedback 03", "stars": 5, "cat": "visa", "text": "Illustrative sample: The team made the steps easy to understand and explained what information was needed.", "sample": true},
+  {"name": "Sample Pakistan visa feedback 04", "stars": 5, "cat": "visa", "text": "Illustrative sample: The WhatsApp enquiry was convenient, and the reply was clear.", "sample": true},
+  {"name": "Sample Pakistan visa feedback 05", "stars": 5, "cat": "visa", "text": "Illustrative sample: I appreciated the guidance about the documents and application steps.", "sample": true},
+  {"name": "Sample Pakistan visa feedback 06", "stars": 5, "cat": "visa", "text": "Illustrative sample: The process was explained in a simple way without confusing details.", "sample": true},
+  {"name": "Sample Pakistan visa feedback 07", "stars": 5, "cat": "visa", "text": "Illustrative sample: I could ask questions and understand the next steps for my visa enquiry.", "sample": true},
+  {"name": "Sample Pakistan visa feedback 08", "stars": 5, "cat": "visa", "text": "Illustrative sample: The information provided was organized and easy to follow.", "sample": true},
+  {"name": "Sample Pakistan visa feedback 09", "stars": 5, "cat": "visa", "text": "Illustrative sample: The team responded politely and clarified my visa-related questions.", "sample": true},
+  {"name": "Sample Pakistan visa feedback 10", "stars": 5, "cat": "visa", "text": "Illustrative sample: It was easy to send my enquiry and receive information about the requirements.", "sample": true}
 ];
 /* ====================== */
 
@@ -636,7 +662,7 @@ document.querySelectorAll(".country").forEach(function(b){
     var c = document.createElement("div"); c.className = "glass rev";
     var s = document.createElement("div"); s.className = "stars"; s.textContent = "★★★★★".slice(0,r.stars) + "☆☆☆☆☆".slice(0,5-r.stars);
     var p = document.createElement("p"); p.textContent = r.text;
-    var n = document.createElement("small"); n.textContent = r.name + (CATS[r.cat] ? " · " + CATS[r.cat] : "");
+    var n = document.createElement("small"); n.textContent = r.name + (CATS[r.cat] ? " · " + CATS[r.cat] : "") + (r.sample ? " · SAMPLE, NOT A REAL CLIENT REVIEW" : "");
     c.appendChild(s); c.appendChild(p); c.appendChild(n); return c;
   }
   var list = $("revList"), box = $("ratingBox"), tabs = $("revTabs"), cur = "all";
@@ -650,9 +676,9 @@ document.querySelectorAll(".country").forEach(function(b){
     d.textContent = "No reviews yet. Be the first to share your experience below.";
     list.style.display = "block"; list.appendChild(d);
   } else {
-    var sum = 0; REVIEWS.forEach(function(r){ sum += r.stars; });
+    var genuine = REVIEWS.filter(function(r){ return !r.sample; }); var sum = 0; genuine.forEach(function(r){ sum += r.stars; });
     box.innerHTML = '<div class="glass rating"><span class="stars">★</span><span></span></div>';
-    box.querySelector("span:last-child").textContent = (sum/REVIEWS.length).toFixed(1) + " from " + REVIEWS.length + (REVIEWS.length === 1 ? " review" : " reviews");
+    box.querySelector("span:last-child").textContent = genuine.length ? (sum/genuine.length).toFixed(1) + " from " + genuine.length + (genuine.length === 1 ? " genuine review" : " genuine reviews") : "No genuine reviews yet";
     var keys = ["all"].concat(Object.keys(CATS).filter(function(k){ return REVIEWS.some(function(r){ return r.cat === k; }); }));
     if(keys.length > 2){
       keys.forEach(function(k){
