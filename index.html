@@ -1,1663 +1,381 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Fresh Breeze Cleaning Services — Qatar's Trusted Home Services</title>
-<meta name="theme-color" content="#021825"/>
-<meta name="apple-mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="apple-mobile-web-app-title" content="Fresh Breeze Cleaning Services"/>
-<link rel="manifest" href="manifest.json"/>
-<link rel="apple-touch-icon" href="logo.png"/>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<title>Elite Zahra — Visa services for Pakistan and the Philippines</title>
+<meta name="description" content="Elite Zahra helps with visas for Pakistan and the Philippines. Send your details on WhatsApp and we reply with the requirements.">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#021825;--deep:#032435;--surface:rgba(255,255,255,.04);
-  --cyan:#00b4d8;--cyan2:#90e0ef;--gold:#C9963A;--gold2:#e8b86d;
-  --text:#e8f4f8;--muted:rgba(255,255,255,.45);--border:rgba(255,255,255,.08);
-  --cream:#f4f1eb;--black:#070c10;--off-white:#f8f6f2;--teal:#0a7d8c;
+  --ink:#1d1d1f; --mute:#6e6e73; --blue:#0b2d6b; --blue-d:#071f4d; --orange:#ff7a00; --line:rgba(0,0,0,.08);
+  --glass:rgba(255,255,255,.58); --glass-b:rgba(255,255,255,.85);
 }
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+/* soft colour behind the glass so the blur is visible on white */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(520px 420px at 12% 8%,rgba(11,45,107,.13),transparent 70%),
+    radial-gradient(480px 420px at 92% 22%,rgba(255,122,0,.13),transparent 70%),
+    radial-gradient(560px 460px at 70% 78%,rgba(52,199,189,.14),transparent 70%),
+    radial-gradient(440px 380px at 6% 70%,rgba(255,159,10,.10),transparent 70%);
+}
+.glass{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  border:1px solid var(--glass-b);border-radius:26px;
+  box-shadow:0 10px 34px rgba(30,40,90,.08),0 0 0 .5px var(--line),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:54px 0 8px}
+h1{font-size:clamp(2.2rem,6.4vw,3.8rem);line-height:1.06;letter-spacing:-.03em;font-weight:700}
+h2{font-size:clamp(1.55rem,4vw,2.1rem);letter-spacing:-.02em;font-weight:700;margin-bottom:8px}
+h3{font-size:1.15rem;font-weight:650;letter-spacing:-.01em}
+.lead{color:var(--mute);font-size:1.1rem;max-width:560px;margin-top:14px}
+.sub{color:var(--mute);margin-bottom:22px;max-width:560px}
 
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:.9rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(2,24,37,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
-.nav-logo{display:flex;align-items:center;gap:.6rem;text-decoration:none}
-.nav-logo img{height:34px}
-.nav-logo-text{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:2px;color:var(--cyan);line-height:1}
-.nav-logo-text span{color:#fff}
-.nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .2s}
-.nav-links a:hover{color:#fff}
-.nav-cta{display:flex;gap:.7rem}
-.nav-btn{padding:.5rem 1.2rem;border-radius:100px;font-size:.77rem;font-weight:700;text-decoration:none;transition:all .25s;border:1.5px solid}
-.nav-btn-client{background:rgba(0,180,216,.15);border-color:rgba(0,180,216,.5);color:var(--cyan2)}
-.nav-btn-client:hover{background:rgba(0,180,216,.3)}
-.nav-btn-hire{background:rgba(201,150,58,.15);border-color:rgba(201,150,58,.5);color:var(--gold2)}
-.nav-btn-hire:hover{background:rgba(201,150,58,.3)}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.4rem;background:none;border:none}
-.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px}
+/* nav */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0;
+}
+nav .bar{
+  max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 12px 10px 20px;border-radius:999px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:1.08rem;color:var(--ink);text-decoration:none}
+.links{display:flex;align-items:center;gap:6px}
+.links a{color:var(--ink);text-decoration:none;font-size:.93rem;padding:8px 12px;border-radius:999px}
+.links a:hover{background:rgba(0,0,0,.05)}
+.links a.pill{background:var(--blue);color:#fff;font-weight:600}
+.links a.pill:hover{background:var(--blue-d)}
+@media(max-width:620px){.links a:not(.pill){display:none}}
 
-/* MOBILE MENU */
-#mobile-menu{display:none;position:fixed;inset:0;background:rgba(2,24,37,.98);z-index:950;flex-direction:column;overflow-y:auto}
-#mobile-menu.open{display:flex}
-.mob-inner{display:flex;flex-direction:column;min-height:100%;padding:1.5rem 1.4rem 2rem}
-.mob-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.08)}
-.mob-brand{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;color:var(--cyan)}
-.mob-brand span{color:#fff}
-.mob-close{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);color:#fff;width:38px;height:38px;border-radius:50%;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.mob-links{display:flex;flex-direction:column;gap:.3rem;list-style:none;margin-bottom:1.5rem}
-.mob-links a{color:rgba(255,255,255,.75);text-decoration:none;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;padding:.75rem 1rem;border-radius:10px;display:flex;align-items:center;gap:.6rem;transition:all .2s}
-.mob-links a:hover{background:rgba(255,255,255,.06);color:#fff}
-.mob-divider{font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25);padding:.5rem 1rem;margin-bottom:.3rem}
-.mob-listings{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.5rem}
-.mob-listing-btn{display:flex;align-items:center;gap:.9rem;padding:1rem 1.2rem;border-radius:14px;border:1.5px solid;cursor:pointer;font-family:'DM Sans',sans-serif;text-align:left;transition:all .3s;backdrop-filter:blur(12px);width:100%}
-.mob-listing-btn-job{background:rgba(37,211,102,.1);border-color:rgba(37,211,102,.35);color:#7ae89a}
-.mob-listing-btn-job:hover{background:rgba(37,211,102,.22)}
-.mob-listing-btn-cli{background:rgba(0,180,216,.1);border-color:rgba(0,180,216,.35);color:var(--cyan2)}
-.mob-listing-btn-cli:hover{background:rgba(0,180,216,.22)}
-.mob-listing-ico{font-size:1.6rem;flex-shrink:0}
-.mob-listing-text strong{display:block;font-size:.9rem;font-weight:700;margin-bottom:.1rem}
-.mob-listing-text span{font-size:.72rem;opacity:.65}
-.mob-cta{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:auto;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.08)}
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+  font:inherit;font-weight:600;padding:14px 26px;border-radius:999px;text-decoration:none;
+  background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(11,45,107,.28);transition:background .15s,transform .1s;
+}
+.btn:hover{background:var(--blue-d)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--glass);color:var(--ink);box-shadow:0 0 0 .5px var(--line);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.btn.ghost:hover{background:rgba(255,255,255,.85)}
+:focus-visible{outline:3px solid rgba(11,45,107,.5);outline-offset:2px}
 
-/* VISITOR BANNER */
-#vbanner{background:var(--black);border-bottom:1px solid var(--border);padding:.5rem 1.2rem;display:flex;align-items:center;justify-content:center;gap:.8rem;flex-wrap:wrap;position:relative;z-index:800;margin-top:58px}
-.vb-lbl{font-size:.7rem;color:var(--muted);font-weight:600;letter-spacing:1px;text-transform:uppercase}
-.vb-btn{padding:.38rem 1rem;border-radius:100px;font-size:.75rem;font-weight:700;cursor:pointer;border:1.5px solid;transition:all .2s;text-decoration:none}
-.vb-c{background:rgba(0,180,216,.1);border-color:rgba(0,180,216,.4);color:var(--cyan2)}
-.vb-c:hover{background:rgba(0,180,216,.22)}
-.vb-j{background:rgba(37,211,102,.08);border-color:rgba(37,211,102,.35);color:#7ae89a}
-.vb-j:hover{background:rgba(37,211,102,.2)}
+/* hero */
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.facts span{padding:8px 16px;border-radius:999px;font-size:.9rem;font-weight:500}
 
-/* LIQUID GLASS BACKGROUND */
-#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:5rem 4rem 4rem;gap:3rem;background:var(--bg);position:relative;overflow:hidden}
-#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:5rem 4rem 4rem;gap:3rem;background:linear-gradient(135deg,#021825 0%,#032435 50%,#021825 100%)}
-.hero-content{position:relative;z-index:1}
-.hero-right{position:relative;z-index:1}
+/* country cards */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.country{padding:28px;display:flex;flex-direction:column;gap:10px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.country:hover{transform:translateY(-3px)}
+.country .flag{font-size:2.4rem;line-height:1}
+.country p{color:var(--mute)}
+.country .go{margin-top:6px;color:var(--blue);font-weight:600}
 
+/* steps */
+.steps{counter-reset:s}
+.step{padding:24px;position:relative}
+.step::before{
+  counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  background:var(--orange);color:#fff;font-weight:700;margin-bottom:12px;
+}
+.step p{color:var(--mute);margin-top:4px}
 
-100%{opacity:1}}
+/* forms */
+.form{padding:28px;max-width:640px}
+label{display:block;font-size:.88rem;font-weight:600;margin:16px 0 6px}
+input,select,textarea{
+  width:100%;font:inherit;color:var(--ink);padding:14px 16px;border-radius:16px;
+  background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.1);appearance:none;-webkit-appearance:none;
+}
+select{background-image:linear-gradient(45deg,transparent 50%,#6e6e73 50%),linear-gradient(135deg,#6e6e73 50%,transparent 50%);
+  background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(11,45,107,.15)}
+.form .btn{width:100%;margin-top:22px}
+.note{font-size:.85rem;color:var(--mute);margin-top:12px;text-align:center}
 
+/* reviews */
+.rating{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;margin-bottom:18px;font-weight:600}
+.stars{color:#ff9f0a;letter-spacing:2px}
+.rev{padding:22px}
+.rev p{margin:8px 0 12px}
+.rev small{color:var(--mute)}
+.empty{padding:26px;color:var(--mute);max-width:640px}
 
+footer{padding:56px 0 40px;color:var(--mute);font-size:.92rem}
+footer .glass{padding:22px 26px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer a{color:var(--blue);text-decoration:none;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-
-33%{transform:translate(25px,-25px) scale(1.06)}66%{transform:translate(-18px,18px) scale(.95)}}
-
-
-
-
-.hero-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(0,180,216,.1);border:1px solid rgba(0,180,216,.3);color:var(--cyan2);padding:.28rem .9rem;border-radius:100px;font-size:.67rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.1rem}
-.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5.5vw,5rem);line-height:1;letter-spacing:2px;color:#fff;margin-bottom:1.1rem}
-.hero-title .accent{color:var(--cyan)}
-.hero-sub{font-size:1rem;color:var(--muted);line-height:1.7;max-width:460px;margin-bottom:2rem}
-.hero-btns{display:flex;gap:.9rem;flex-wrap:wrap}
-.btn-primary{padding:.85rem 2rem;background:linear-gradient(135deg,var(--cyan),#0077b6);border:none;border-radius:100px;color:#fff;font-size:.88rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;text-decoration:none;display:inline-block}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,180,216,.35)}
-.btn-ghost{padding:.85rem 2rem;background:transparent;border:1.5px solid rgba(255,255,255,.2);border-radius:100px;color:#fff;font-size:.88rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;text-decoration:none;display:inline-block}
-.btn-ghost:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.05)}
-.hero-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:18px;padding:1.8rem;backdrop-filter:blur(20px)}
-.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.4rem}
-.h-stat{text-align:center;padding:1.1rem;background:rgba(0,180,216,.06);border:1px solid rgba(0,180,216,.14);border-radius:12px}
-.h-stat-val{font-family:'Bebas Neue',sans-serif;font-size:2.1rem;color:var(--cyan);line-height:1}
-.h-stat-lbl{font-size:.68rem;color:var(--muted);margin-top:.15rem}
-
-/* SECTION */
-section{padding:5rem 3.5rem}
-.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.1rem,4vw,3.2rem);line-height:1.05;margin-bottom:.7rem}
-.section-sub{color:var(--muted);font-size:.92rem;line-height:1.7;max-width:540px;margin-bottom:2.2rem}
-
-
-
-/* SERVICES */
-#services{background:linear-gradient(160deg,#021825 0%,#032c40 50%,#021825 100%);color:#fff;overflow:hidden;position:relative}
-#services::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(0,180,216,.07) 0%,transparent 70%);pointer-events:none}
-#services .section-title{color:#fff}
-#services .section-sub{color:var(--muted)}
-.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.3rem}
-.svc-card{
-  background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:18px;padding:1.8rem;
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  transition:all .4s cubic-bezier(.23,1,.32,1);
-  position:relative;overflow:hidden;
-  animation:floatCard 4s ease-in-out infinite;
-  box-shadow:0 8px 32px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12);
-}
-.svc-card:nth-child(1){animation-delay:0s}
-.svc-card:nth-child(2){animation-delay:.6s}
-.svc-card:nth-child(3){animation-delay:1.2s}
-.svc-card:nth-child(4){animation-delay:1.8s}
-@keyframes floatCard{
-  0%,100%{transform:translateY(0px)}
-  50%{transform:translateY(-8px)}
-}
-.svc-card::before{
-  content:'';position:absolute;top:-60%;left:-60%;width:220%;height:220%;
-  background:conic-gradient(from 180deg at 50% 50%,transparent 0deg,rgba(0,180,216,.06) 60deg,rgba(144,224,239,.1) 120deg,transparent 180deg,rgba(201,150,58,.05) 240deg,transparent 360deg);
-  animation:rotateShine 8s linear infinite;
-  pointer-events:none;
-}
-.svc-card:nth-child(2)::before{animation-delay:-2s}
-.svc-card:nth-child(3)::before{animation-delay:-4s}
-.svc-card:nth-child(4)::before{animation-delay:-6s}
-@keyframes rotateShine{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.svc-card::after{
-  content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);
-  transition:left .6s ease;pointer-events:none;
-}
-.svc-card:hover::after{left:150%}
-.svc-card:hover{
-  transform:translateY(-10px) scale(1.02);
-  box-shadow:0 24px 60px rgba(0,180,216,.2),0 0 0 1px rgba(0,180,216,.3),inset 0 1px 0 rgba(255,255,255,.2);
-  border-color:rgba(0,180,216,.4);
-  background:rgba(0,180,216,.1);
-  animation:none;
-}
-.svc-icon{font-size:2rem;margin-bottom:.9rem;display:block;filter:drop-shadow(0 0 8px rgba(0,180,216,.4))}
-.svc-name{font-weight:700;font-size:.95rem;margin-bottom:.4rem;color:#fff}
-.svc-desc{font-size:.81rem;color:rgba(255,255,255,.55);line-height:1.6}
-.svc-icon{font-size:1.9rem;margin-bottom:.9rem}
-.svc-name{font-weight:700;font-size:.95rem;margin-bottom:.4rem;color:#1a1a2e}
-.svc-desc{font-size:.81rem;color:#666;line-height:1.6}
-
-/* HOME STAFF */
-#homestaff{background:linear-gradient(160deg,#032435 0%,#0a0f18 100%);color:#fff}
-.toggle-wrap{display:flex;gap:.7rem;margin-bottom:2rem;flex-wrap:wrap}
-.ttab{padding:.5rem 1.4rem;border-radius:100px;font-size:.8rem;font-weight:700;cursor:pointer;border:1.5px solid var(--border);color:var(--muted);background:transparent;transition:all .2s;font-family:'DM Sans',sans-serif}
-.ttab.on{background:rgba(0,180,216,.18);border-color:rgba(0,180,216,.5);color:var(--cyan2)}
-.staff-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem}
-.staff-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:1.8rem;transition:all .3s}
-.staff-card:hover{background:rgba(255,255,255,.07)}
-.staff-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--cyan);letter-spacing:1px;margin-bottom:.45rem}
-.staff-card p{font-size:.83rem;color:var(--muted);line-height:1.65}
-.sf-list{list-style:none;margin-top:1.1rem;display:flex;flex-direction:column;gap:.45rem}
-.sf-list li{display:flex;align-items:center;gap:.55rem;font-size:.81rem;color:rgba(255,255,255,.7)}
-.sf-list li::before{content:'✓';color:var(--cyan);font-weight:700;flex-shrink:0}
-
-/* WHY */
-#why{background:var(--black);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-.why-pts{display:flex;flex-direction:column;gap:1.4rem}
-.why-pt{display:flex;gap:.9rem;align-items:flex-start}
-.why-ico{width:42px;height:42px;border-radius:10px;background:rgba(0,180,216,.1);border:1px solid rgba(0,180,216,.2);display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0}
-.why-pt h4{font-weight:700;font-size:.92rem;margin-bottom:.22rem;color:#fff}
-.why-pt p{font-size:.8rem;color:var(--muted);line-height:1.6}
-.why-tiles{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
-.why-tile{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:1.4rem;text-align:center}
-.why-tile-val{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--cyan);line-height:1}
-.why-tile-lbl{font-size:.7rem;color:var(--muted);margin-top:.15rem}
-
-/* NATIONALITIES */
-#nationals{background:var(--deep);padding:4rem 3.5rem;text-align:center}
-.flag-wrap{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;margin-top:1.8rem}
-.flag-c{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:.7rem 1.3rem;display:flex;align-items:center;gap:.5rem;font-size:.8rem}
-.flag-c span{font-size:1.35rem}
-
-/* NOTICE BOARD */
-#noticeboard{background:linear-gradient(160deg,#021825 0%,#032435 60%,#021825 100%);padding:5rem 3.5rem;position:relative;overflow:hidden}
-#noticeboard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(201,150,58,.7),transparent)}
-.nb-tabs{display:flex;justify-content:center;gap:.9rem;margin-bottom:2.5rem;flex-wrap:wrap}
-.nb-tab{padding:.55rem 1.6rem;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;border:1.5px solid var(--border);color:var(--muted);background:transparent;transition:all .25s}
-.nb-tab.nbon{background:rgba(201,150,58,.18);border-color:rgba(201,150,58,.6);color:var(--gold2)}
-.nb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem;min-height:80px}
-.nb-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:all .3s}
-.nb-card:hover{background:rgba(255,255,255,.07);transform:translateY(-3px)}
-.nb-badge{display:inline-flex;align-items:center;gap:.35rem;padding:.18rem .65rem;border-radius:100px;font-size:.6rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:.75rem}
-.nb-badge-job{background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3);color:#6de08a}
-.nb-badge-client{background:rgba(0,180,216,.1);border:1px solid rgba(0,180,216,.3);color:var(--cyan2)}
-.nb-card-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#fff;letter-spacing:1px;margin-bottom:.35rem}
-.nb-card-desc{font-size:.8rem;color:var(--muted);line-height:1.6;margin-bottom:.9rem}
-.nb-card-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:.65rem}
-.nb-date{font-size:.65rem;color:rgba(255,255,255,.22)}
-.nb-act{padding:.3rem .85rem;border-radius:100px;font-size:.68rem;font-weight:700;text-decoration:none;border:1px solid rgba(201,150,58,.4);color:var(--gold2);background:rgba(201,150,58,.08);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
-.nb-act:hover{background:rgba(201,150,58,.22)}
-.nb-empty{text-align:center;padding:3rem;color:var(--muted);font-size:.88rem;grid-column:1/-1}
-
-/* QUOTE */
-#quote{background:linear-gradient(160deg,#021825 0%,#032435 60%,#021825 100%);padding:5rem 3.5rem;position:relative}
-#quote::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(0,180,216,.7),transparent)}
-.quote-wrap{max-width:700px;margin:0 auto}
-.q-card{background:rgba(255,255,255,.04);border:1px solid rgba(0,180,216,.2);border-radius:18px;padding:2rem;backdrop-filter:blur(16px)}
-.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
-.q-field{display:flex;flex-direction:column;gap:.3rem}
-.q-field.full{grid-column:1/-1}
-.q-lbl{font-size:.66rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(0,180,216,.8)}
-.q-input,.q-select,.q-textarea{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:.7rem .95rem;color:#fff;font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;transition:border .2s;width:100%}
-.q-input:focus,.q-select:focus,.q-textarea:focus{border-color:rgba(0,180,216,.5)}
-.q-select option{background:#021825}
-.q-textarea{resize:vertical;min-height:72px}
-.q-submit{width:100%;padding:.95rem;background:linear-gradient(135deg,rgba(0,119,182,.35),rgba(0,180,216,.25));border:1.5px solid rgba(0,180,216,.55);border-radius:100px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:.55rem}
-.q-submit:hover{background:linear-gradient(135deg,rgba(0,119,182,.55),rgba(0,180,216,.4));box-shadow:0 10px 32px rgba(0,180,216,.3);transform:translateY(-2px)}
-
-/* BOOK */
-#book{background:linear-gradient(135deg,#0d1a26 0%,#0a1218 100%)}
-.book-h{text-align:center;margin-bottom:2.5rem}
-.book-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;max-width:860px;margin:0 auto}
-.book-form{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:18px;padding:2rem;backdrop-filter:blur(20px)}
-.book-form h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#fff;margin-bottom:.25rem}
-.book-form>p{color:var(--muted);font-size:.8rem;margin-bottom:1.5rem}
-.f-group{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem}
-.f-lbl{font-size:.67rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
-.f-inp,.f-sel,.f-txt{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:9px;padding:.7rem .95rem;color:#fff;font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;transition:border .2s;width:100%}
-.f-inp:focus,.f-sel:focus,.f-txt:focus{border-color:rgba(0,180,216,.5)}
-.f-sel option{background:#021825}
-.f-txt{resize:vertical;height:75px}
-.f-sub{width:100%;padding:.88rem;background:linear-gradient(135deg,#25d366,#128c7e);border:none;border-radius:11px;color:#fff;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .2s;margin-top:.4rem}
-.f-sub:hover{opacity:.88}
-
-/* REVIEWS */
-#reviews{background:var(--off-white)}
-.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.3rem;margin-top:2.2rem}
-.rev-card{background:#fff;border-radius:12px;padding:1.7rem;border:1px solid rgba(0,0,0,.06);position:relative}
-.rev-card::before{content:'"';font-size:4.5rem;color:var(--gold);opacity:.12;position:absolute;top:.3rem;right:.9rem;line-height:1;font-family:Georgia,serif}
-.stars{color:var(--gold);margin-bottom:.65rem;font-size:.86rem}
-.rev-text{font-size:.83rem;line-height:1.7;color:#333;margin-bottom:.9rem}
-.reviewer{display:flex;align-items:center;gap:.7rem}
-.rev-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--gold));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.73rem;flex-shrink:0}
-.rev-name{font-weight:600;font-size:.82rem;color:#1a1a2e}
-.rev-loc{font-size:.7rem;color:#888}
-
-/* CAREERS */
-#careers{background:var(--deep);color:#fff}
-.careers-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
-.perks-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.5rem}
-.perk{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:11px;padding:1.1rem;text-align:center}
-.perk-ico{font-size:1.5rem;margin-bottom:.35rem}
-.perk-nm{font-weight:700;font-size:.83rem;color:#fff}
-.perk-ds{font-size:.72rem;color:var(--muted);margin-top:.18rem}
-.apply-form{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:2rem}
-.apply-form h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#fff;margin-bottom:.2rem}
-.apply-form>p{color:var(--muted);font-size:.8rem;margin-bottom:1.4rem}
-
-/* FOOTER */
-footer{background:var(--black);color:var(--text);padding:3.5rem 3.5rem 2rem}
-.ft-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2.5rem}
-.ft-brand-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;color:var(--cyan);margin-bottom:.55rem}
-.ft-brand-name span{color:#fff}
-.ft-brand-desc{font-size:.8rem;color:var(--muted);line-height:1.6;max-width:220px;margin-bottom:.9rem}
-.ft-col h4{font-size:.67rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:.9rem}
-.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
-.ft-col ul li a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.8rem;transition:color .2s}
-.ft-col ul li a:hover{color:#fff}
-.ft-bot{border-top:1px solid var(--border);padding-top:1.3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem}
-.ft-bot span{font-size:.75rem;color:var(--muted)}
-.ft-bot a{color:var(--cyan2);text-decoration:none;font-size:.75rem}
-
-/* FLOATING GLASS BUTTONS */
-#fab-bar{position:fixed;bottom:1.8rem;left:50%;transform:translateX(-50%);z-index:850;display:flex;gap:.8rem;pointer-events:none}
-.fab{pointer-events:all;display:flex;align-items:center;gap:.55rem;padding:.65rem 1.4rem;border-radius:100px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:700;backdrop-filter:blur(22px);transition:all .3s;box-shadow:0 6px 28px rgba(0,0,0,.4);white-space:nowrap}
-.fab-job{background:rgba(37,211,102,.18);border:1.5px solid rgba(37,211,102,.45);color:#7ae89a}
-.fab-job:hover{background:rgba(37,211,102,.32);transform:translateY(-3px);box-shadow:0 10px 36px rgba(37,211,102,.25)}
-.fab-cli{background:rgba(0,180,216,.18);border:1.5px solid rgba(0,180,216,.45);color:var(--cyan2)}
-.fab-cli:hover{background:rgba(0,180,216,.32);transform:translateY(-3px);box-shadow:0 10px 36px rgba(0,180,216,.25)}
-@media(max-width:600px){
-  #fab-bar{gap:.5rem;bottom:1rem;padding:0 .5rem}
-  .fab{padding:.58rem 1rem;font-size:.72rem}
-}
-
-/* WA FLOAT */
-#wa-float{position:fixed;bottom:5rem;right:1.6rem;z-index:997;display:flex;flex-direction:column;align-items:flex-end;gap:.6rem}
-#wa-btn{width:54px;height:54px;background:linear-gradient(135deg,#25d366,#128c7e);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 18px rgba(37,211,102,.45);position:relative;transition:transform .3s}
-#wa-btn:hover{transform:scale(1.1)}
-#wa-btn svg{width:26px;height:26px;fill:#fff}
-#wa-pulse{position:absolute;inset:-4px;border-radius:50%;background:rgba(37,211,102,.28);animation:wap 2s infinite}
-@keyframes wap{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.35);opacity:0}}
-#back-top{width:40px;height:40px;background:rgba(255,255,255,.08);border:1px solid var(--border);border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:1rem;backdrop-filter:blur(10px);transition:all .2s}
-#back-top:hover{background:rgba(255,255,255,.18)}
-.admin-lock{position:fixed;bottom:1.8rem;left:1.5rem;z-index:997;opacity:.1;transition:opacity .3s}
-.admin-lock:hover{opacity:.5}
-.admin-lock a{color:var(--muted);font-size:.82rem;text-decoration:none}
-
-/* WA MODAL */
-#wa-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9998;backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:1rem}
-#wa-ov.open{display:flex}
-#wa-pop{background:#021825;border:1px solid rgba(37,211,102,.3);border-radius:20px;width:100%;max-width:400px;max-height:92vh;overflow-y:auto;position:relative;box-shadow:0 28px 75px rgba(0,0,0,.8)}
-.wa-hdr{background:linear-gradient(135deg,#25d366,#128c7e);padding:1.3rem 1.5rem;border-radius:20px 20px 0 0;display:flex;align-items:center;gap:.75rem}
-.wa-hdr svg{width:24px;height:24px;fill:#fff;flex-shrink:0}
-.wa-hdr strong{display:block;color:#fff;font-size:.95rem}
-.wa-hdr small{color:rgba(255,255,255,.72);font-size:.73rem}
-.wa-x{position:absolute;top:.85rem;right:.85rem;width:30px;height:30px;background:rgba(255,255,255,.18);border:none;border-radius:50%;color:#fff;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.wa-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border)}
-.wa-t{padding:.85rem;text-align:center;cursor:pointer;font-size:.78rem;font-weight:700;color:var(--muted);transition:all .2s;border-bottom:2px solid transparent;font-family:'DM Sans',sans-serif}
-.wa-t.on{color:#25d366;border-bottom-color:#25d366;background:rgba(37,211,102,.06)}
-.wa-pan{display:none;padding:1.3rem 1.5rem 1.5rem}
-.wa-pan.on{display:block}
-.wa-f{margin-bottom:.88rem}
-.wa-f label{display:block;font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:.28rem}
-.wa-f input,.wa-f select,.wa-f textarea{width:100%;padding:.65rem .88rem;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:9px;color:#fff;font-size:.83rem;font-family:'DM Sans',sans-serif;box-sizing:border-box;outline:none;transition:border .2s}
-.wa-f input:focus,.wa-f select:focus{border-color:#25d366}
-.wa-f select option{background:#021825}
-.wa-f textarea{resize:none;height:62px}
-.wa-send{width:100%;padding:.88rem;background:linear-gradient(135deg,#25d366,#128c7e);border:none;border-radius:11px;color:#fff;font-size:.88rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.55rem;margin-top:.25rem;transition:opacity .2s;font-family:'DM Sans',sans-serif}
-.wa-send:hover{opacity:.88}
-.wa-send svg{width:17px;height:17px;fill:#fff}
-
-/* LISTING MODALS */
-.lst-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9990;backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:1rem}
-.lst-ov.open{display:flex}
-.lst-modal{background:linear-gradient(160deg,#021825,#032c40);border:1px solid var(--border);border-radius:22px;width:100%;max-width:650px;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 36px 90px rgba(0,0,0,.9)}
-.lst-hdr{padding:1.8rem 2rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;position:sticky;top:0;background:#021f30;z-index:5;border-radius:22px 22px 0 0}
-.lst-title{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:1.5px;color:#fff}
-.lst-sub{font-size:.77rem;color:var(--muted);margin-top:.18rem}
-.lst-x{width:34px;height:34px;background:rgba(255,255,255,.1);border:1px solid var(--border);border-radius:50%;color:#fff;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;border:none}
-.lst-x:hover{background:rgba(255,255,255,.22)}
-.lst-body{padding:1.4rem 1.8rem 1.8rem}
-.lst-item{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:1.3rem;margin-bottom:.9rem;transition:all .25s}
-.lst-item:hover{background:rgba(255,255,255,.07)}
-.lst-ibadge{display:inline-flex;align-items:center;gap:.3rem;padding:.16rem .6rem;border-radius:100px;font-size:.59rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:.65rem}
-.badge-new{background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.3);color:#6de08a}
-.badge-hot{background:rgba(255,120,60,.12);border:1px solid rgba(255,120,60,.3);color:#ff9070}
-.lst-ititle{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;color:#fff;letter-spacing:1px;margin-bottom:.3rem}
-.lst-idesc{font-size:.8rem;color:var(--muted);line-height:1.6;margin-bottom:.9rem}
-.lst-imeta{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem}
-.lst-tag{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:100px;padding:.18rem .65rem;font-size:.66rem;color:rgba(255,255,255,.55)}
-.lst-ibtn{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem 1.2rem;border-radius:100px;font-size:.76rem;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
-.ibtn-apply{background:rgba(37,211,102,.16);border:1.5px solid rgba(37,211,102,.4);color:#6de08a}
-.ibtn-apply:hover{background:rgba(37,211,102,.3)}
-.ibtn-enq{background:rgba(0,180,216,.16);border:1.5px solid rgba(0,180,216,.4);color:var(--cyan2)}
-.ibtn-enq:hover{background:rgba(0,180,216,.3)}
-.lst-empty{text-align:center;padding:2.5rem;color:var(--muted);font-size:.85rem}
-/* back to home btn in modal */
-.lst-home-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1.1rem;border-radius:100px;font-size:.75rem;font-weight:700;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;text-decoration:none;margin-top:.5rem}
-.lst-home-btn:hover{background:rgba(255,255,255,.14);color:#fff}
-
-/* RESPONSIVE */
-@media(max-width:900px){
-  nav{padding:.85rem 1.4rem}
-  .nav-links,.nav-cta{display:none}
-  .hamburger{display:flex}
-  #hero{grid-template-columns:1fr;padding:3rem 1.4rem 3rem;min-height:auto}
-  
-  section{padding:3.5rem 1.4rem}
-  #why{grid-template-columns:1fr;padding:3.5rem 1.4rem}
-  .staff-grid,.book-wrap,.careers-wrap{grid-template-columns:1fr}
-  .ft-top{grid-template-columns:1fr 1fr}
-  .q-grid{grid-template-columns:1fr}
-}
-@media(max-width:600px){
-  .ft-top{grid-template-columns:1fr}
-  .rev-grid{grid-template-columns:1fr}
-  .lst-hdr,.lst-body{padding:1.1rem}
-}
-
-/* ===== ANIMATED BACKGROUND ===== */
-@keyframes gradientShift {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-@keyframes floatBubble {
-  0%   { transform: translateY(0) scale(1);    opacity: 0.18; }
-  50%  { transform: translateY(-60px) scale(1.12); opacity: 0.28; }
-  100% { transform: translateY(0) scale(1);    opacity: 0.18; }
-}
-body {
-  background: linear-gradient(135deg,#021825 0%,#0a3d62 25%,#1a6b8a 50%,#0a3d62 75%,#021825 100%) !important;
-  background-size: 400% 400% !important;
-  animation: gradientShift 12s ease infinite !important;
-}
-.anim-orb {
-  position: fixed; border-radius: 50%; filter: blur(80px);
-  pointer-events: none; z-index: 0;
-  animation: floatBubble ease-in-out infinite;
-}
-.anim-orb:nth-child(1){width:520px;height:520px;background:rgba(26,107,138,.35);top:-130px;left:-110px;animation-duration:9s;}
-.anim-orb:nth-child(2){width:420px;height:420px;background:rgba(10,61,98,.45);bottom:4%;right:-90px;animation-duration:13s;animation-delay:2s;}
-.anim-orb:nth-child(3){width:320px;height:320px;background:rgba(0,180,219,.2);top:42%;left:50%;animation-duration:11s;animation-delay:5s;}
-body > *:not(.anim-orb){ position:relative; z-index:1; }
-
-
-/* ====== PARALLAX ====== */
-.parallax-hero {
-  position:relative;
-  overflow:hidden;
-  min-height:100vh;
-}
-.parallax-bg {
-  position:absolute;
-  inset:-60px -40px;
-  background: radial-gradient(ellipse at 20% 50%, rgba(0,180,216,.18) 0%, transparent 60%),
-              radial-gradient(ellipse at 80% 20%, rgba(201,150,58,.12) 0%, transparent 55%),
-              radial-gradient(ellipse at 60% 80%, rgba(0,212,170,.1) 0%, transparent 50%),
-              linear-gradient(135deg,#021825 0%,#032435 50%,#021825 100%);
-  will-change:transform;
-  transition:transform .05s linear;
-}
-.parallax-particles {
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  overflow:hidden;
-}
-.p-dot {
-  position:absolute;
-  border-radius:50%;
-  background:var(--cyan);
-  opacity:.18;
-  animation:floatDot ease-in-out infinite;
-}
-@keyframes floatDot {
-  0%,100%{transform:translateY(0) scale(1);opacity:.18}
-  50%{transform:translateY(-30px) scale(1.3);opacity:.35}
-}
-
-/* ====== PREMIUM HERO UPGRADES ====== */
-.hero-title {
-  background: linear-gradient(135deg,#fff 0%,#90e0ef 50%,#caf0f8 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-  filter:drop-shadow(0 0 40px rgba(0,180,216,.3));
-}
-.hero-title .accent {
-  background: linear-gradient(135deg,#00b4d8,#caf0f8);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-}
-
-/* ====== TYPEWRITER ====== */
-.typewriter-wrap {
-  display:inline-block;
-  min-height:1.3em;
-}
-.typewriter-text {
-  border-right:3px solid var(--cyan);
-  animation:blinkCaret .75s step-end infinite;
-}
-@keyframes blinkCaret {
-  0%,100%{border-color:var(--cyan)} 50%{border-color:transparent}
-}
-
-/* ====== COUNTER ANIMATION ====== */
-.count-up {
-  display:inline-block;
-  transition:all .3s;
-}
-
-/* ====== FADE IN ON SCROLL ====== */
-.fade-in-up {
-  opacity:0;
-  transform:translateY(40px);
-  transition:opacity .7s ease, transform .7s ease;
-}
-.fade-in-up.visible {
-  opacity:1;
-  transform:translateY(0);
-}
-.fade-in-up.delay-1{transition-delay:.1s}
-.fade-in-up.delay-2{transition-delay:.2s}
-.fade-in-up.delay-3{transition-delay:.3s}
-.fade-in-up.delay-4{transition-delay:.4s}
-
-/* ====== GLOWING CARDS ====== */
-.svc-card {
-  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease !important;
-}
-.svc-card:hover {
-  transform:translateY(-8px) scale(1.02) !important;
-  box-shadow:0 20px 60px rgba(0,180,216,.25), 0 0 0 1px rgba(0,180,216,.3) !important;
-  border-color:rgba(0,180,216,.5) !important;
-}
-.staff-card {
-  transition:transform .3s ease, box-shadow .3s ease !important;
-}
-.staff-card:hover {
-  transform:translateY(-6px) !important;
-  box-shadow:0 16px 50px rgba(0,180,216,.2) !important;
-}
-
-/* ====== PREMIUM SECTION DIVIDERS ====== */
-.section-wave {
-  width:100%;
-  overflow:hidden;
-  line-height:0;
-  margin-bottom:-2px;
-}
-
-/* ====== TRUST BAR ====== */
-.trust-bar {
-  background:rgba(0,180,216,.06);
-  border-top:1px solid rgba(0,180,216,.15);
-  border-bottom:1px solid rgba(0,180,216,.15);
-  padding:.9rem 3.5rem;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:3rem;
-  flex-wrap:wrap;
-}
-.trust-item {
-  display:flex;
-  align-items:center;
-  gap:.5rem;
-  font-size:.78rem;
-  color:var(--muted);
-  font-weight:600;
-  letter-spacing:.5px;
-  text-transform:uppercase;
-}
-.trust-item span.icon {
-  font-size:1.1rem;
-}
-
-/* ====== FLOATING WHATSAPP PULSE ====== */
-#wa-float {
-  animation:waPulse 2s ease-in-out infinite !important;
-}
-@keyframes waPulse {
-  0%,100%{box-shadow:0 8px 32px rgba(37,211,102,.35), 0 0 0 0 rgba(37,211,102,.4)}
-  50%{box-shadow:0 8px 32px rgba(37,211,102,.5), 0 0 0 12px rgba(37,211,102,0)}
-}
-
-/* ====== PREMIUM REVIEW CARDS ====== */
-.rev-card {
-  transition:transform .3s ease, box-shadow .3s ease !important;
-}
-.rev-card:hover {
-  transform:translateY(-5px) !important;
-  box-shadow:0 16px 40px rgba(0,0,0,.12) !important;
-}
-
-/* ====== SCROLL PROGRESS BAR ====== */
-#scroll-bar {
-  position:fixed;
-  top:0;left:0;
-  height:3px;
-  background:linear-gradient(90deg,var(--cyan),var(--gold));
-  width:0%;
-  z-index:9999;
-  transition:width .1s linear;
-}
-
-/* ====== SECTION TITLE UNDERLINE ====== */
-.section-title::after {
-  content:'';
-  display:block;
-  width:60px;
-  height:3px;
-  background:linear-gradient(90deg,var(--cyan),transparent);
-  margin-top:.4rem;
-  border-radius:2px;
-}
-
-
-/* ====== ALL SECTION PARALLAX + DEPTH ====== */
-section {
-  position: relative;
-  overflow: hidden;
-}
-#services, #homestaff, #why, #reviews, #noticeboard, #quote, #book, #overseas, #nationals {
-  transition: background-position 0.1s linear;
-}
-/* Animated section separators */
-section::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0,180,216,.2), transparent);
-}
-/* Section inner glow on scroll */
-#services {
-  background: linear-gradient(180deg, var(--deep) 0%, #021825 100%);
-}
-#homestaff {
-  background: linear-gradient(160deg,#0a1218 0%,#021825 50%,#0a1218 100%);
-}
-#why {
-  background: linear-gradient(135deg,#021825 0%,#032435 60%,#021825 100%);
-}
-#reviews {
-  background: linear-gradient(180deg,#f0f4f8 0%,#e8edf2 100%);
-}
-/* Glowing section titles */
-#services .section-title,
-#homestaff .section-title,
-#why .section-title {
-  text-shadow: 0 0 40px rgba(0,180,216,.3);
-}
-/* Premium why-tile glow */
-.why-tile:hover {
-  background: rgba(0,180,216,.1) !important;
-  border-color: rgba(0,180,216,.4) !important;
-  transform: translateY(-4px) scale(1.03) !important;
-  transition: all .3s ease !important;
-}
-/* Flag cards hover */
-.flag-c {
-  transition: transform .3s ease, background .3s ease !important;
-}
-.flag-c:hover {
-  transform: translateY(-4px) scale(1.05) !important;
-  background: rgba(0,180,216,.12) !important;
-}
-/* Premium input focus glow */
-.q-input:focus, .f-inp:focus, .q-select:focus, .f-sel:focus, .q-textarea:focus, .f-txt:focus {
-  border-color: var(--cyan) !important;
-  box-shadow: 0 0 0 3px rgba(0,180,216,.15) !important;
-  outline: none !important;
-}
-/* Animated gradient on CTA buttons */
-.btn-primary {
-  background: linear-gradient(135deg, var(--cyan) 0%, #0096c7 50%, var(--cyan) 100%) !important;
-  background-size: 200% 200% !important;
-  animation: btnShimmer 3s ease infinite !important;
-}
-@keyframes btnShimmer {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-/* Smooth nav on scroll */
-nav {
-  transition: background .3s ease, box-shadow .3s ease, backdrop-filter .3s ease !important;
-}
-/* Trust bar animation */
-.trust-item {
-  transition: color .2s ease, transform .2s ease !important;
-}
-.trust-item:hover {
-  color: var(--cyan) !important;
-  transform: translateY(-2px) !important;
-}
-
+.row{display:grid;gap:0 16px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.req{color:#d93025;font-weight:700}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:.9rem;margin-top:18px;color:var(--mute);cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--blue);padding:0}
+.ok{padding:26px 28px;max-width:640px;margin-top:18px}
+.ok h3{margin-bottom:6px}
+.ok p{color:var(--mute)}
+.ok .ref{display:inline-block;margin:10px 0 14px;padding:8px 16px;border-radius:12px;background:rgba(11,45,107,.08);color:var(--blue);font-weight:700;letter-spacing:.04em}
+.ok[hidden]{display:none}
 </style>
 </head>
 <body>
 
-<div id="scroll-bar"></div>
-<div id="parallax-particles" class="parallax-particles" style="position:fixed;inset:0;pointer-events:none;z-index:0;">
-  <div class="p-dot" style="width:6px;height:6px;left:10%;top:20%;animation-duration:6s;animation-delay:0s"></div>
-  <div class="p-dot" style="width:4px;height:4px;left:25%;top:60%;animation-duration:8s;animation-delay:1s"></div>
-  <div class="p-dot" style="width:8px;height:8px;left:70%;top:15%;animation-duration:7s;animation-delay:2s"></div>
-  <div class="p-dot" style="width:5px;height:5px;left:85%;top:70%;animation-duration:9s;animation-delay:0.5s"></div>
-  <div class="p-dot" style="width:3px;height:3px;left:50%;top:40%;animation-duration:5s;animation-delay:3s"></div>
-  <div class="p-dot" style="width:7px;height:7px;left:40%;top:80%;animation-duration:11s;animation-delay:1.5s"></div>
-  <div class="p-dot" style="width:4px;height:4px;left:90%;top:35%;animation-duration:6.5s;animation-delay:2.5s"></div>
-  <div class="p-dot" style="width:6px;height:6px;left:15%;top:85%;animation-duration:8s;animation-delay:4s"></div>
-</div>
-
-<div class="anim-orb"></div>
-<div class="anim-orb"></div>
-<div class="anim-orb"></div>
-
-
-<!-- VISITOR BANNER -->
-<div id="vbanner">
-  <span class="vb-lbl">I am looking for:</span>
-  <button onclick="openModal('book')" class="vb-btn vb-c">🏠 Home Staff / Cleaning</button>
-  <button onclick="openModal('apply')" class="vb-btn vb-j">💼 A Job in Qatar</button>
-</div>
-
-<!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo">
-
-    <div class="nav-logo-text">FRESH BREEZE CLEANING SERVICES <span>CLEANING</span></div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#homestaff">Home Staff</a></li>
-    <li><a href="#noticeboard">Listings</a></li>
-    <li><a href="#reviews">Reviews</a></li>
-  </ul>
-  <div class="nav-cta">
-    <button onclick="openModal('book')" class="nav-btn nav-btn-client">🏠 Book Now</button>
-    <button onclick="openModal('apply')" class="nav-btn nav-btn-hire">💼 Join Us</button>
+  <div class="bar glass">
+    <a class="brand" href="#top"><img src="logo-mark.png" alt="" width="44" height="20" style="height:26px;width:auto"><span>Elite Zahra</span></a>
+    <div class="links">
+      <a href="#visas">Visas</a>
+      <a href="#how">How it works</a>
+      <a href="#reviews">Reviews</a>
+      <a class="pill" href="#apply">Apply</a>
+    </div>
   </div>
-  <button class="hamburger" onclick="openMob()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
 </nav>
 
-<div class="trust-bar">
-  <div class="trust-item"><span class="icon">✅</span> Fully Vetted Staff</div>
-  <div class="trust-item"><span class="icon">⭐</span> 4.9 Avg Rating</div>
-  <div class="trust-item"><span class="icon">🇶🇦</span> Qatar-Wide Coverage</div>
-  <div class="trust-item"><span class="icon">📱</span> 24/7 WhatsApp Support</div>
-  <div class="trust-item"><span class="icon">🔄</span> Free Replacement Guarantee</div>
-</div>
-
-
-<!-- MOBILE MENU -->
-<div id="mobile-menu">
-  <div class="mob-inner">
-    <!-- Top bar -->
-    <div class="mob-top">
-      <div class="mob-brand">FRESH BREEZE CLEANING SERVICES <span>CLEANING</span></div>
-      <button class="mob-close" onclick="closeMob()">✕</button>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Visas for Pakistan and the Philippines</h1>
+      <p class="lead">Tell us where you need a visa for. We reply on WhatsApp with what you need and what it costs.</p>
+      <div class="cta">
+        <a class="btn" href="#apply">Start your request</a>
+        <a class="btn ghost" id="waDirect" href="#">Chat on WhatsApp</a>
+      </div>
+      <div class="facts">
+        <span class="glass">Reply on WhatsApp</span>
+        <span class="glass">Pakistan</span>
+        <span class="glass">Philippines</span>
+      </div>
     </div>
+  </section>
 
-    <!-- Nav links -->
-    <div class="mob-divider">Navigate</div>
-    <ul class="mob-links">
-      <li><a href="#services" onclick="closeMob()">🧹 Services</a></li>
-      <li><a href="#homestaff" onclick="closeMob()">👩‍🍳 Home Staff</a></li>
-      <li><a href="#why" onclick="closeMob()">⭐ Why Choose Us</a></li>
-      <li><a href="#reviews" onclick="closeMob()">💬 Reviews</a></li>
-      <li><a href="#overseas" onclick="closeMob()">📢 We Are Hiring</a></li>
-      <li><a href="#quote" onclick="closeMob()">📋 Free Quote</a></li>
-    </ul>
+  <section id="visas">
+    <div class="wrap">
+      <h2>Choose your country</h2>
+      <p class="sub">Tap a country and we will fill it in for you.</p>
+      <div class="grid">
+        <button class="glass country" data-country="Pakistan" type="button">
+          <span class="flag">🇵🇰</span><h3>Pakistan visa</h3>
+          <p>Send us your details and we will tell you the documents needed.</p>
+          <span class="go">Apply for Pakistan</span>
+        </button>
+        <button class="glass country" data-country="Philippines" type="button">
+          <span class="flag">🇵🇭</span><h3>Philippines visa</h3>
+          <p>Send us your details and we will tell you the documents needed.</p>
+          <span class="go">Apply for the Philippines</span>
+        </button>
+      </div>
+    </div>
+  </section>
 
-    <!-- Listings section -->
-    <div class="mob-divider">📢 Latest Listings</div>
-    <div class="mob-listings">
-      <button class="mob-listing-btn mob-listing-btn-job" onclick="closeMob();openListing('job')">
-        <div class="mob-listing-ico">💼</div>
-        <div class="mob-listing-text">
-          <strong>Job Listings</strong>
-          <span>View current job vacancies in Qatar</span>
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">Three simple steps, all on WhatsApp.</p>
+      <div class="grid steps">
+        <div class="glass step"><h3>Send your request</h3><p>Fill in the short form below. It opens WhatsApp with your details ready.</p></div>
+        <div class="glass step"><h3>Get the requirements</h3><p>We reply with the documents needed and the fees.</p></div>
+        <div class="glass step"><h3>We guide you</h3><p>We help you through the process until your visa is done.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <div class="wrap">
+      <h2>Request your visa</h2>
+      <p class="sub">Your details go straight to our WhatsApp. Nothing is stored on this website.</p>
+      <form class="glass form" id="visaForm">
+        <div class="row">
+          <div><label for="name">Full name <b class="req">*</b></label>
+            <input id="name" required autocomplete="name" placeholder="As written in your passport"></div>
+          <div><label for="phone">WhatsApp number <b class="req">*</b></label>
+            <input id="phone" required inputmode="tel" autocomplete="tel" placeholder="+974 0000 0000" pattern="[0-9+ \-]{8,20}" title="Enter a valid phone number, for example +974 5555 5555"></div>
         </div>
-      </button>
-      <button class="mob-listing-btn mob-listing-btn-cli" onclick="closeMob();openListing('client')">
-        <div class="mob-listing-ico">🏠</div>
-        <div class="mob-listing-text">
-          <strong>Service Listings</strong>
-          <span>Available staff &amp; cleaning services</span>
+        <label for="email">Email (optional)</label>
+        <input id="email" type="email" autocomplete="email" placeholder="name@example.com">
+        <div class="row">
+          <div><label for="country">Visa for <b class="req">*</b></label>
+            <select id="country" required>
+              <option value="">Select a country</option>
+              <option>Pakistan</option>
+              <option>Philippines</option>
+              <option>Not sure yet</option>
+            </select></div>
+          <div><label for="rtype">Request type <b class="req">*</b></label>
+            <select id="rtype" required>
+              <option value="">Select one</option>
+              <option>New application</option>
+              <option>Renewal</option>
+              <option>Not sure yet</option>
+            </select></div>
         </div>
-      </button>
-    </div>
-
-    <!-- CTA buttons -->
-    <div class="mob-cta">
-      <button onclick="closeMob();openModal('book')" class="nav-btn nav-btn-client" style="text-align:center;padding:.75rem">🏠 Book Now</button>
-      <button onclick="closeMob();openModal('apply')" class="nav-btn nav-btn-hire" style="text-align:center;padding:.75rem">💼 Join Us</button>
-    </div>
-  </div>
-</div>
-
-<!-- HERO -->
-<section id="hero" class="parallax-hero">
-  <div class="parallax-bg" id="parallax-bg"></div>
-  <div class="hero-content">
-    <div class="hero-badge">🇶🇦 Qatar's Trusted Home Services</div>
-    <h1 class="hero-title fade-in-up">YOUR HOME,<br><span class="accent">PERFECTLY</span><br>CARED FOR</h1>
-    <p class="hero-sub">Qatar's most trusted home staffing agency. We place <span class="typewriter-wrap"><span class="typewriter-text" id="tw-text">professional housemaids</span></span> in homes across Qatar — vetted, trained and ready.</p>
-    <div class="hero-btns">
-      <button onclick="openModal('book')" class="btn-primary">Book a Service</button>
-      <button onclick="openModal('quote')" class="btn-ghost">Get Free Quote</button>
-    </div>
-    <div style="margin-top:1.1rem">
-      <button onclick="openListing('job')" style="display:inline-flex;align-items:center;gap:.55rem;padding:.62rem 1.5rem;border-radius:100px;background:rgba(37,211,102,.15);border:1.5px solid rgba(37,211,102,.45);color:#7ae89a;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;backdrop-filter:blur(18px);transition:all .3s;box-shadow:0 4px 18px rgba(0,0,0,.3)" onmouseover="this.style.background='rgba(37,211,102,.28)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(37,211,102,.15)';this.style.transform='none'">💼 View Job Listings</button>
-      <button onclick="openListing('client')" style="display:inline-flex;align-items:center;gap:.55rem;padding:.62rem 1.5rem;border-radius:100px;background:rgba(0,180,216,.15);border:1.5px solid rgba(0,180,216,.45);color:#90e0ef;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;backdrop-filter:blur(18px);transition:all .3s;box-shadow:0 4px 18px rgba(0,0,0,.3);margin-left:.6rem" onmouseover="this.style.background='rgba(0,180,216,.28)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(0,180,216,.15)';this.style.transform='none'">🏠 Service Listings</button>
-    </div>
-  </div>
-  <div class="hero-right">
-    <div class="hero-card">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--cyan);letter-spacing:1px;margin-bottom:.9rem">WHY FAMILIES CHOOSE US</div>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:.6rem">
-        <li style="display:flex;align-items:center;gap:.6rem;font-size:.83rem"><span style="color:#25d366;font-weight:700">✓</span> Fully vetted &amp; background-checked staff</li>
-        <li style="display:flex;align-items:center;gap:.6rem;font-size:.83rem"><span style="color:#25d366;font-weight:700">✓</span> Filipino, Nepali, Indian, Bangladeshi &amp; more</li>
-        <li style="display:flex;align-items:center;gap:.6rem;font-size:.83rem"><span style="color:#25d366;font-weight:700">✓</span> Live-In &amp; Live-Out options available</li>
-        <li style="display:flex;align-items:center;gap:.6rem;font-size:.83rem"><span style="color:#25d366;font-weight:700">✓</span> Fresh Breeze Cleaning Services provides Live-Out accommodation</li>
-        <li style="display:flex;align-items:center;gap:.6rem;font-size:.83rem"><span style="color:#25d366;font-weight:700">✓</span> 24/7 WhatsApp support</li>
-      </ul>
-      <div class="hero-stats">
-        <div class="h-stat"><div class="h-stat-val">50★</div><div class="h-stat-lbl">Verified Reviews</div></div>
-        <div class="h-stat"><div class="h-stat-val">4.9★</div><div class="h-stat-lbl">Avg Rating</div></div>
-        <div class="h-stat"><div class="h-stat-val">10+</div><div class="h-stat-lbl">Nationalities</div></div>
-        <div class="h-stat"><div class="h-stat-val">All</div><div class="h-stat-lbl">Qatar Regions</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
-  <div class="hero-badge" style="background:rgba(0,180,216,.1);border-color:rgba(0,180,216,.3);color:var(--cyan2)">What We Offer</div>
-  <h2 class="section-title fade-in-up">Our Services</h2>
-  <p class="section-sub">Everything your home and family needs — professional cleaning to dedicated full-time home staff.</p>
-  <div class="svc-grid">
-    <div class="svc-card fade-in-up"><div class="svc-icon">🏠</div><div class="svc-name">Residential Cleaning</div><p class="svc-desc">Thorough home cleaning by trained professionals. Kitchens, bathrooms, bedrooms — done right.</p></div>
-    <div class="svc-card fade-in-up"><div class="svc-icon">🏢</div><div class="svc-name">Commercial Cleaning</div><p class="svc-desc">Office and commercial space cleaning. We handle all sizes from small offices to large facilities.</p></div>
-    <div class="svc-card fade-in-up"><div class="svc-icon">👩‍🍳</div><div class="svc-name">Housemaid Placement</div><p class="svc-desc">Live-In or Live-Out housemaids matched to your family. All vetted, trained and ready to serve.</p></div>
-    <div class="svc-card fade-in-up"><div class="svc-icon">👶</div><div class="svc-name">Nanny Placement</div><p class="svc-desc">Trusted, experienced nannies for childcare. Full-time Live-In or Live-Out arrangements available.</p></div>
-  </div>
-</section>
-
-<!-- HOME STAFF -->
-<section id="homestaff">
-  <div class="hero-badge" style="background:rgba(0,180,216,.1);border-color:rgba(0,180,216,.3);color:var(--cyan2)">Home Staff</div>
-  <h2 class="section-title" style="color:#fff">Housemaid &amp; Nanny Placement</h2>
-  <p class="section-sub">Choose what works best — our staff are vetted, experienced, and ready.</p>
-  <div class="toggle-wrap">
-    <button class="ttab on" onclick="showStaff('livein',this)">🏠 Live-In</button>
-    <button class="ttab" onclick="showStaff('liveout',this)">🚗 Live-Out</button>
-  </div>
-  <div class="staff-grid" id="s-livein">
-    <div class="staff-card fade-in-up"><h3>Housemaid — Live-In</h3><p>Your housemaid lives with your family, fully dedicated to your home and daily routine.</p><ul class="sf-list"><li>Accommodation provided by client</li><li>10 hours per day, 6 days a week</li><li>Full household management</li><li>Cooking, cleaning &amp; childcare support</li><li>All Qatar public holidays observed</li></ul></div>
-    <div class="staff-card fade-in-up"><h3>Nanny — Live-In</h3><p>A dedicated live-in nanny always available for your family's peace of mind.</p><ul class="sf-list"><li>Infant &amp; child care specialists</li><li>10 hours per day schedule</li><li>Educational activities &amp; supervision</li><li>Accommodation by client family</li><li>Available 6 days a week</li></ul></div>
-  </div>
-  <div class="staff-grid" id="s-liveout" style="display:none">
-    <div class="staff-card fade-in-up"><h3>Housemaid — Live-Out</h3><p>Your housemaid commutes daily. Fresh Breeze Cleaning Services provides staff accommodation — no extra cost to you.</p><ul class="sf-list"><li>Free accommodation by Fresh Breeze Cleaning Services</li><li>10 hours per day, 6 days a week</li><li>Reliable daily commute</li><li>All household tasks covered</li><li>Flexible scheduling available</li></ul></div>
-    <div class="staff-card fade-in-up"><h3>Nanny — Live-Out</h3><p>Professional daily nanny. Staff stay in Fresh Breeze Cleaning Services accommodation and come to you daily.</p><ul class="sf-list"><li>Fresh Breeze Cleaning Services provides accommodation</li><li>Consistent daily schedule</li><li>Experienced childcare professionals</li><li>Infant through school-age care</li><li>Safe, vetted candidates only</li></ul></div>
-  </div>
-</section>
-
-<!-- WHY US -->
-<section id="why">
-  <div>
-    <div class="hero-badge" style="background:rgba(201,150,58,.1);border-color:rgba(201,150,58,.3);color:var(--gold2)">Why Choose Us</div>
-    <h2 class="section-title" style="color:#fff">Qatar Families Trust Us</h2>
-    <p class="section-sub">We match the right people to the right homes, with care and professionalism.</p>
-    <div class="why-pts">
-      <div class="why-pt fade-in-up"><div class="why-ico">🔍</div><div><h4>Fully Vetted Staff</h4><p>Every candidate is background-checked, reference-verified and trained before placement.</p></div></div>
-      <div class="why-pt fade-in-up"><div class="why-ico">🤝</div><div><h4>Right Match Guarantee</h4><p>We replace any staff member free of charge if they are not the right fit for your family.</p></div></div>
-      <div class="why-pt fade-in-up"><div class="why-ico">📱</div><div><h4>24/7 WhatsApp Support</h4><p>Our team is always reachable on WhatsApp for any questions or urgent needs.</p></div></div>
-      <div class="why-pt fade-in-up"><div class="why-ico">🇶🇦</div><div><h4>Qatar-Wide Coverage</h4><p>All regions: Doha, Lusail, The Pearl, Al Rayyan, Al Wakrah and beyond.</p></div></div>
-    </div>
-  </div>
-  <div>
-    <div class="why-tiles">
-      <div class="why-tile fade-in-up"><div style="font-size:1.4rem;margin-bottom:.35rem">⭐</div><div class="why-tile-val">50+</div><div class="why-tile-lbl">Verified Reviews</div></div>
-      <div class="why-tile fade-in-up"><div style="font-size:1.4rem;margin-bottom:.35rem">⭐</div><div class="why-tile-val">4.9</div><div class="why-tile-lbl">Avg Rating</div></div>
-      <div class="why-tile fade-in-up"><div style="font-size:1.4rem;margin-bottom:.35rem">🌍</div><div class="why-tile-val">10+</div><div class="why-tile-lbl">Nationalities</div></div>
-      <div class="why-tile fade-in-up"><div style="font-size:1.4rem;margin-bottom:.35rem">🇶🇦</div><div class="why-tile-val">All</div><div class="why-tile-lbl">Qatar Regions</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- NATIONALITIES -->
-<section id="nationals" style="padding:3.5rem 3.5rem;background:var(--deep);text-align:center">
-  <h2 class="section-title" style="color:#fff;margin-bottom:.5rem">Our Staff Nationalities</h2>
-  <p class="section-sub" style="margin:0 auto 0;text-align:center">Trusted and experienced staff from across Asia and Africa.</p>
-  <div class="flag-wrap">
-    <div class="flag-c fade-in-up"><span>🇵🇭</span> Philippines</div>
-    <div class="flag-c fade-in-up"><span>🇳🇵</span> Nepal</div>
-    <div class="flag-c fade-in-up"><span>🇮🇳</span> India</div>
-    <div class="flag-c fade-in-up"><span>🇧🇩</span> Bangladesh</div>
-    <div class="flag-c fade-in-up"><span>🇵🇰</span> Pakistan</div>
-    <div class="flag-c fade-in-up"><span>🌍</span> Africa</div>
-  </div>
-</section>
-
-<!-- NOTICE BOARD -->
-<section id="noticeboard">
-  <div style="text-align:center;margin-bottom:2.2rem">
-    <div class="hero-badge" style="background:rgba(201,150,58,.1);border-color:rgba(201,150,58,.3);color:var(--gold2);margin:0 auto 1rem">📋 Live Updates</div>
-    <h2 class="section-title" style="color:#fff;text-align:center">Latest from Fresh Breeze Cleaning Services</h2>
-    <p class="section-sub" style="margin:0 auto 2rem;text-align:center">Current job vacancies &amp; service announcements — posted by our team.</p>
-    <div class="nb-tabs">
-      <button class="nb-tab nbon" id="nbt-all" onclick="nbTab('all')">📋 All Posts</button>
-      <button class="nb-tab" id="nbt-job" onclick="nbTab('job')">💼 Job Vacancies</button>
-      <button class="nb-tab" id="nbt-client" onclick="nbTab('client')">🏠 Client Posts</button>
-    </div>
-  </div>
-  <div class="nb-grid" id="nb-grid"><div class="nb-empty">Loading... ⏳</div></div>
-</section>
-
-<!-- QUOTE -->
-<section id="quote">
-  <div class="quote-wrap">
-    <div style="text-align:center;margin-bottom:2rem">
-      <div class="hero-badge" style="margin:0 auto 1rem;background:rgba(0,212,170,.1);border-color:rgba(0,212,170,.3);color:#00d4aa">💬 Instant via WhatsApp</div>
-      <h2 class="section-title" style="color:#fff;text-align:center">Get a Free Quote</h2>
-      <p class="section-sub" style="margin:0 auto;text-align:center">Fill in your details and we'll send your personalised quote on WhatsApp within minutes.</p>
-    </div>
-    <div class="q-card">
-      <div class="q-grid">
-        <div class="q-field"><label class="q-lbl">Your Name</label><input class="q-input" id="qName" placeholder="e.g. Ahmed Al-Mansouri"/></div>
-        <div class="q-field"><label class="q-lbl">Phone / WhatsApp</label><input class="q-input" id="qPhone" placeholder="+974 XXXX XXXX"/></div>
-        <div class="q-field"><label class="q-lbl">Service Needed</label>
-          <select class="q-select" id="qService"><option value="">Select service...</option><option>Housemaid — Live-In</option><option>Housemaid — Live-Out</option><option>Nanny — Live-In</option><option>Nanny — Live-Out</option><option>Residential Cleaning</option><option>Commercial Cleaning</option></select>
+        <div class="row">
+          <div><label for="people">Number of applicants <b class="req">*</b></label>
+            <input id="people" type="number" min="1" max="20" value="1" required inputmode="numeric"></div>
+          <div><label for="when">Planned travel date (optional)</label>
+            <input id="when" type="date"></div>
         </div>
-        <div class="q-field"><label class="q-lbl">Location in Qatar</label>
-          <select class="q-select" id="qLoc"><option value="">Select area...</option><option>Doha</option><option>West Bay</option><option>The Pearl</option><option>Lusail City</option><option>Al Rayyan</option><option>Al Wakrah</option><option>Al Khor</option><option>Al Daayen</option><option>Umm Salal</option><option>Other</option></select>
-        </div>
-        <div class="q-field full"><label class="q-lbl">Special Requests (Optional)</label><textarea class="q-textarea" id="qNotes" placeholder="e.g. 3 children, villa, need cooking included..."></textarea></div>
-      </div>
-      <button class="q-submit" onclick="sendQuoteWA()">
-        <svg width="17" height="17" viewBox="0 0 32 32" fill="#25d366"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.72.7 5.28 1.92 7.5L.5 31.5l8.28-2.16A15.43 15.43 0 0016 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm7.52 18c-.41-.2-2.44-1.2-2.82-1.34-.38-.14-.65-.2-.93.2-.27.4-1.06 1.34-1.3 1.62-.24.27-.48.3-.89.1-.41-.2-1.74-.64-3.3-2.04-1.22-1.09-2.04-2.43-2.28-2.84-.24-.41-.03-.63.18-.84.18-.18.41-.48.62-.72.2-.24.27-.41.41-.68.14-.27.07-.51-.03-.72-.1-.2-.93-2.24-1.27-3.07-.34-.8-.68-.7-.93-.7h-.79c-.27 0-.72.1-1.1.51-.38.41-1.44 1.41-1.44 3.44s1.48 3.99 1.68 4.27c.2.27 2.9 4.43 7.03 6.21.98.42 1.75.67 2.34.86.99.31 1.88.27 2.59.16.79-.12 2.44-.99 2.79-1.96.34-.96.34-1.78.24-1.96-.1-.17-.38-.27-.79-.48z"/></svg>
-        Send to WhatsApp &amp; Get My Free Quote →
-      </button>
-      <div style="text-align:center;font-size:.71rem;color:var(--muted);margin-top:.75rem">We reply within minutes 🇶🇦 No obligation. 100% Free.</div>
-    </div>
-  </div>
-</section>
-
-<!-- BOOK -->
-<section id="book">
-  <div class="book-h">
-    <div class="hero-badge" style="margin:0 auto 1rem">📅 Book a Service</div>
-    <h2 class="section-title" style="color:#fff">Book Now</h2>
-    <p class="section-sub" style="margin:0 auto">Fill in the form and we'll confirm via WhatsApp.</p>
-  </div>
-  <div class="book-wrap">
-    <div class="book-form">
-      <h3>🏠 Client Booking</h3>
-      <p>For housemaid, nanny or cleaning services</p>
-      <div class="f-group"><label class="f-lbl">Full Name</label><input class="f-inp" id="bName" placeholder="Your full name"/></div>
-      <div class="f-group"><label class="f-lbl">Phone / WhatsApp</label><input class="f-inp" id="bPhone" placeholder="+974 XXXX XXXX"/></div>
-      <div class="f-group"><label class="f-lbl">Service Needed</label><select class="f-sel" id="bService"><option value="">Select...</option><option>Housemaid — Live-In</option><option>Housemaid — Live-Out</option><option>Nanny — Live-In</option><option>Nanny — Live-Out</option><option>Residential Cleaning</option><option>Commercial Cleaning</option></select></div>
-      <div class="f-group"><label class="f-lbl">Location in Qatar</label><input class="f-inp" id="bLoc" placeholder="e.g. West Bay, Lusail..."/></div>
-      <div class="f-group"><label class="f-lbl">Preferred Start Date</label><input class="f-inp" id="bDate" type="date"/></div>
-      <div class="f-group"><label class="f-lbl">Additional Notes</label><textarea class="f-txt" id="bNotes" placeholder="Any special requirements..."></textarea></div>
-      <button class="f-sub" onclick="sendBookingWA()">📲 Send Booking via WhatsApp</button>
-    </div>
-    <div class="book-form">
-      <h3>📋 What Happens Next?</h3>
-      <p>After you submit, here's what to expect:</p>
-      <ul class="sf-list" style="margin-top:1rem">
-        <li>We receive your booking on WhatsApp</li>
-        <li>We confirm availability within minutes</li>
-        <li>We send you a quotation document</li>
-        <li>You review and agree to terms</li>
-        <li>We match you with the right staff</li>
-        <li>Service begins on your chosen date</li>
-      </ul>
-      <div style="margin-top:1.8rem;padding:1.1rem;background:rgba(37,211,102,.06);border:1px solid rgba(37,211,102,.2);border-radius:11px">
-        <div style="font-size:.75rem;color:var(--muted);margin-bottom:.4rem">📱 Direct WhatsApp</div>
-        <a href="https://wa.me/97470106086" target="_blank" style="color:#25d366;font-weight:700;text-decoration:none;font-size:.88rem;display:block">+974 7010 6086</a>
+        <label for="details">Details (optional)</label>
+        <textarea id="details" placeholder="Anything we should know before we reply."></textarea>
+        <label class="check"><input type="checkbox" id="agree" required>
+          <span>I agree that Elite Zahra may contact me on WhatsApp about this request. <b class="req">*</b></span></label>
+        <button class="btn" type="submit">Send request on WhatsApp</button>
+        <p class="note">Fields marked * are required. Please do not send passport copies here. We will ask for documents on WhatsApp.</p>
+      </form>
+      <div class="glass ok" id="okBox" hidden role="status">
+        <h3>Your request is ready</h3>
+        <p>Press <b>Send</b> in WhatsApp to finish. If WhatsApp did not open, use the button below.</p>
+        <div class="ref" id="okRef"></div><br>
+        <a class="btn" id="okLink" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- REVIEWS -->
-<section id="reviews">
-  <div class="hero-badge" style="background:rgba(201,150,58,.1);border-color:rgba(201,150,58,.3);color:var(--gold)">⭐ Reviews</div>
-  <h2 class="section-title" style="color:#1a1a2e">What Families Say</h2>
-  <p class="section-sub" style="color:#555">Real reviews from families across Qatar who trust Fresh Breeze Cleaning Services.</p>
-  <div class="rev-grid">
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Fresh Breeze Cleaning Services placed a wonderful live-in housemaid for our villa in West Bay. She is professional, trustworthy, and our home has never been so well-maintained!</p><div class="reviewer"><div class="rev-av">FA</div><div><div class="rev-name">Fatima A*******</div><div class="rev-loc">Live-In Housemaid · West Bay 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">We hired a live-out nanny for our two children. She arrives on time every morning and the schedule works perfectly for our busy family in Lusail.</p><div class="reviewer"><div class="rev-av">KM</div><div><div class="rev-name">Khalid &amp; Maryam A**</div><div class="rev-loc">Live-Out Nanny · Lusail City 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Our housemaid has been with us almost a year. She is part of our family. Professional, caring and incredibly hardworking. Thank you Fresh Breeze Cleaning Services!</p><div class="reviewer"><div class="rev-av">SA</div><div><div class="rev-name">Sara A********</div><div class="rev-loc">Live-In Housemaid · The Pearl 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Our nanny from Fresh Breeze Cleaning Services is amazing with our baby. Very patient, loving and responsible. The process was smooth and the team was very helpful.</p><div class="reviewer"><div class="rev-av">MA</div><div><div class="rev-name">Mohammed A*****</div><div class="rev-loc">Live-In Nanny · Al Waab 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Very responsive team. They found us a great housemaid within days. She keeps our home spotless and is wonderful with our kids. Best decision we made!</p><div class="reviewer"><div class="rev-av">HA</div><div><div class="rev-name">Hessa A*******</div><div class="rev-loc">Live-In Housemaid · Al Rayyan 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">I was worried about finding a trustworthy nanny but Fresh Breeze Cleaning Services made it so easy. All staff are verified and trained. Our nanny is gentle and my daughter loves her!</p><div class="reviewer"><div class="rev-av">LA</div><div><div class="rev-name">Layla A*********</div><div class="rev-loc">Live-Out Nanny · Msheireb 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Fresh Breeze Cleaning Services found us a fantastic nanny in less than a week. She handles our twins with so much patience and love. Truly a five star service.</p><div class="reviewer"><div class="rev-av">DA</div><div><div class="rev-name">Dana &amp; Tariq A*</div><div class="rev-loc">Live-In Nanny · The Pearl 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">What makes Fresh Breeze Cleaning Services special is how they care about matching the right person. Our housemaid has been with us 8 months and we could not be happier.</p><div class="reviewer"><div class="rev-av">YA</div><div><div class="rev-name">Yousef A**</div><div class="rev-loc">Live-In Housemaid · Lusail City 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">We have been clients of Fresh Breeze Cleaning Services for over a year. Every interaction has been professional. Our live-in nanny is brilliant and our children are so happy.</p><div class="reviewer"><div class="rev-av">OA</div><div><div class="rev-name">Omar &amp; Fatima A*</div><div class="rev-loc">Live-In Nanny · Umm Salal 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">The best cleaning company in Qatar. Our office was cleaned to an incredibly high standard. Staff were friendly and finished ahead of schedule.</p><div class="reviewer"><div class="rev-av">SA</div><div><div class="rev-name">Salma A*</div><div class="rev-loc">Live-Out Housemaid · C-Ring Road 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Fresh Breeze Cleaning Services provided us with an exceptional live-in housemaid. She is hardworking, honest and keeps our home in perfect order every single day.</p><div class="reviewer"><div class="rev-av">NA</div><div><div class="rev-name">Noura A*******</div><div class="rev-loc">Live-In Housemaid · The Pearl 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Our live-out housemaid from Fresh Breeze is wonderful. She comes every day on time and leaves everything spotless. We are very happy with the service!</p><div class="reviewer"><div class="rev-av">RA</div><div><div class="rev-name">Rania A****</div><div class="rev-loc">Live-Out Housemaid · Al Sadd 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">I am so impressed by how professional Fresh Breeze Cleaning Services is. They matched us with the perfect housemaid in just a few days. Highly recommend!</p><div class="reviewer"><div class="rev-av">AB</div><div><div class="rev-name">Ahmed B*****</div><div class="rev-loc">Live-In Housemaid · Lusail City 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">We have a live-out housemaid from Fresh Breeze and she is absolutely fantastic. Very thorough, reliable and a pleasure to have in our home.</p><div class="reviewer"><div class="rev-av">MB</div><div><div class="rev-name">Mariam B******</div><div class="rev-loc">Live-Out Housemaid · West Bay 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">As a European family living in Qatar, we were nervous about finding reliable help. Fresh Breeze made the whole process so easy and our housemaid is absolutely brilliant!</p><div class="reviewer"><div class="rev-av">EL</div><div><div class="rev-name">Emma L*****</div><div class="rev-loc">Live-In Housemaid · Al Waab 🇬🇧</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">We have used Fresh Breeze for our live-out housemaid for 6 months now. She is punctual, efficient and wonderful with our children. Could not ask for more!</p><div class="reviewer"><div class="rev-av">CL</div><div><div class="rev-name">Claire &amp; James L**</div><div class="rev-loc">Live-Out Housemaid · Msheireb 🇫🇷</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Fresh Breeze found us a live-in housemaid who truly feels like family. She is caring, professional and we trust her completely with our home and children.</p><div class="reviewer"><div class="rev-av">TA</div><div><div class="rev-name">Tariq A******</div><div class="rev-loc">Live-In Housemaid · Al Rayyan 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">I was referred to Fresh Breeze by a friend and I am so glad I called them. Our live-out housemaid is amazing and the team was so helpful throughout the process.</p><div class="reviewer"><div class="rev-av">DA</div><div><div class="rev-name">Dalal A*****</div><div class="rev-loc">Live-Out Housemaid · Umm Salal 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Our live-in housemaid has transformed our daily life. The house is always clean, meals are prepared and we have so much more time for our family.</p><div class="reviewer"><div class="rev-av">WA</div><div><div class="rev-name">Waleed A*******</div><div class="rev-loc">Live-In Housemaid · Lusail City 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Five stars without hesitation. Fresh Breeze provided a live-out housemaid who is simply outstanding. Very professional, kind and we are extremely satisfied.</p><div class="reviewer"><div class="rev-av">AM</div><div><div class="rev-name">Anna M******</div><div class="rev-loc">Live-Out Housemaid · The Pearl 🇩🇪</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">As expats in Qatar, we needed reliable household help fast. Fresh Breeze delivered within days with a wonderful live-in housemaid. We are beyond happy!</p><div class="reviewer"><div class="rev-av">PB</div><div><div class="rev-name">Peter &amp; Brigitte B*</div><div class="rev-loc">Live-In Housemaid · West Bay 🇧🇪</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Fresh Breeze Cleaning Services truly exceeded our expectations. Our live-in housemaid is diligent, warm and we could not imagine our home without her now.</p><div class="reviewer"><div class="rev-av">FA</div><div><div class="rev-name">Faisal A*****</div><div class="rev-loc">Live-In Housemaid · Al Waab 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">The live-out housemaid Fresh Breeze sent us is absolutely wonderful. She manages everything perfectly and our home has never looked better. Highly recommend!</p><div class="reviewer"><div class="rev-av">HA</div><div><div class="rev-name">Hana A*******</div><div class="rev-loc">Live-Out Housemaid · Al Sadd 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">We searched for a long time for the right housemaid. Fresh Breeze found us the perfect match. Our live-in housemaid is reliable, skilled and very respectful.</p><div class="reviewer"><div class="rev-av">JR</div><div><div class="rev-name">Julie R*****</div><div class="rev-loc">Live-In Housemaid · Lusail City 🇫🇷</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Fresh Breeze is the best agency in Qatar. Our live-out housemaid is a gem — always smiling, thorough and very professional. We are 100% satisfied customers!</p><div class="reviewer"><div class="rev-av">BA</div><div><div class="rev-name">Bader A****</div><div class="rev-loc">Live-Out Housemaid · C-Ring Road 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">I cannot thank Fresh Breeze enough. They found us a wonderful live-in housemaid who is honest, hardworking and amazing with our elderly mother. Truly grateful!</p><div class="reviewer"><div class="rev-av">AA</div><div><div class="rev-name">Aisha A*******</div><div class="rev-loc">Live-In Housemaid · Al Dafna 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">We have been with Fresh Breeze for over a year and our live-out housemaid is simply the best. Always on time, always thorough and always cheerful. Love this service!</p><div class="reviewer"><div class="rev-av">MK</div><div><div class="rev-name">Maria K*****</div><div class="rev-loc">Live-Out Housemaid · The Pearl 🇬🇷</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Our live-in housemaid from Fresh Breeze has been with us for 10 months. She is exceptional in every way — clean, organised and so kind to our children.</p><div class="reviewer"><div class="rev-av">QA</div><div><div class="rev-name">Qassim A*****</div><div class="rev-loc">Live-In Housemaid · Umm Salal 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Fresh Breeze provided us with a live-out housemaid who goes above and beyond every single day. The team was professional and the placement process was seamless.</p><div class="reviewer"><div class="rev-av">LH</div><div><div class="rev-name">Laura H******</div><div class="rev-loc">Live-Out Housemaid · West Bay 🇳🇱</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">We are a big family and needed someone experienced. Fresh Breeze delivered perfectly — our live-in housemaid manages everything with ease and we are very grateful.</p><div class="reviewer"><div class="rev-av">JA</div><div><div class="rev-name">Jassim A******</div><div class="rev-loc">Live-In Housemaid · Al Rayyan 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">The recruitment process with Fresh Breeze was fast and transparent. Our live-out housemaid started within a week and she is absolutely brilliant. 5 stars!</p><div class="reviewer"><div class="rev-av">SA</div><div><div class="rev-name">Shaikha A*****</div><div class="rev-loc">Live-Out Housemaid · Msheireb 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Fantastic agency! Fresh Breeze matched us with an incredible live-in housemaid. She keeps our villa spotless and our kids absolutely adore her. So thankful!</p><div class="reviewer"><div class="rev-av">TS</div><div><div class="rev-name">Thomas S******</div><div class="rev-loc">Live-In Housemaid · Lusail City 🇦🇹</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">We had a great experience with Fresh Breeze. Our live-out housemaid is hardworking, discreet and very professional. We recommend them to all our friends in Qatar.</p><div class="reviewer"><div class="rev-av">NA</div><div><div class="rev-name">Nadia &amp; Saad A*</div><div class="rev-loc">Live-Out Housemaid · Al Waab 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Our live-in housemaid from Fresh Breeze Cleaning Services is absolutely incredible. She is detail-oriented, caring and we have never had to worry about our home.</p><div class="reviewer"><div class="rev-av">MO</div><div><div class="rev-name">Moza A*******</div><div class="rev-loc">Live-In Housemaid · The Pearl 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">I was referred by a colleague and Fresh Breeze did not disappoint. Our live-out housemaid is exceptional. Always reliable and our home is always immaculate!</p><div class="reviewer"><div class="rev-av">CF</div><div><div class="rev-name">Charlotte F****</div><div class="rev-loc">Live-Out Housemaid · Al Sadd 🇬🇧</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Fresh Breeze found us a live-in housemaid who is a true professional. She manages our large home effortlessly and our family is happier than ever. Thank you!</p><div class="reviewer"><div class="rev-av">IA</div><div><div class="rev-name">Ibrahim A******</div><div class="rev-loc">Live-In Housemaid · Al Dafna 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">We love our live-out housemaid from Fresh Breeze! She is wonderful with our home and our pets. The team was so helpful and made the whole process very simple.</p><div class="reviewer"><div class="rev-av">VA</div><div><div class="rev-name">Valentina A***</div><div class="rev-loc">Live-Out Housemaid · West Bay 🇮🇹</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Outstanding service! Our live-in housemaid is the best we have ever had. Fresh Breeze really takes the time to find the right match. We are lifelong customers!</p><div class="reviewer"><div class="rev-av">AA</div><div><div class="rev-name">Abdullah A*****</div><div class="rev-loc">Live-In Housemaid · Lusail City 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Fresh Breeze provided us with a live-out housemaid who is simply outstanding. Professional, kind and incredibly thorough. Best agency in Qatar without a doubt!</p><div class="reviewer"><div class="rev-av">HP</div><div><div class="rev-name">Hannah P*****</div><div class="rev-loc">Live-Out Housemaid · Msheireb 🇸🇪</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">As a busy working mum, having a reliable live-in housemaid from Fresh Breeze has changed my life completely. I can focus on work knowing my home is in great hands.</p><div class="reviewer"><div class="rev-av">SW</div><div><div class="rev-name">Sarah W******</div><div class="rev-loc">Live-In Housemaid · The Pearl 🇦🇺</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">As a Spanish family in Qatar, finding good household help was our biggest challenge. Fresh Breeze solved it perfectly with a wonderful live-in housemaid. Gracias!</p><div class="reviewer"><div class="rev-av">IR</div><div><div class="rev-name">Isabella R****</div><div class="rev-loc">Live-In Housemaid · Al Sadd 🇪🇸</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Fresh Breeze is truly the best in the business. Our live-out housemaid is a star — organised, cheerful and very dedicated. We have recommended them to everyone we know!</p><div class="reviewer"><div class="rev-av">ZA</div><div><div class="rev-name">Zayed A*****</div><div class="rev-loc">Live-Out Housemaid · Al Dafna 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Incredible experience with Fresh Breeze. Our live-out housemaid is efficient, warm and takes great pride in her work. Our home has never been so clean and organised!</p><div class="reviewer"><div class="rev-av">EA</div><div><div class="rev-name">Elsa A******</div><div class="rev-loc">Live-Out Housemaid · West Bay 🇩🇰</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Fresh Breeze matched us with a fantastic live-in housemaid who exceeded all our expectations. The team was professional and supportive throughout. Highly recommended!</p><div class="reviewer"><div class="rev-av">BA</div><div><div class="rev-name">Badriya A*****</div><div class="rev-loc">Live-In Housemaid · Lusail City 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">We are so pleased with our live-out housemaid from Fresh Breeze. She is attentive, hardworking and always goes the extra mile. Fantastic service all round!</p><div class="reviewer"><div class="rev-av">TA</div><div><div class="rev-name">Tala A*******</div><div class="rev-loc">Live-Out Housemaid · The Pearl 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Very happy with Fresh Breeze! Our live-out housemaid is fantastic — disciplined, friendly and does an excellent job every time. We will never go anywhere else.</p><div class="reviewer"><div class="rev-av">KA</div><div><div class="rev-name">Khalifa A*****</div><div class="rev-loc">Live-Out Housemaid · Umm Salal 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Fresh Breeze Cleaning Services gave us the most reliable live-in housemaid. She treats our home with so much care and respect. We are truly grateful for this service.</p><div class="reviewer"><div class="rev-av">LA</div><div><div class="rev-name">Latifa A*******</div><div class="rev-loc">Live-In Housemaid · Al Waab 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Our live-in housemaid has been with us 7 months now and we could not be happier. Fresh Breeze really listens to what you need and delivers exactly that!</p><div class="reviewer"><div class="rev-av">MA</div><div><div class="rev-name">Mansour A****</div><div class="rev-loc">Live-In Housemaid · C-Ring Road 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Excellent service from start to finish. Our live-in housemaid is well-trained, trustworthy and has become a valued part of our household. Thank you Fresh Breeze!</p><div class="reviewer"><div class="rev-av">SM</div><div><div class="rev-name">Sophie M*****</div><div class="rev-loc">Live-In Housemaid · The Pearl 🇶🇦</div></div></div></div>
-    <div class="rev-card fade-in-up"><div class="stars">★★★★★</div><p class="rev-text">Five stars from our whole family! Fresh Breeze provided a live-out housemaid who is simply exceptional. Professional, punctual and incredibly dedicated. Best decision ever!</p><div class="reviewer"><div class="rev-av">RE</div><div><div class="rev-name">Reem A*******</div><div class="rev-loc">Live-Out Housemaid · Al Rayyan 🇶🇦</div></div></div></div>
-  </div>
-</section>
-
-<!-- OVERSEAS HIRING -->
-<section id="overseas" style="background:linear-gradient(160deg,#0a1218 0%,#021825 50%,#0a1218 100%);padding:5rem 3.5rem;position:relative;overflow:hidden">
-  <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(201,150,58,.7),transparent)"></div>
-  <div style="text-align:center;margin-bottom:3rem">
-    <div class="hero-badge" style="background:rgba(201,150,58,.1);border-color:rgba(201,150,58,.3);color:var(--gold2);margin:0 auto 1rem">📢 We Are Hiring</div>
-    <h2 class="section-title" style="color:#fff;text-align:center">Join Fresh Breeze Cleaning Services — Full-Time</h2>
-    <p class="section-sub" style="margin:0 auto;text-align:center">2-Year Contract · Under Qatari Labor Law · Open for Local &amp; Overseas Applicants</p>
-    <div style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,150,58,.12);border:1px solid rgba(201,150,58,.35);border-radius:100px;padding:.4rem 1.2rem;margin-top:.8rem;font-size:.78rem;color:var(--gold2);font-weight:700">📍 Open For: Female Applicants Only · Filipino Nationality</div>
-  </div>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;max-width:860px;margin:0 auto">
-    <!-- Local Hire -->
-    <div style="background:rgba(255,255,255,.04);border:1.5px solid rgba(201,150,58,.3);border-radius:18px;padding:1.8rem;backdrop-filter:blur(16px)">
-      <div style="text-align:center;margin-bottom:1.3rem">
-        <div style="font-size:1.8rem;margin-bottom:.4rem">🇶🇦</div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold2);letter-spacing:1px">Local Hire</div>
-        <div style="font-size:.72rem;color:var(--muted);margin-top:.15rem">Inside Qatar</div>
-      </div>
-      <div style="font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(201,150,58,.7);margin-bottom:.7rem">✨ Benefits</div>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.3rem">
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--gold);flex-shrink:0">✓</span>2-year employment contract</li>
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--gold);flex-shrink:0">✓</span>1 day off per week</li>
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--gold);flex-shrink:0">✓</span>Paid annual leave (Qatar Labor Law)</li>
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--gold);flex-shrink:0">✓</span>End-of-service benefits</li>
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--gold);flex-shrink:0">✓</span>Freelance visa option available</li>
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--gold);flex-shrink:0">✓</span>Basic salary + Food + Other allowances</li>
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--gold);flex-shrink:0">✓</span>Company accommodation provided</li>
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--gold);flex-shrink:0">✓</span>Transportation provided</li>
-      </ul>
-      <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:1rem">
-        <div style="font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(201,150,58,.7);margin-bottom:.7rem">📋 Requirements</div>
-        <ul style="list-style:none;display:flex;flex-direction:column;gap:.4rem">
-          <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--cyan);flex-shrink:0">→</span>Filipino nationality</li>
-          <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--cyan);flex-shrink:0">→</span>Female applicants only</li>
-          <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--cyan);flex-shrink:0">→</span>1-2 years of experience</li>
-          <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--cyan);flex-shrink:0">→</span>Can join immediately</li>
-          <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--cyan);flex-shrink:0">→</span>Reliable and hardworking</li>
-        </ul>
-      </div>
-      <button onclick="applyOverseasWA('Local Hire - Inside Qatar')" style="width:100%;margin-top:1.3rem;padding:.85rem;background:linear-gradient(135deg,#25d366,#128c7e);border:none;border-radius:11px;color:#fff;font-size:.85rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .2s">📲 Apply via WhatsApp</button>
+  <section id="reviews">
+    <div class="wrap">
+      <h2>Reviews</h2>
+      <p class="sub">What our clients say about Elite Zahra.</p>
+      <div id="ratingBox"></div>
+      <div class="grid" id="revList"></div>
+      <h3 style="margin:34px 0 4px">Leave a review</h3>
+      <p class="sub">Used our service? Tell us how it went.</p>
+      <form class="glass form" id="revForm">
+        <label for="rname">Your name</label>
+        <input id="rname" required placeholder="Your name">
+        <label for="rstars">Rating</label>
+        <select id="rstars" required>
+          <option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option>
+          <option value="2">2 stars</option><option value="1">1 star</option>
+        </select>
+        <label for="rtext">Your review</label>
+        <textarea id="rtext" required placeholder="Write a few words about your experience."></textarea>
+        <label class="check"><input type="checkbox" id="ragree" required>
+          <span>I agree that my name and review may be shown on this website. <b class="req">*</b></span></label>
+        <button class="btn" type="submit">Send review</button>
+      </form>
     </div>
+  </section>
+</main>
 
-    <!-- Overseas -->
-    <div style="background:rgba(255,255,255,.04);border:1.5px solid rgba(0,180,216,.3);border-radius:18px;padding:1.8rem;backdrop-filter:blur(16px)">
-      <div style="text-align:center;margin-bottom:1.3rem">
-        <div style="font-size:1.8rem;margin-bottom:.4rem">🇵🇭</div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--cyan2);letter-spacing:1px">Overseas Applicants</div>
-        <div style="font-size:.72rem;color:var(--muted);margin-top:.15rem">Philippines — Direct Hire</div>
-      </div>
-      <div style="font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(0,180,216,.7);margin-bottom:.7rem">✨ Benefits</div>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.3rem">
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--cyan);flex-shrink:0">✓</span>Company-provided visa</li>
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--cyan);flex-shrink:0">✓</span>Direct hire from Philippines</li>
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--cyan);flex-shrink:0">✓</span>2-year employment contract</li>
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--cyan);flex-shrink:0">✓</span>1 day off per week</li>
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--cyan);flex-shrink:0">✓</span>Paid annual leave (Qatar Labor Law)</li>
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--cyan);flex-shrink:0">✓</span>End-of-service benefits</li>
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--cyan);flex-shrink:0">✓</span>Basic salary + Food + Other allowances</li>
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--cyan);flex-shrink:0">✓</span>Company accommodation provided</li>
-        <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--cyan);flex-shrink:0">✓</span>Transportation provided</li>
-      </ul>
-      <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:1rem">
-        <div style="font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(0,180,216,.7);margin-bottom:.7rem">📋 Requirements</div>
-        <ul style="list-style:none;display:flex;flex-direction:column;gap:.4rem">
-          <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--gold);flex-shrink:0">→</span>Filipino nationality</li>
-          <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--gold);flex-shrink:0">→</span>Female applicants only</li>
-          <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--gold);flex-shrink:0">→</span>1-2 years of experience</li>
-          <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--gold);flex-shrink:0">→</span>Can join immediately</li>
-          <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--gold);flex-shrink:0">→</span>Reliable and hardworking</li>
-          <li style="display:flex;gap:.5rem;font-size:.78rem;color:rgba(255,255,255,.7)"><span style="color:var(--gold);flex-shrink:0">→</span>Visa/placement fees discussed privately</li>
-        </ul>
-      </div>
-      <button onclick="applyOverseasWA('Overseas Applicant - Philippines')" style="width:100%;margin-top:1.3rem;padding:.85rem;background:linear-gradient(135deg,#25d366,#128c7e);border:none;border-radius:11px;color:#fff;font-size:.85rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .2s">📲 Apply via WhatsApp</button>
-    </div>
-  </div>
-
-  <div style="text-align:center;margin-top:2.5rem">
-    <p style="color:var(--muted);font-size:.8rem;margin-bottom:1rem">Roles: <strong style="color:#fff">Female Cleaner</strong> &amp; <strong style="color:#fff">Housemaid</strong> · Full-Time Only</p>
-    <a href="#careers" style="display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 2rem;background:rgba(201,150,58,.15);border:1.5px solid rgba(201,150,58,.4);border-radius:100px;color:var(--gold2);font-weight:700;font-size:.85rem;text-decoration:none;transition:all .2s">💼 Also Apply via Full Form Below →</a>
-  </div>
-</section>
-
-<!-- CAREERS -->
-<section id="careers">
-  <div class="hero-badge" style="background:rgba(201,150,58,.1);border-color:rgba(201,150,58,.3);color:var(--gold2)">💼 Join Our Team</div>
-  <h2 class="section-title" style="color:#fff">Work With Us</h2>
-  <p class="section-sub">Always looking for motivated, caring people. Full-Time only — Housemaid &amp; Nanny roles in Qatar.</p>
-  <div class="careers-wrap">
-    <div>
-      <div class="perks-grid">
-        <div class="perk"><div class="perk-ico">💰</div><div class="perk-nm">Competitive Pay</div><div class="perk-ds">Fair monthly salary, on time</div></div>
-        <div class="perk"><div class="perk-ico">🏠</div><div class="perk-nm">Free Accommodation</div><div class="perk-ds">Live-Out staff housed by us</div></div>
-        <div class="perk"><div class="perk-ico">🚗</div><div class="perk-nm">Transport Covered</div><div class="perk-ds">We arrange daily transport</div></div>
-        <div class="perk"><div class="perk-ico">🏥</div><div class="perk-nm">Health Benefits</div><div class="perk-ds">Basic health coverage</div></div>
-        <div class="perk"><div class="perk-ico">🕐</div><div class="perk-nm">Flexible Hours</div><div class="perk-ds">10hrs/day, 6 days/week</div></div>
-        <div class="perk"><div class="perk-ico">📈</div><div class="perk-nm">Growth Path</div><div class="perk-ds">Senior roles available</div></div>
-      </div>
-    </div>
-    <div class="apply-form">
-      <h3>Apply Now</h3>
-      <p>Full-Time · Housemaid &amp; Nanny roles only</p>
-      <div class="f-group"><label class="f-lbl">Full Name</label><input class="f-inp" id="aName" placeholder="Your full name"/></div>
-      <div class="f-group"><label class="f-lbl">Nationality</label><select class="f-sel" id="aNat"><option value="">Select...</option><option>Filipino</option><option>Nepali</option><option>Indian</option><option>Bangladeshi</option><option>Pakistani</option><option>African</option><option>Other</option></select></div>
-      <div class="f-group"><label class="f-lbl">Role Applying For</label><select class="f-sel" id="aRole"><option value="">Select...</option><option>Housemaid</option><option>Nanny</option></select></div>
-      <div class="f-group"><label class="f-lbl">Experience</label><select class="f-sel" id="aExp"><option value="">Select...</option><option>No experience (willing to train)</option><option>1-2 years</option><option>3-5 years</option><option>5+ years</option></select></div>
-      <div class="f-group"><label class="f-lbl">Current Location</label><input class="f-inp" id="aLoc" placeholder="e.g. Doha or Manila, Philippines"/></div>
-      <button class="f-sub" onclick="sendApplyWA()">📲 Apply via WhatsApp</button>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
-  <div class="ft-top">
-    <div>
-      <div class="ft-brand-name">FRESH BREEZE CLEANING SERVICES <span>CLEANING</span></div>
-      <p class="ft-brand-desc">Qatar's trusted cleaning, housemaid and nanny service — making your home shine and your family thrive.</p>
-      <div style="display:inline-flex;align-items:center;gap:.45rem;background:rgba(0,180,216,.08);border:1px solid rgba(0,180,216,.2);border-radius:100px;padding:.3rem .9rem;font-size:.7rem;color:var(--cyan2)">🇶🇦 Proudly Serving Qatar</div>
+  <div class="wrap">
+    <div class="glass">
+      <span style="display:flex;align-items:center;gap:14px"><img src="logo-full.png" alt="Elite Zahra" style="height:46px;width:auto"><span>© 2026 Elite Zahra. All rights reserved.</span></span>
+      <a id="waFoot" href="#">WhatsApp us</a>
     </div>
-    <div class="ft-col"><h4>Services</h4><ul><li><a href="#services">Residential Cleaning</a></li><li><a href="#services">Commercial Cleaning</a></li><li><a href="#homestaff">Housemaid Placement</a></li><li><a href="#homestaff">Nanny Placement</a></li></ul></div>
-    <div class="ft-col"><h4>Company</h4><ul><li><a href="#why">About Us</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#careers">Careers</a></li><li><a href="#quote">Get a Quote</a></li></ul></div>
-    <div class="ft-col"><h4>Contact — Qatar</h4><ul><li><a href="tel:+97470106086">+974 7010 6086</a></li><li><a href="#">Doha, Qatar</a></li><li><a href="#">Sun–Thu: 7am – 7pm</a></li></ul></div>
-  </div>
-  <div class="ft-bot">
-    <span>© 2025 Fresh Breeze Cleaning Services. All rights reserved.</span>
-    <span><a href="#book">Book a Service</a> · <a href="#careers">Join the Team</a></span>
   </div>
 </footer>
 
-<!-- WA FLOAT -->
-<div id="wa-float">
-  <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-  <a id="wa-btn" href="#" onclick="openWa(event)" aria-label="Chat">
-    <div id="wa-pulse"></div>
-    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.72.7 5.28 1.92 7.5L.5 31.5l8.28-2.16A15.43 15.43 0 0016 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm0 28.3a13.7 13.7 0 01-7.02-1.93l-.5-.3-5.18 1.36 1.38-5.04-.33-.52A13.72 13.72 0 1116 28.8zm7.52-10.3c-.41-.2-2.44-1.2-2.82-1.34-.38-.14-.65-.2-.93.2-.27.4-1.06 1.34-1.3 1.62-.24.27-.48.3-.89.1-.41-.2-1.74-.64-3.3-2.04-1.22-1.09-2.04-2.43-2.28-2.84-.24-.41-.03-.63.18-.84.18-.18.41-.48.62-.72.2-.24.27-.41.41-.68.14-.27.07-.51-.03-.72-.1-.2-.93-2.24-1.27-3.07-.34-.8-.68-.7-.93-.7h-.79c-.27 0-.72.1-1.1.51-.38.41-1.44 1.41-1.44 3.44s1.48 3.99 1.68 4.27c.2.27 2.9 4.43 7.03 6.21.98.42 1.75.67 2.34.86.99.31 1.88.27 2.59.16.79-.12 2.44-.99 2.79-1.96.34-.96.34-1.78.24-1.96-.1-.17-.38-.27-.79-.48z"/></svg>
-  </a>
-</div>
-
-<div class="admin-lock"><a href="elite-admin-panel.html">🔒</a></div>
-
-<!-- WA MODAL -->
-<div id="wa-ov" style="display:none" onclick="closeWaOut(event)">
-  <div id="wa-pop">
-    <div class="wa-hdr">
-      <svg viewBox="0 0 32 32"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.72.7 5.28 1.92 7.5L.5 31.5l8.28-2.16A15.43 15.43 0 0016 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm7.52 18c-.41-.2-2.44-1.2-2.82-1.34-.38-.14-.65-.2-.93.2-.27.4-1.06 1.34-1.3 1.62-.24.27-.48.3-.89.1-.41-.2-1.74-.64-3.3-2.04-1.22-1.09-2.04-2.43-2.28-2.84-.24-.41-.03-.63.18-.84.18-.18.41-.48.62-.72.2-.24.27-.41.41-.68.14-.27.07-.51-.03-.72-.1-.2-.93-2.24-1.27-3.07-.34-.8-.68-.7-.93-.7h-.79c-.27 0-.72.1-1.1.51-.38.41-1.44 1.41-1.44 3.44s1.48 3.99 1.68 4.27c.2.27 2.9 4.43 7.03 6.21.98.42 1.75.67 2.34.86.99.31 1.88.27 2.59.16.79-.12 2.44-.99 2.79-1.96.34-.96.34-1.78.24-1.96-.1-.17-.38-.27-.79-.48z"/></svg>
-      <div><strong>Fresh Breeze Cleaning Services</strong><small>We reply within minutes 🇶🇦</small></div>
-    </div>
-    <button class="wa-x" onclick="closeWa()">✕</button>
-    <div class="wa-tabs">
-      <div class="wa-t on" onclick="waTab('client')">🏠 I am a Client</div>
-      <div class="wa-t" onclick="waTab('job')">💼 Job Seeker</div>
-    </div>
-    <div class="wa-pan on" id="wp-client">
-      <div class="wa-f"><label>Your Name</label><input type="text" id="wc-n" placeholder="e.g. Ahmed Al-Mansouri"/></div>
-      <div class="wa-f"><label>Location in Qatar</label><input type="text" id="wc-l" placeholder="e.g. West Bay, Lusail..."/></div>
-      <div class="wa-f"><label>Service You Need</label><select id="wc-s"><option value="">Select service...</option><option>Housemaid — Live-In</option><option>Housemaid — Live-Out</option><option>Nanny — Live-In</option><option>Nanny — Live-Out</option><option>Residential Cleaning</option><option>Commercial Cleaning</option></select></div>
-      <div class="wa-f"><label>Additional Details (Optional)</label><textarea id="wc-d" placeholder="e.g. number of children, villa or apartment..."></textarea></div>
-      <button class="wa-send" onclick="sendWaClient()"><svg viewBox="0 0 32 32"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.72.7 5.28 1.92 7.5L.5 31.5l8.28-2.16A15.43 15.43 0 0016 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm7.52 18c-.41-.2-2.44-1.2-2.82-1.34-.38-.14-.65-.2-.93.2-.27.4-1.06 1.34-1.3 1.62-.24.27-.48.3-.89.1-.41-.2-1.74-.64-3.3-2.04-1.22-1.09-2.04-2.43-2.28-2.84-.24-.41-.03-.63.18-.84.18-.18.41-.48.62-.72.2-.24.27-.41.41-.68.14-.27.07-.51-.03-.72-.1-.2-.93-2.24-1.27-3.07-.34-.8-.68-.7-.93-.7h-.79c-.27 0-.72.1-1.1.51-.38.41-1.44 1.41-1.44 3.44s1.48 3.99 1.68 4.27c.2.27 2.9 4.43 7.03 6.21.98.42 1.75.67 2.34.86.99.31 1.88.27 2.59.16.79-.12 2.44-.99 2.79-1.96.34-.96.34-1.78.24-1.96-.1-.17-.38-.27-.79-.48z"/></svg>Send to WhatsApp</button>
-    </div>
-    <div class="wa-pan" id="wp-job">
-      <div class="wa-f"><label>Your Full Name</label><input type="text" id="wj-n" placeholder="e.g. Maria Santos"/></div>
-      <div class="wa-f"><label>Nationality</label><select id="wj-nat"><option value="">Select...</option><option>Filipino</option><option>Nepali</option><option>Indian</option><option>Bangladeshi</option><option>Pakistani</option><option>African</option><option>Other</option></select></div>
-      <div class="wa-f"><label>Role Applying For</label><select id="wj-r"><option value="">Select...</option><option>Housemaid</option><option>Nanny</option></select></div>
-      <div class="wa-f"><label>Experience</label><select id="wj-e"><option value="">Select...</option><option>No experience</option><option>1-2 years</option><option>3-5 years</option><option>5+ years</option></select></div>
-      <div class="wa-f"><label>Current Location</label><input type="text" id="wj-l" placeholder="e.g. Doha or Manila, Philippines"/></div>
-      <button class="wa-send" onclick="sendWaJob()"><svg viewBox="0 0 32 32"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.72.7 5.28 1.92 7.5L.5 31.5l8.28-2.16A15.43 15.43 0 0016 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm7.52 18c-.41-.2-2.44-1.2-2.82-1.34-.38-.14-.65-.2-.93.2-.27.4-1.06 1.34-1.3 1.62-.24.27-.48.3-.89.1-.41-.2-1.74-.64-3.3-2.04-1.22-1.09-2.04-2.43-2.28-2.84-.24-.41-.03-.63.18-.84.18-.18.41-.48.62-.72.2-.24.27-.41.41-.68.14-.27.07-.51-.03-.72-.1-.2-.93-2.24-1.27-3.07-.34-.8-.68-.7-.93-.7h-.79c-.27 0-.72.1-1.1.51-.38.41-1.44 1.41-1.44 3.44s1.48 3.99 1.68 4.27c.2.27 2.9 4.43 7.03 6.21.98.42 1.75.67 2.34.86.99.31 1.88.27 2.59.16.79-.12 2.44-.99 2.79-1.96.34-.96.34-1.78.24-1.96-.1-.17-.38-.27-.79-.48z"/></svg>Apply via WhatsApp</button>
-    </div>
-  </div>
-</div>
-
-<!-- JOB LISTING MODAL -->
-<div class="lst-ov" id="modal-job" style="display:none" onclick="closeLstOut(event,'job')">
-  <div class="lst-modal" onclick="event.stopPropagation()">
-    <div class="lst-hdr">
-      <div>
-        <div class="lst-title">💼 Job Vacancies</div>
-        <div class="lst-sub">Current openings at Fresh Breeze Cleaning Services — Qatar</div>
-      </div>
-      <button class="lst-x" onclick="closeListing('job')">✕</button>
-    </div>
-    <div class="lst-body" id="job-list-body"></div>
-  </div>
-</div>
-
-<!-- CLIENT LISTING MODAL -->
-<div class="lst-ov" id="modal-client" style="display:none" onclick="closeLstOut(event,'client')">
-  <div class="lst-modal" onclick="event.stopPropagation()">
-    <div class="lst-hdr">
-      <div>
-        <div class="lst-title">🏠 Services Available</div>
-        <div class="lst-sub">Current availability &amp; service announcements</div>
-      </div>
-      <button class="lst-x" onclick="closeListing('client')">✕</button>
-    </div>
-    <div class="lst-body" id="client-list-body"></div>
-  </div>
-</div>
-
-<!-- BOOK MODAL -->
-<div class="lst-ov" id="modal-book" style="display:none" onclick="closeMdOut(event,'book')">
-  <div class="lst-modal" onclick="event.stopPropagation()" style="max-width:480px">
-    <div class="lst-hdr">
-      <div><div class="lst-title">🏠 Book a Service</div><div class="lst-sub">Fill in your details — we confirm via WhatsApp</div></div>
-      <button class="lst-x" onclick="closeModal('book')">✕</button>
-    </div>
-    <div class="lst-body">
-      <div class="f-group"><label class="f-lbl">Full Name</label><input class="f-inp" id="mbName" placeholder="Your full name"/></div>
-      <div class="f-group"><label class="f-lbl">Phone / WhatsApp</label><input class="f-inp" id="mbPhone" placeholder="+974 XXXX XXXX"/></div>
-      <div class="f-group"><label class="f-lbl">Service Needed</label><select class="f-sel" id="mbService"><option value="">Select...</option><option>Housemaid — Live-In</option><option>Housemaid — Live-Out</option><option>Nanny — Live-In</option><option>Nanny — Live-Out</option><option>Residential Cleaning</option><option>Commercial Cleaning</option></select></div>
-      <div class="f-group"><label class="f-lbl">Location in Qatar</label><input class="f-inp" id="mbLoc" placeholder="e.g. West Bay, Lusail..."/></div>
-      <div class="f-group"><label class="f-lbl">Preferred Start Date</label><input class="f-inp" id="mbDate" type="date"/></div>
-      <div class="f-group"><label class="f-lbl">Additional Notes</label><textarea class="f-txt" id="mbNotes" placeholder="Any special requirements..."></textarea></div>
-      <button class="f-sub" onclick="sendBookingWA()">📲 Send Booking via WhatsApp</button>
-    </div>
-  </div>
-</div>
-
-<!-- QUOTE MODAL -->
-<div class="lst-ov" id="modal-quote" style="display:none" onclick="closeMdOut(event,'quote')">
-  <div class="lst-modal" onclick="event.stopPropagation()" style="max-width:480px">
-    <div class="lst-hdr">
-      <div><div class="lst-title">💬 Get Free Quote</div><div class="lst-sub">We reply on WhatsApp within minutes</div></div>
-      <button class="lst-x" onclick="closeModal('quote')">✕</button>
-    </div>
-    <div class="lst-body">
-      <div class="f-group"><label class="f-lbl">Your Name</label><input class="f-inp" id="mqName" placeholder="e.g. Ahmed Al-Mansouri"/></div>
-      <div class="f-group"><label class="f-lbl">Phone / WhatsApp</label><input class="f-inp" id="mqPhone" placeholder="+974 XXXX XXXX"/></div>
-      <div class="f-group"><label class="f-lbl">Service Needed</label><select class="f-sel" id="mqService"><option value="">Select service...</option><option>Housemaid — Live-In</option><option>Housemaid — Live-Out</option><option>Nanny — Live-In</option><option>Nanny — Live-Out</option><option>Residential Cleaning</option><option>Commercial Cleaning</option></select></div>
-      <div class="f-group"><label class="f-lbl">Location in Qatar</label><select class="f-sel" id="mqLoc"><option value="">Select area...</option><option>Doha</option><option>West Bay</option><option>The Pearl</option><option>Lusail City</option><option>Al Rayyan</option><option>Al Wakrah</option><option>Al Khor</option><option>Al Daayen</option><option>Umm Salal</option><option>Other</option></select></div>
-      <div class="f-group"><label class="f-lbl">Special Requests (Optional)</label><textarea class="f-txt" id="mqNotes" placeholder="e.g. 3 children, villa, need cooking included..."></textarea></div>
-      <button class="f-sub" style="background:linear-gradient(135deg,rgba(0,119,182,.5),rgba(0,180,216,.35));border:1.5px solid rgba(0,180,216,.55)" onclick="sendQuoteMdWA()">📲 Send to WhatsApp & Get My Free Quote →</button>
-    </div>
-  </div>
-</div>
-
-<!-- APPLY MODAL -->
-<div class="lst-ov" id="modal-apply" style="display:none" onclick="closeMdOut(event,'apply')">
-  <div class="lst-modal" onclick="event.stopPropagation()" style="max-width:520px">
-    <div class="lst-hdr">
-      <div><div class="lst-title">💼 Join Our Team</div><div class="lst-sub">Full-Time · Housemaid &amp; Nanny roles · Qatar</div></div>
-      <button class="lst-x" onclick="closeModal('apply')">✕</button>
-    </div>
-    <div class="lst-body">
-      <!-- Tabs: Local / Overseas -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);margin-bottom:1.3rem">
-        <div id="atab-local" onclick="applyTab('local')" style="padding:.85rem;text-align:center;cursor:pointer;font-size:.8rem;font-weight:700;color:#7ae89a;border-bottom:2px solid #25d366;background:rgba(37,211,102,.06)">🇶🇦 Local Hire</div>
-        <div id="atab-overseas" onclick="applyTab('overseas')" style="padding:.85rem;text-align:center;cursor:pointer;font-size:.8rem;font-weight:700;color:var(--muted);border-bottom:2px solid transparent">🇵🇭 Overseas (Philippines)</div>
-      </div>
-      <div id="apan-local">
-        <div style="background:rgba(37,211,102,.07);border:1px solid rgba(37,211,102,.2);border-radius:10px;padding:.9rem;margin-bottom:1.1rem;font-size:.78rem;color:rgba(255,255,255,.7);line-height:1.6">✓ 2-yr contract &nbsp;·&nbsp; ✓ 1 day off/week &nbsp;·&nbsp; ✓ Company accommodation &nbsp;·&nbsp; ✓ Transport provided &nbsp;·&nbsp; ✓ Food allowance</div>
-        <div class="f-group"><label class="f-lbl">Full Name</label><input class="f-inp" id="alName" placeholder="Your full name"/></div>
-        <div class="f-group"><label class="f-lbl">Role Applying For</label><select class="f-sel" id="alRole"><option value="">Select...</option><option>Housemaid</option><option>Nanny</option><option>Female Cleaner</option></select></div>
-        <div class="f-group"><label class="f-lbl">Experience</label><select class="f-sel" id="alExp"><option value="">Select...</option><option>No experience (willing to train)</option><option>1-2 years</option><option>3-5 years</option><option>5+ years</option></select></div>
-        <div class="f-group"><label class="f-lbl">Current Location in Qatar</label><input class="f-inp" id="alLoc" placeholder="e.g. Doha, Al Rayyan..."/></div>
-        <div class="f-group"><label class="f-lbl">Phone / WhatsApp</label><input class="f-inp" id="alPhone" placeholder="+974 XXXX XXXX"/></div>
-        <button class="f-sub" onclick="sendApplyMdWA('local')">📲 Apply via WhatsApp</button>
-      </div>
-      <div id="apan-overseas" style="display:none">
-        <div style="background:rgba(0,180,216,.07);border:1px solid rgba(0,180,216,.2);border-radius:10px;padding:.9rem;margin-bottom:1.1rem;font-size:.78rem;color:rgba(255,255,255,.7);line-height:1.6">✓ Company visa provided &nbsp;·&nbsp; ✓ Direct hire from Philippines &nbsp;·&nbsp; ✓ 2-yr contract &nbsp;·&nbsp; ✓ Company accommodation &nbsp;·&nbsp; ✓ Transport &amp; allowances</div>
-        <div class="f-group"><label class="f-lbl">Full Name</label><input class="f-inp" id="aoName" placeholder="Your full name"/></div>
-        <div class="f-group"><label class="f-lbl">Role Applying For</label><select class="f-sel" id="aoRole"><option value="">Select...</option><option>Housemaid</option><option>Nanny</option><option>Female Cleaner</option></select></div>
-        <div class="f-group"><label class="f-lbl">Experience</label><select class="f-sel" id="aoExp"><option value="">Select...</option><option>No experience (willing to train)</option><option>1-2 years</option><option>3-5 years</option><option>5+ years</option></select></div>
-        <div class="f-group"><label class="f-lbl">Current Location (Philippines)</label><input class="f-inp" id="aoLoc" placeholder="e.g. Manila, Cebu, Davao..."/></div>
-        <div class="f-group"><label class="f-lbl">Phone / WhatsApp</label><input class="f-inp" id="aoPhone" placeholder="+63 XXXX XXXX"/></div>
-        <button class="f-sub" onclick="sendApplyMdWA('overseas')">📲 Apply via WhatsApp</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script>
-var WA='97470106086';
+/* ===== EDIT THESE ===== */
+var WA_NUMBER = "97466961305";   /* Elite Zahra WhatsApp number, digits only, with country code */
+var REVIEWS = [
+  /* Add only real reviews from real clients, for example:
+  { name: "Ahmed K.", stars: 5, text: "Fast and clear. Thank you!" }, */
+];
+/* ====================== */
 
-function openModal(id){
-  var el=document.getElementById('modal-'+id);
-  if(el){el.style.display='flex';document.body.style.overflow='hidden';}
-}
-function closeModal(id){
-  var el=document.getElementById('modal-'+id);
-  if(el){el.style.display='none';document.body.style.overflow='';}
-}
-function closeMdOut(e,id){
-  if(e.target===document.getElementById('modal-'+id))closeModal(id);
-}
+function wa(text){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
+function $(id){ return document.getElementById(id); }
 
-function openWa(e){
+$("waDirect").href = wa("Hello Elite Zahra, I would like to ask about a visa.");
+$("waFoot").href = $("waDirect").href;
+$("waDirect").target = "_blank"; $("waFoot").target = "_blank";
+
+document.querySelectorAll(".country").forEach(function(b){
+  b.addEventListener("click", function(){
+    $("country").value = b.getAttribute("data-country");
+    $("apply").scrollIntoView({behavior:"smooth"});
+    setTimeout(function(){ $("name").focus({preventScroll:true}); }, 500);
+  });
+});
+
+function makeRef(prefix){
+  var d = new Date(), pad = function(n){ return String(n).padStart(2,"0"); };
+  var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = "";
+  for(var i=0;i<4;i++){ r += chars.charAt(Math.floor(Math.random()*chars.length)); }
+  return prefix + "-" + String(d.getFullYear()).slice(2) + pad(d.getMonth()+1) + pad(d.getDate()) + "-" + r;
+}
+var today = new Date().toISOString().slice(0,10);
+$("when").min = today;
+
+$("visaForm").addEventListener("submit", function(e){
   e.preventDefault();
-  var el=document.getElementById('wa-ov');
-  if(el){el.style.display='flex';}
-}
-function closeWa(){
-  var el=document.getElementById('wa-ov');
-  if(el){el.style.display='none';}
-}
-function closeWaOut(e){
-  if(e.target===document.getElementById('wa-ov'))closeWa();
-}
-function waTab(t){
-  var tabs=document.querySelectorAll('.wa-t');
-  var pans=document.querySelectorAll('.wa-pan');
-  tabs.forEach(function(x){x.classList.remove('on');});
-  pans.forEach(function(x){x.style.display='none';});
-  if(t==='client'){
-    document.getElementById('wp-client').style.display='block';
-    tabs[0].classList.add('on');
-  } else {
-    document.getElementById('wp-job').style.display='block';
-    tabs[1].classList.add('on');
-  }
-}
-
-function enc(s){return encodeURIComponent(s);}
-
-function saveToAdmin(type,data){
-  var key=type==='job'?'oblin_job_listings':'oblin_client_listings';
-  var items=[];
-  try{items=JSON.parse(localStorage.getItem(key)||'[]');}catch(e){}
-  data.id=Date.now();
-  data.date=new Date().toISOString();
-  data.status='New';
-  items.unshift(data);
-  localStorage.setItem(key,JSON.stringify(items));
-}
-function sendWaClient(){
-  var n=document.getElementById('wc-n').value.trim();
-  var l=document.getElementById('wc-l').value.trim();
-  var s=document.getElementById('wc-s').value;
-  var d=document.getElementById('wc-d').value;
-  var m='Hello Fresh Breeze Cleaning Services! I need home staff / cleaning service.';
-  if(n)m+='%0A%0AName: '+enc(n);
-  if(s)m+='%0AService: '+enc(s);
-  if(d)m+='%0AType: '+enc(d);
-  if(l)m+='%0ALocation: '+enc(l);
-  saveToAdmin('client',{name:n,service:s,type:d,location:l,source:'Maid & Nanny'});
-  window.open('https://wa.me/'+WA+'?text='+m,'_blank');
-}
-function sendWaJob(){
-  var n=document.getElementById('wj-n').value.trim();
-  var nat=document.getElementById('wj-nat').value;
-  var r=document.getElementById('wj-r').value;
-  var e=document.getElementById('wj-e').value;
-  var l=document.getElementById('wj-l').value.trim();
-  var m='Hello Fresh Breeze Cleaning Services! I would like to apply for a job.';
-  if(n)m+='%0A%0AName: '+enc(n);
-  if(nat)m+='%0ANationality: '+enc(nat);
-  if(r)m+='%0ARole: '+enc(r);
-  if(e)m+='%0AExperience: '+enc(e);
-  if(l)m+='%0ALocation: '+enc(l);
-  saveToAdmin('job',{name:n,nationality:nat,role:r,experience:e,location:l,source:'Job Widget'});
-  window.open('https://wa.me/'+WA+'?text='+m,'_blank');
-}
-
-function sendBookingWA(){
-  var n=document.getElementById('mbName').value.trim();
-  var p=document.getElementById('mbPhone').value.trim();
-  var s=document.getElementById('mbService').value;
-  var l=document.getElementById('mbLoc').value.trim();
-  var d=document.getElementById('mbDate').value;
-  var m='Hello Fresh Breeze Cleaning Services! I would like to BOOK a service.';
-  if(n)m+='%0A%0AName: '+enc(n);
-  if(p)m+='%0APhone: '+enc(p);
-  if(s)m+='%0AService: '+enc(s);
-  if(l)m+='%0ALocation: '+enc(l);
-  if(d)m+='%0ADate: '+enc(d);
-  saveToAdmin('client',{name:n,phone:p,service:s,location:l,date:d,source:'Book a Service'});
-  window.open('https://wa.me/'+WA+'?text='+m,'_blank');
-  closeModal('book');
-}
-
-function sendQuoteMdWA(){
-  var n=document.getElementById('mqName').value.trim();
-  var p=document.getElementById('mqPhone').value.trim();
-  var s=document.getElementById('mqService').value;
-  var l=document.getElementById('mqLoc').value;
-  var m='Hello Fresh Breeze Cleaning Services! I would like a FREE QUOTE.';
-  if(n)m+='%0A%0AName: '+enc(n);
-  if(p)m+='%0APhone: '+enc(p);
-  if(s)m+='%0AService: '+enc(s);
-  if(l)m+='%0ALocation: '+enc(l);
-  saveToAdmin('client',{name:n,phone:p,service:s,location:l,source:'Free Quote'});
-  window.open('https://wa.me/'+WA+'?text='+m,'_blank');
-  closeModal('quote');
-}
-
-function sendQuoteWA(){
-  var n=document.getElementById('qName')?document.getElementById('qName').value.trim():'';
-  var p=document.getElementById('qPhone')?document.getElementById('qPhone').value.trim():'';
-  var m='Hello Fresh Breeze Cleaning Services! I would like a FREE QUOTE.';
-  if(n)m+='%0A%0AName: '+enc(n);
-  if(p)m+='%0APhone: '+enc(p);
-  window.open('https://wa.me/'+WA+'?text='+m,'_blank');
-}
-
-function applyTab(t){
-  var local=document.getElementById('apan-local');
-  var overseas=document.getElementById('apan-overseas');
-  var tl=document.getElementById('atab-local');
-  var to=document.getElementById('atab-overseas');
-  if(t==='local'){
-    local.style.display='block';overseas.style.display='none';
-    tl.style.opacity='1';to.style.opacity='.5';
-  } else {
-    local.style.display='none';overseas.style.display='block';
-    tl.style.opacity='.5';to.style.opacity='1';
-  }
-}
-
-function sendApplyMdWA(type){
-  var isLocal=type==='local';
-  var n=document.getElementById(isLocal?'alName':'aoName').value.trim();
-  var r=document.getElementById(isLocal?'alRole':'aoRole').value;
-  var e=document.getElementById(isLocal?'alExp':'aoExp').value;
-  var l=document.getElementById(isLocal?'alLoc':'aoLoc').value.trim();
-  var p=document.getElementById(isLocal?'alPhone':'aoPhone').value.trim();
-  var m='Hello Fresh Breeze Cleaning Services! I would like to APPLY - '+(isLocal?'Local Hire (Qatar)':'Overseas Applicant (Philippines)');
-  if(n)m+='%0A%0AName: '+enc(n);
-  if(r)m+='%0ARole: '+enc(r);
-  if(e)m+='%0AExperience: '+enc(e);
-  if(l)m+='%0ALocation: '+enc(l);
-  if(p)m+='%0APhone: '+enc(p);
-  window.open('https://wa.me/'+WA+'?text='+m,'_blank');
-  closeModal('apply');
-}
-
-function sendApplyWA(){
-  var m='Hello Fresh Breeze Cleaning Services! I would like to apply for a position.';
-  window.open('https://wa.me/'+WA+'?text='+m,'_blank');
-}
-
-function applyOverseasWA(type){
-  var m='Hello Fresh Breeze Cleaning Services! I would like to apply - '+enc(type);
-  window.open('https://wa.me/97470106086?text='+m,'_blank');
-}
-
-function openMob(){
-  var el=document.getElementById('mobile-menu');
-  if(el){el.classList.add('open');document.body.style.overflow='hidden';}
-}
-function closeMob(){
-  var el=document.getElementById('mobile-menu');
-  if(el){el.classList.remove('open');document.body.style.overflow='';}
-}
-
-function showStaff(t,btn){
-  document.getElementById('s-livein').style.display=t==='livein'?'grid':'none';
-  document.getElementById('s-liveout').style.display=t==='liveout'?'grid':'none';
-  document.querySelectorAll('.ttab').forEach(function(b){b.classList.remove('on');});
-  btn.classList.add('on');
-}
-
-function openListing(type){
-  var id=type==='job'?'modal-job':'modal-client';
-  var el=document.getElementById(id);
-  if(el){el.style.display='flex';}
-  renderListings(type);
-}
-function closeListing(type){
-  var id=type==='job'?'modal-job':'modal-client';
-  var el=document.getElementById(id);
-  if(el){el.style.display='none';}
-}
-function closeLstOut(e,type){
-  var id=type==='job'?'modal-job':'modal-client';
-  if(e.target===document.getElementById(id))closeListing(type);
-}
-
-function renderListings(type){
-  var isJob=type==='job';
-  var key=isJob?'oblin_job_listings':'oblin_client_listings';
-  var items=[];
-  try{items=JSON.parse(localStorage.getItem(key)||'[]');}catch(e){}
-  if(!items.length){
-    items=isJob?[
-      {title:'Housemaid - Live-In',desc:'Experienced housemaid needed for family in Doha',date:'2026-03-01'},
-      {title:'Nanny - Live-Out',desc:'Nanny needed for 2 children, Madinat Khalifa',date:'2026-03-05'},
-      {title:'Female Cleaner',desc:'Part-time cleaner for apartment in The Pearl',date:'2026-03-10'}
-    ]:[
-      {title:'Residential Cleaning',desc:'Deep cleaning service for villa in Al Waab',date:'2026-03-02'},
-      {title:'Housemaid Placement',desc:'Looking for live-in housemaid, Filipino preferred',date:'2026-03-07'},
-      {title:'Office Cleaning',desc:'Weekly office cleaning in West Bay',date:'2026-03-12'}
-    ];
-  }
-  var grid=document.querySelector('#'+(isJob?'modal-job':'modal-client')+' .lst-grid');
-  if(!grid)return;
-  grid.innerHTML=items.map(function(item){
-    return '<div class="lst-item"><div class="lst-ititle">'+item.title+'</div><div class="lst-idesc">'+item.desc+'</div><div class="lst-idate">'+item.date+'</div></div>';
-  }).join('');
-}
-
-function nbTab(f){
-  document.querySelectorAll('.nb-tab').forEach(function(b){b.classList.remove('nbon');});
-  document.getElementById('nbt-'+f).classList.add('nbon');
-  renderNb(f);
-}
-
-function renderNb(filter){
-  filter=filter||'all';
-  var posts=[];
-  try{posts=JSON.parse(localStorage.getItem('oblin_nb_posts')||'[]');}catch(e){}
-  var grid=document.getElementById('nb-grid');
-  if(!grid)return;
-  var filtered=filter==='all'?posts:posts.filter(function(p){return p.type===filter;});
-  if(!filtered.length){
-    grid.innerHTML='<div style="text-align:center;color:rgba(255,255,255,.4);padding:2rem;">No posts yet. Check back soon!</div>';
-    return;
-  }
-  grid.innerHTML=filtered.map(function(p){
-    return '<div class="nb-card"><div class="nb-type">'+p.type+'</div><div class="nb-title">'+p.title+'</div><div class="nb-desc">'+p.desc+'</div><div class="nb-date">'+p.date+'</div></div>';
-  }).join('');
-}
-
-function applyJob(title){
-  var t=decodeURIComponent(title);
-  window.open('https://wa.me/'+WA+'?text=Hello+Fresh+Breeze+Cleaning+Services!+I+would+like+to+apply+for+*'+enc(t)+'*+Thank+you!','_blank');
-}
-function enquireClient(title){
-  var t=decodeURIComponent(title);
-  window.open('https://wa.me/'+WA+'?text=Hello+Fresh+Breeze+Cleaning+Services!+I+am+interested+in+*'+enc(t)+'*+Please+send+details.','_blank');
-}
-
-// Back to top
-window.addEventListener('scroll',function(){
-  var b=document.getElementById('back-top');
-  if(b)b.style.display=window.scrollY>400?'flex':'none';
+  var ref = makeRef("EZ");
+  var email = $("email").value.trim();
+  var when = $("when").value;
+  var msg = "*New visa request - Elite Zahra*\n" +
+    "Ref: " + ref + "\n" +
+    "Date: " + new Date().toLocaleString("en-GB") + "\n\n" +
+    "Name: " + $("name").value.trim() + "\n" +
+    "WhatsApp: " + $("phone").value.trim() + "\n" +
+    "Email: " + (email || "Not given") + "\n" +
+    "Visa for: " + $("country").value + "\n" +
+    "Request type: " + $("rtype").value + "\n" +
+    "Applicants: " + $("people").value + "\n" +
+    "Travel date: " + (when || "Not given") + "\n" +
+    "Details: " + ($("details").value.trim() || "None");
+  var url = wa(msg);
+  $("okRef").textContent = "Reference: " + ref;
+  $("okLink").href = url;
+  $("okBox").hidden = false;
+  $("okBox").scrollIntoView({behavior:"smooth", block:"center"});
+  window.open(url, "_blank");
+  e.target.reset(); $("people").value = 1;
 });
 
-// Init on load
-window.addEventListener('load',function(){
-  renderNb('all');
+$("revForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var msg = "*New review - Elite Zahra*\n" +
+    "Ref: " + makeRef("RV") + "\n\n" +
+    "Name: " + $("rname").value.trim() + "\n" +
+    "Rating: " + $("rstars").value + "/5\n" +
+    "Review: " + $("rtext").value.trim() + "\n" +
+    "Permission to show on website: Yes";
+  window.open(wa(msg), "_blank");
+  e.target.reset();
 });
+
+function starText(n){ return "★★★★★".slice(0,n) + "☆☆☆☆☆".slice(0,5-n); }
+
+(function renderReviews(){
+  var list = $("revList"), box = $("ratingBox");
+  if(!REVIEWS.length){
+    var d = document.createElement("div");
+    d.className = "glass empty";
+    d.textContent = "No reviews yet. Be the first to share your experience below.";
+    list.style.display = "block"; list.appendChild(d); return;
+  }
+  var sum = 0;
+  REVIEWS.forEach(function(r){
+    sum += r.stars;
+    var c = document.createElement("div"); c.className = "glass rev";
+    var s = document.createElement("div"); s.className = "stars"; s.textContent = starText(r.stars);
+    var p = document.createElement("p"); p.textContent = r.text;
+    var n = document.createElement("small"); n.textContent = r.name;
+    c.appendChild(s); c.appendChild(p); c.appendChild(n); list.appendChild(c);
+  });
+  var avg = (sum / REVIEWS.length).toFixed(1);
+  box.innerHTML = '<div class="glass rating"><span class="stars">★</span><span></span></div>';
+  box.querySelector("span:last-child").textContent = avg + " from " + REVIEWS.length + (REVIEWS.length === 1 ? " review" : " reviews");
+})();
 </script>
-
-<script>
-// ====== SCROLL PROGRESS BAR ======
-window.addEventListener('scroll', () => {
-  const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
-  document.getElementById('scroll-bar').style.width = scrolled + '%';
-});
-
-// ====== PARALLAX BACKGROUND ======
-const parallaxBg = document.getElementById('parallax-bg');
-window.addEventListener('scroll', () => {
-  const scrollY = window.scrollY;
-  if (parallaxBg) parallaxBg.style.transform = 'translateY(' + (scrollY * 0.4) + 'px)';
-  // Particles parallax
-  const dots = document.querySelectorAll('.p-dot');
-  dots.forEach((dot, i) => {
-    const speed = 0.1 + (i * 0.05);
-    dot.style.transform = 'translateY(' + (scrollY * speed) + 'px)';
-  });
-  // Nav enhancement on scroll
-  const nav = document.querySelector('nav');
-  if (nav) {
-    if (scrollY > 60) {
-      nav.style.background = 'rgba(2,24,37,.97)';
-      nav.style.boxShadow = '0 4px 30px rgba(0,0,0,.4)';
-    } else {
-      nav.style.background = '';
-      nav.style.boxShadow = '';
-    }
-  }
-}, { passive: true });
-
-// ====== FADE IN ON SCROLL ======
-const fadeEls = document.querySelectorAll('.fade-in-up');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(el => {
-    if (el.isIntersecting) {
-      el.target.classList.add('visible');
-      observer.unobserve(el.target);
-    }
-  });
-}, { threshold: 0.15 });
-fadeEls.forEach(el => observer.observe(el));
-
-// ====== TYPEWRITER EFFECT ======
-const twEl = document.getElementById('tw-text');
-if (twEl) {
-  const words = ['professional housemaids', 'trusted nannies', 'expert cleaners', 'reliable home staff'];
-  let wi = 0, ci = 0, deleting = false;
-  function typeWriter() {
-    const word = words[wi];
-    if (!deleting) {
-      twEl.textContent = word.slice(0, ci++);
-      if (ci > word.length) { deleting = true; setTimeout(typeWriter, 1800); return; }
-    } else {
-      twEl.textContent = word.slice(0, ci--);
-      if (ci < 0) { deleting = false; wi = (wi + 1) % words.length; ci = 0; }
-    }
-    setTimeout(typeWriter, deleting ? 60 : 90);
-  }
-  typeWriter();
-}
-
-// ====== COUNT UP ANIMATION ======
-function animateCount(el, target, suffix) {
-  let start = 0;
-  const dur = 1800;
-  const step = Math.ceil(target / (dur / 16));
-  const timer = setInterval(() => {
-    start = Math.min(start + step, target);
-    el.textContent = start + suffix;
-    if (start >= target) clearInterval(timer);
-  }, 16);
-}
-
-// Trigger count-up when stats come into view
-const statVals = document.querySelectorAll('.h-stat-val, .why-tile-val');
-const countObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const el = entry.target;
-      const text = el.textContent;
-      const num = parseInt(text);
-      const suffix = text.replace(/[0-9]/g, '');
-      if (!isNaN(num) && num > 1) animateCount(el, num, suffix);
-      countObserver.unobserve(el);
-    }
-  });
-}, { threshold: 0.5 });
-statVals.forEach(el => countObserver.observe(el));
-
-// ====== CARD ENTRANCE STAGGER ======
-const cards = document.querySelectorAll('.svc-card, .rev-card, .staff-card, .why-pt');
-cards.forEach((card, i) => {
-  card.style.opacity = '0';
-  card.style.transform = 'translateY(30px)';
-  card.style.transition = `opacity .6s ease ${i * 0.07}s, transform .6s ease ${i * 0.07}s`;
-});
-const cardObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'translateY(0)';
-      cardObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1 });
-cards.forEach(card => cardObserver.observe(card));
-</script>
-
 </body>
 </html>
