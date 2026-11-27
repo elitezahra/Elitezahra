@@ -154,9 +154,158 @@ h3.mt{margin:34px 0 12px}
 .fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:40;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;text-decoration:none}
 footer .glass{align-items:center}
 .contact{display:flex;flex-wrap:wrap;gap:6px 18px;width:100%;font-size:.9rem;border-top:1px solid var(--line);padding-top:14px}
+
+/* ===== welcome intro ===== */
+#intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:#fff;color:#fff;transition:opacity .7s ease}
+#intro.out{opacity:0;pointer-events:none}
+#intro .sky{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+#intro .sky1{background:linear-gradient(180deg,#0b2d6b 0%,#3b4f9c 45%,#ff9a3d 100%)}
+#intro .sky2{background:linear-gradient(180deg,#1f78ff 0%,#6db3ff 55%,#cfe8ff 100%)}
+#intro .sky3{background:linear-gradient(180deg,#141a45 0%,#5a2f84 55%,#ff7a00 100%)}
+#intro .sky4{background:radial-gradient(520px 420px at 12% 12%,rgba(11,45,107,.14),transparent 70%),radial-gradient(520px 440px at 90% 25%,rgba(255,122,0,.14),transparent 70%),#fff}
+#intro[data-s="1"] .sky1,#intro[data-s="2"] .sky2,#intro[data-s="3"] .sky3,#intro[data-s="4"] .sky4{opacity:1}
+#intro .sun{position:absolute;left:68%;bottom:0;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,#fff6d6 0%,#ffd36b 55%,rgba(255,190,80,0) 72%);transform:translate(-50%,40%);
+  transition:transform 3.2s ease,opacity 1.2s ease;opacity:.95}
+#intro[data-s="1"] .sun{transform:translate(-50%,-30%)}
+#intro[data-s="2"] .sun{transform:translate(-50%,-260%);left:30%}
+#intro[data-s="3"] .sun{transform:translate(-50%,120%);left:30%}
+#intro[data-s="4"] .sun{opacity:0}
+#intro .stars{position:absolute;inset:0 0 40% 0;opacity:0;transition:opacity 1.6s}
+#intro[data-s="3"] .stars{opacity:1}
+#intro .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+#intro .city{position:absolute;left:0;right:0;bottom:0;width:100%;height:58%;transition:opacity 1.2s}
+#intro[data-s="4"] .city{opacity:.14}
+#intro .bld{transition:fill 1.4s}
+#intro .win{fill:#ffd36b;opacity:0;transition:opacity 1.6s}
+#intro[data-s="3"] .win{opacity:.9;animation:tw 3s ease-in-out infinite}
+#intro .dhow{animation:sail 16s linear infinite}
+@keyframes sail{from{transform:translateX(-180px)}to{transform:translateX(1380px)}}
+#intro .wave{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+#intro .bgm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#intro .bgi{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s;animation:kb 12s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+#intro.media .city,#intro.media .sun,#intro.media .stars{display:none}
+#intro.media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.2) 50%,rgba(0,0,0,.45))}
+#intro.media[data-s="4"]::after{background:rgba(255,255,255,.55)}
+#introCap{position:absolute;left:0;right:0;top:24%;text-align:center;padding:0 24px;z-index:3;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+#introCap h2{font-size:clamp(2rem,7vw,4.2rem);line-height:1.08;letter-spacing:-.03em;margin:0;font-weight:700}
+#introCap p{margin-top:12px;font-size:clamp(1rem,2.6vw,1.35rem);opacity:.92}
+#introCap .in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+#introCap .w{display:inline-block;margin:0 .18em;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+#introFinal{position:absolute;inset:0;display:grid;place-items:center;z-index:4;opacity:0;pointer-events:none;transition:opacity .9s .3s}
+#intro[data-s="4"] #introFinal{opacity:1;pointer-events:auto}
+#introFinal .glass{padding:30px 34px;text-align:center;max-width:min(92vw,520px)}
+#introFinal img{width:min(70vw,360px);height:auto;display:block;margin:0 auto 18px}
+#introFinal p{color:var(--mute);margin-bottom:18px}
+#introSkip{position:absolute;z-index:5;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:9px 18px;border-radius:999px;border:0;cursor:pointer}
+#introBar{position:absolute;z-index:5;left:0;top:0;height:3px;width:0;background:#ff7a00}
+#intro[data-run="1"] #introBar{width:100%;transition:width 9.8s linear}
+@media(prefers-reduced-motion:reduce){#intro *{animation:none!important}}
 </style>
 </head>
 <body>
+<div id="intro" data-s="0" role="dialog" aria-label="Welcome to Elite Zahra">
+  <div class="sky sky1"></div><div class="sky sky2"></div><div class="sky sky3"></div><div class="sky sky4"></div>
+  <div id="introMedia"></div>
+  <div class="stars" id="introStars"></div><div class="sun"></div>
+  <svg class="city" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <g><rect class="bld" x="0" y="230" width="50" height="150" fill="#143f8f" opacity=".55"/><rect class="bld" x="95" y="190" width="40" height="190" fill="#143f8f" opacity=".55"/><rect class="bld" x="210" y="210" width="36" height="170" fill="#143f8f" opacity=".55"/><rect class="bld" x="300" y="170" width="52" height="210" fill="#143f8f" opacity=".55"/><rect class="bld" x="440" y="220" width="46" height="160" fill="#143f8f" opacity=".55"/><rect class="bld" x="540" y="150" width="44" height="230" fill="#143f8f" opacity=".55"/><rect class="bld" x="655" y="190" width="40" height="190" fill="#143f8f" opacity=".55"/><rect class="bld" x="760" y="210" width="60" height="170" fill="#143f8f" opacity=".55"/><rect class="bld" x="880" y="170" width="44" height="210" fill="#143f8f" opacity=".55"/><rect class="bld" x="990" y="200" width="50" height="180" fill="#143f8f" opacity=".55"/><rect class="bld" x="1090" y="160" width="40" height="220" fill="#143f8f" opacity=".55"/><rect class="bld" x="1150" y="220" width="50" height="160" fill="#143f8f" opacity=".55"/></g>
+  <g><rect class="bld" data-b="1" x="40" y="270" width="60" height="110" fill="#0b2d6b"/><rect class="bld" data-b="1" x="110" y="220" width="46" height="160" fill="#0b2d6b"/><rect class="bld" data-b="1" x="165" y="260" width="38" height="120" fill="#0b2d6b"/><rect class="bld" data-b="1" x="250" y="230" width="56" height="150" fill="#0b2d6b"/><rect class="bld" data-b="1" x="320" y="280" width="44" height="100" fill="#0b2d6b"/><rect class="bld" data-b="1" x="380" y="210" width="60" height="170" fill="#0b2d6b"/><rect class="bld" data-b="1" x="450" y="250" width="40" height="130" fill="#0b2d6b"/><rect class="bld" data-b="1" x="490" y="190" width="50" height="190" fill="#0b2d6b"/><rect class="bld" data-b="1" x="560" y="180" width="40" height="200" fill="#0b2d6b"/><rect class="bld" data-b="1" x="612" y="140" width="46" height="240" fill="#0b2d6b"/><rect class="bld" data-b="1" x="668" y="200" width="40" height="180" fill="#0b2d6b"/><rect class="bld" data-b="1" x="718" y="165" width="36" height="215" fill="#0b2d6b"/><rect class="bld" data-b="1" x="766" y="220" width="48" height="160" fill="#0b2d6b"/><rect class="bld" data-b="1" x="824" y="175" width="40" height="205" fill="#0b2d6b"/><rect class="bld" data-b="1" x="1060" y="230" width="50" height="150" fill="#0b2d6b"/><rect class="bld" data-b="1" x="1120" y="265" width="44" height="115" fill="#0b2d6b"/><rect class="bld" data-b="1" x="1170" y="210" width="40" height="170" fill="#0b2d6b"/>
+    <rect class="bld" x="190" y="130" width="16" height="250" fill="#0b2d6b"/><ellipse class="bld" cx="198" cy="122" rx="22" ry="30" fill="#0b2d6b"/>
+    <rect class="bld" data-b="1" x="880" y="318" width="170" height="62" fill="#0b2d6b"/><path class="bld" d="M920 318a40 40 0 0 1 80 0z" fill="#0b2d6b"/>
+    <polygon class="bld" points="1010,380 1030,150 1060,150 1048,380" fill="#0b2d6b"/>
+  </g>
+  <g id="wins"></g>
+  <rect x="0" y="376" width="1200" height="50" fill="#0a2559"/>
+  <g class="dhow"><path d="M0 392l16-14h74l14 14z" fill="#ff7a00"/><path d="M48 376V320l38 52z" fill="#fff6e8"/><path d="M44 376V334l-26 40z" fill="#ffe2bd"/></g>
+  <path class="wave" d="M0 404q50-8 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+</svg>
+  <div id="introBar"></div>
+  <button id="introSkip" class="glass" type="button">Skip</button>
+  <div id="introCap" aria-live="polite"></div>
+  <div id="introFinal"><div class="glass">
+    <img src="logo-full.png" alt="Elite Zahra">
+    <p>Visas, jobs and home staff in Qatar.</p>
+    <button class="btn" id="introEnter" type="button">Enter site</button>
+  </div></div>
+</div>
+<script>
+(function(){
+  var el = document.getElementById("intro"), seen = false;
+  try{ seen = sessionStorage.getItem("ezIntro") === "1"; }catch(e){}
+  if(seen){ el.remove(); return; }
+  document.documentElement.style.overflow = "hidden";
+
+  /* ===== OPTIONAL: your own photos or video ===== */
+  var INTRO_IMAGES = [];   /* for example ["qatar1.jpg","qatar2.jpg","qatar3.jpg"] uploaded next to index.html */
+  var INTRO_VIDEO = "";    /* for example "intro.mp4" */
+  /* =============================================== */
+
+  var $ = function(i){ return document.getElementById(i); }, cap = $("introCap"), t = [];
+  // lit windows on the front buildings
+  var wins = $("wins"), ns = "http://www.w3.org/2000/svg";
+  el.querySelectorAll('.bld[data-b]').forEach(function(b){
+    var x = +b.getAttribute("x"), y = +b.getAttribute("y"), w = +b.getAttribute("width"), h = +b.getAttribute("height");
+    for(var i=0;i<Math.floor(w*h/900);i++){
+      var r = document.createElementNS(ns,"rect");
+      r.setAttribute("class","win"); r.setAttribute("width","4"); r.setAttribute("height","6");
+      r.setAttribute("x", x + 6 + Math.random()*(w-14)); r.setAttribute("y", y + 8 + Math.random()*(h-20));
+      r.style.animationDelay = (Math.random()*3) + "s"; wins.appendChild(r);
+    }
+  });
+  var st = $("introStars");
+  for(var i=0;i<42;i++){ var d = document.createElement("i"); d.style.left = Math.random()*100 + "%"; d.style.top = Math.random()*100 + "%"; d.style.animationDelay = Math.random()*2.4 + "s"; st.appendChild(d); }
+
+  // optional media
+  var m = $("introMedia");
+  if(INTRO_VIDEO){
+    el.classList.add("media");
+    var v = document.createElement("video"); v.className = "bgm"; v.src = INTRO_VIDEO; v.muted = true; v.autoplay = true; v.loop = true; v.playsInline = true; m.appendChild(v);
+  } else if(INTRO_IMAGES.length){
+    el.classList.add("media");
+    INTRO_IMAGES.forEach(function(u){ var d = document.createElement("div"); d.className = "bgi"; d.style.backgroundImage = "url(" + u + ")"; m.appendChild(d); });
+    var k = 0, imgs = m.children; imgs[0].style.opacity = 1;
+    setInterval(function(){ imgs[k].style.opacity = 0; k = (k+1) % imgs.length; imgs[k].style.opacity = 1; }, 2800);
+  }
+
+  function say(h, p, words){
+    cap.innerHTML = "";
+    var e = document.createElement("h2");
+    if(words){ words.forEach(function(w,i){ var s = document.createElement("span"); s.className = "w"; s.textContent = w; s.style.animationDelay = (i*0.55) + "s"; e.appendChild(s); }); }
+    else { e.textContent = h; e.className = "in"; }
+    cap.appendChild(e);
+    if(p){ var q = document.createElement("p"); q.textContent = p; q.className = "in"; q.style.animationDelay = ".35s"; cap.appendChild(q); }
+  }
+  function scene(n){
+    el.setAttribute("data-s", n);
+    if(n === 1) say("Welcome to Qatar", "Welcome to Elite Zahra");
+    if(n === 2) say("We connect people and homes across Qatar");
+    if(n === 3) say("", "", ["Visas.","Jobs.","Home staff."]);
+    if(n === 4) cap.innerHTML = "";
+  }
+  function close(){
+    t.forEach(clearTimeout);
+    try{ sessionStorage.setItem("ezIntro","1"); }catch(e){}
+    el.classList.add("out"); document.documentElement.style.overflow = "";
+    setTimeout(function(){ el.remove(); }, 800);
+  }
+  $("introSkip").addEventListener("click", close);
+  $("introEnter").addEventListener("click", close);
+  document.addEventListener("keydown", function(e){ if(el.isConnected && (e.key === "Escape" || e.key === "Enter")) close(); });
+
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ scene(4); return; }
+  scene(1);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.setAttribute("data-run","1"); }); });
+  t.push(setTimeout(function(){ scene(2); }, 3200));
+  t.push(setTimeout(function(){ scene(3); }, 6400));
+  t.push(setTimeout(function(){ scene(4); }, 9800));
+})();
+</script>
+
 <nav><div class="bar glass">
   <a class="brand" href="#top"><img src="logo-mark.png" alt="" width="44" height="20" style="height:26px;width:auto"><span>Elite Zahra</span></a>
   <div class="links"><a href="#visas">Visas</a><a href="#jobs">Jobs</a><a href="#home">Home staff</a><a href="#reviews">Reviews</a><a class="pill" id="waNav" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
