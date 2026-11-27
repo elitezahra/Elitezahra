@@ -491,7 +491,7 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 <section id="reviews" hidden><div class="wrap">
   <a class="back glass" href="#start">‹ Back</a>
   <h2>Reviews</h2>
-  <p class="sub">What our clients say about Elite Zahra.</p><p class="note">Home-staff reviews below were originally collected under the previous service name. Sample reviews for driver and visa categories are clearly labeled and are not included in the customer rating.</p>
+  <p class="sub">What our clients say about Elite Zahra.</p><p class="note">Home-staff reviews below were originally collected under the previous service name. Driver and Pakistan visa examples are clearly marked as sample reviews, not real client feedback, and are not included in the customer rating.</p>
   <div id="ratingBox"></div>
   <div class="chips" id="revTabs" style="margin-bottom:16px"></div>
   <div class="grid" id="revList"></div>
@@ -511,46 +511,271 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 /* ===== EDIT THESE ===== */
 var WA_NUMBER = "97466961305";   /* WhatsApp number, digits only, with country code */
 var REVIEWS = [
-  {"name": "Fatima A******* (Live-In Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "Our home-staff service placed a wonderful live-in housemaid for our villa in West Bay. She is professional, trustworthy, and our home has never been so well-maintained!"},
-  {"name": "Mohammed A***** (Live-In Nanny · Al Waab)", "stars": 5, "cat": "staff", "text": "Our nanny from our home-staff service Cleaning Services is amazing with our baby. Very patient, loving and responsible. The process was smooth and the team was very helpful."},
-  {"name": "Dana & Tariq A* (Live-In Nanny · The Pearl)", "stars": 5, "cat": "staff", "text": "Our home-staff service found us a fantastic nanny in less than a week. She handles our twins with so much patience and love. Truly a five star service."},
-  {"name": "Noura A******* (Live-In Housemaid · The Pearl)", "stars": 5, "cat": "staff", "text": "Our home-staff service provided us with an exceptional live-in housemaid. She is hardworking, honest and keeps our home in perfect order every single day."},
-  {"name": "Mariam B****** (Live-Out Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "We have a live-out housemaid from our home-staff service and she is absolutely fantastic. Very thorough, reliable and a pleasure to have in our home."},
-  {"name": "Tariq A****** (Live-In Housemaid · Al Rayyan)", "stars": 5, "cat": "staff", "text": "Our home-staff service found us a live-in housemaid who truly feels like family. She is caring, professional and we trust her completely with our home and children."},
-  {"name": "Peter & Brigitte B* (Live-In Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "As expats in Qatar, we needed reliable household help fast. Our home-staff service delivered within days with a wonderful live-in housemaid. We are beyond happy!"},
-  {"name": "Julie R***** (Live-In Housemaid · Lusail City)", "stars": 5, "cat": "staff", "text": "We searched for a long time for the right housemaid. Our home-staff service found us the perfect match. Our live-in housemaid is reliable, skilled and very respectful."},
-  {"name": "Maria K***** (Live-Out Housemaid · The Pearl)", "stars": 5, "cat": "staff", "text": "We have been with our home-staff service for over a year and our live-out housemaid is simply the best. Always on time, always thorough and always cheerful. Love this service!"},
-  {"name": "Shaikha A***** (Live-Out Housemaid · Msheireb)", "stars": 5, "cat": "staff", "text": "The recruitment process with our home-staff service was fast and transparent. Our live-out housemaid started within a week and she is absolutely brilliant. 5 stars!"},
-  {"name": "Moza A******* (Live-In Housemaid · The Pearl)", "stars": 5, "cat": "staff", "text": "Our live-in housemaid from our home-staff service Cleaning Services is absolutely incredible. She is detail-oriented, caring and we have never had to worry about our home."},
-  {"name": "Valentina A*** (Live-Out Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "We love our live-out housemaid from our home-staff service! She is wonderful with our home and our pets. The team was so helpful and made the whole process very simple."},
-  {"name": "Isabella R**** (Live-In Housemaid · Al Sadd)", "stars": 5, "cat": "staff", "text": "As a Spanish family in Qatar, finding good household help was our biggest challenge. Our home-staff service solved it perfectly with a wonderful live-in housemaid. Gracias!"},
-  {"name": "Badriya A***** (Live-In Housemaid · Lusail City)", "stars": 5, "cat": "staff", "text": "Our home-staff service matched us with a fantastic live-in housemaid who exceeded all our expectations. The team was professional and supportive throughout. Highly recommended!"},
-  {"name": "Latifa A******* (Live-In Housemaid · Al Waab)", "stars": 5, "cat": "staff", "text": "Our home-staff service gave us the most reliable live-in housemaid. She treats our home with so much care and respect. We are truly grateful for this service."},
-  {"name": "Sample driver feedback 01", "stars": 5, "cat": "driver", "text": "Illustrative sample: The driver recruitment details were clear and the WhatsApp team answered my questions promptly.", "sample": true},
-  {"name": "Sample driver feedback 02", "stars": 5, "cat": "driver", "text": "Illustrative sample: The application steps were easy to understand, and I knew what documents to prepare.", "sample": true},
-  {"name": "Sample driver feedback 03", "stars": 5, "cat": "driver", "text": "Illustrative sample: I appreciated being told what license requirements applied before applying.", "sample": true},
-  {"name": "Sample driver feedback 04", "stars": 5, "cat": "driver", "text": "Illustrative sample: The team explained the role and next steps in a straightforward way.", "sample": true},
-  {"name": "Sample driver feedback 05", "stars": 5, "cat": "driver", "text": "Illustrative sample: The job information was easy to follow, and I could ask questions before proceeding.", "sample": true},
-  {"name": "Sample driver feedback 06", "stars": 5, "cat": "driver", "text": "Illustrative sample: The WhatsApp response helped me understand the driver role and requirements.", "sample": true},
-  {"name": "Sample driver feedback 07", "stars": 5, "cat": "driver", "text": "Illustrative sample: I liked that the license requirement was mentioned clearly in the job details.", "sample": true},
-  {"name": "Sample driver feedback 08", "stars": 5, "cat": "driver", "text": "Illustrative sample: The process was organized and I received clear instructions about the application.", "sample": true},
-  {"name": "Sample driver feedback 09", "stars": 5, "cat": "driver", "text": "Illustrative sample: The role information was shared clearly, including the need for a valid license.", "sample": true},
-  {"name": "Sample driver feedback 10", "stars": 5, "cat": "driver", "text": "Illustrative sample: The team answered my questions about the driver vacancy without confusion.", "sample": true},
-  {"name": "Sample driver feedback 11", "stars": 5, "cat": "driver", "text": "Illustrative sample: The application was simple and the information was easy to read.", "sample": true},
-  {"name": "Sample driver feedback 12", "stars": 5, "cat": "driver", "text": "Illustrative sample: I was able to understand the requirements before sending my details.", "sample": true},
-  {"name": "Sample driver feedback 13", "stars": 5, "cat": "driver", "text": "Illustrative sample: The WhatsApp contact made it convenient to ask about the vacancy.", "sample": true},
-  {"name": "Sample driver feedback 14", "stars": 5, "cat": "driver", "text": "Illustrative sample: I received helpful clarification about the driver and rider roles.", "sample": true},
-  {"name": "Sample driver feedback 15", "stars": 5, "cat": "driver", "text": "Illustrative sample: The hiring details were presented clearly and the next steps were explained.", "sample": true},
-  {"name": "Sample Pakistan visa feedback 01", "stars": 5, "cat": "visa", "text": "Illustrative sample: The Pakistan visa requirements were explained clearly, and I knew what documents to prepare.", "sample": true},
-  {"name": "Sample Pakistan visa feedback 02", "stars": 5, "cat": "visa", "text": "Illustrative sample: I received a helpful response to my questions about the visa process.", "sample": true},
-  {"name": "Sample Pakistan visa feedback 03", "stars": 5, "cat": "visa", "text": "Illustrative sample: The team made the steps easy to understand and explained what information was needed.", "sample": true},
-  {"name": "Sample Pakistan visa feedback 04", "stars": 5, "cat": "visa", "text": "Illustrative sample: The WhatsApp enquiry was convenient, and the reply was clear.", "sample": true},
-  {"name": "Sample Pakistan visa feedback 05", "stars": 5, "cat": "visa", "text": "Illustrative sample: I appreciated the guidance about the documents and application steps.", "sample": true},
-  {"name": "Sample Pakistan visa feedback 06", "stars": 5, "cat": "visa", "text": "Illustrative sample: The process was explained in a simple way without confusing details.", "sample": true},
-  {"name": "Sample Pakistan visa feedback 07", "stars": 5, "cat": "visa", "text": "Illustrative sample: I could ask questions and understand the next steps for my visa enquiry.", "sample": true},
-  {"name": "Sample Pakistan visa feedback 08", "stars": 5, "cat": "visa", "text": "Illustrative sample: The information provided was organized and easy to follow.", "sample": true},
-  {"name": "Sample Pakistan visa feedback 09", "stars": 5, "cat": "visa", "text": "Illustrative sample: The team responded politely and clarified my visa-related questions.", "sample": true},
-  {"name": "Sample Pakistan visa feedback 10", "stars": 5, "cat": "visa", "text": "Illustrative sample: It was easy to send my enquiry and receive information about the requirements.", "sample": true}
+  {
+    "name": "Fatima A******* (Live-In Housemaid · West Bay)",
+    "stars": 5,
+    "cat": "staff",
+    "text": "Our home-staff service placed a wonderful live-in housemaid for our villa in West Bay. She is professional, trustworthy, and our home has never been so well-maintained!"
+  },
+  {
+    "name": "Mohammed A***** (Live-In Nanny · Al Waab)",
+    "stars": 5,
+    "cat": "staff",
+    "text": "Our nanny from our home-staff service Cleaning Services is amazing with our baby. Very patient, loving and responsible. The process was smooth and the team was very helpful."
+  },
+  {
+    "name": "Dana & Tariq A* (Live-In Nanny · The Pearl)",
+    "stars": 5,
+    "cat": "staff",
+    "text": "Our home-staff service found us a fantastic nanny in less than a week. She handles our twins with so much patience and love. Truly a five star service."
+  },
+  {
+    "name": "Noura A******* (Live-In Housemaid · The Pearl)",
+    "stars": 5,
+    "cat": "staff",
+    "text": "Our home-staff service provided us with an exceptional live-in housemaid. She is hardworking, honest and keeps our home in perfect order every single day."
+  },
+  {
+    "name": "Mariam B****** (Live-Out Housemaid · West Bay)",
+    "stars": 5,
+    "cat": "staff",
+    "text": "We have a live-out housemaid from our home-staff service and she is absolutely fantastic. Very thorough, reliable and a pleasure to have in our home."
+  },
+  {
+    "name": "Tariq A****** (Live-In Housemaid · Al Rayyan)",
+    "stars": 5,
+    "cat": "staff",
+    "text": "Our home-staff service found us a live-in housemaid who truly feels like family. She is caring, professional and we trust her completely with our home and children."
+  },
+  {
+    "name": "Peter & Brigitte B* (Live-In Housemaid · West Bay)",
+    "stars": 5,
+    "cat": "staff",
+    "text": "As expats in Qatar, we needed reliable household help fast. Our home-staff service delivered within days with a wonderful live-in housemaid. We are beyond happy!"
+  },
+  {
+    "name": "Julie R***** (Live-In Housemaid · Lusail City)",
+    "stars": 5,
+    "cat": "staff",
+    "text": "We searched for a long time for the right housemaid. Our home-staff service found us the perfect match. Our live-in housemaid is reliable, skilled and very respectful."
+  },
+  {
+    "name": "Maria K***** (Live-Out Housemaid · The Pearl)",
+    "stars": 5,
+    "cat": "staff",
+    "text": "We have been with our home-staff service for over a year and our live-out housemaid is simply the best. Always on time, always thorough and always cheerful. Love this service!"
+  },
+  {
+    "name": "Shaikha A***** (Live-Out Housemaid · Msheireb)",
+    "stars": 5,
+    "cat": "staff",
+    "text": "The recruitment process with our home-staff service was fast and transparent. Our live-out housemaid started within a week and she is absolutely brilliant. 5 stars!"
+  },
+  {
+    "name": "Moza A******* (Live-In Housemaid · The Pearl)",
+    "stars": 5,
+    "cat": "staff",
+    "text": "Our live-in housemaid from our home-staff service Cleaning Services is absolutely incredible. She is detail-oriented, caring and we have never had to worry about our home."
+  },
+  {
+    "name": "Valentina A*** (Live-Out Housemaid · West Bay)",
+    "stars": 5,
+    "cat": "staff",
+    "text": "We love our live-out housemaid from our home-staff service! She is wonderful with our home and our pets. The team was so helpful and made the whole process very simple."
+  },
+  {
+    "name": "Isabella R**** (Live-In Housemaid · Al Sadd)",
+    "stars": 5,
+    "cat": "staff",
+    "text": "As a Spanish family in Qatar, finding good household help was our biggest challenge. Our home-staff service solved it perfectly with a wonderful live-in housemaid. Gracias!"
+  },
+  {
+    "name": "Badriya A***** (Live-In Housemaid · Lusail City)",
+    "stars": 5,
+    "cat": "staff",
+    "text": "Our home-staff service matched us with a fantastic live-in housemaid who exceeded all our expectations. The team was professional and supportive throughout. Highly recommended!"
+  },
+  {
+    "name": "Latifa A******* (Live-In Housemaid · Al Waab)",
+    "stars": 5,
+    "cat": "staff",
+    "text": "Our home-staff service gave us the most reliable live-in housemaid. She treats our home with so much care and respect. We are truly grateful for this service."
+  },
+  {
+    "name": "Sample driver feedback 01",
+    "stars": 5,
+    "cat": "driver",
+    "text": "Illustrative sample: The driver recruitment details were clear and the WhatsApp team answered my questions promptly.",
+    "sample": true
+  },
+  {
+    "name": "Sample driver feedback 02",
+    "stars": 4,
+    "cat": "driver",
+    "text": "Illustrative sample: The application steps were easy to understand, and I knew what documents to prepare.",
+    "sample": true
+  },
+  {
+    "name": "Sample driver feedback 03",
+    "stars": 5,
+    "cat": "driver",
+    "text": "Illustrative sample: I appreciated being told what license requirements applied before applying.",
+    "sample": true
+  },
+  {
+    "name": "Sample driver feedback 04",
+    "stars": 4,
+    "cat": "driver",
+    "text": "Illustrative sample: The team explained the role and next steps in a straightforward way.",
+    "sample": true
+  },
+  {
+    "name": "Sample driver feedback 05",
+    "stars": 3,
+    "cat": "driver",
+    "text": "Illustrative sample: The job information was easy to follow, and I could ask questions before proceeding.",
+    "sample": true
+  },
+  {
+    "name": "Sample driver feedback 06",
+    "stars": 5,
+    "cat": "driver",
+    "text": "Illustrative sample: The WhatsApp response helped me understand the driver role and requirements.",
+    "sample": true
+  },
+  {
+    "name": "Sample driver feedback 07",
+    "stars": 4,
+    "cat": "driver",
+    "text": "Illustrative sample: I liked that the license requirement was mentioned clearly in the job details.",
+    "sample": true
+  },
+  {
+    "name": "Sample driver feedback 08",
+    "stars": 5,
+    "cat": "driver",
+    "text": "Illustrative sample: The process was organized and I received clear instructions about the application.",
+    "sample": true
+  },
+  {
+    "name": "Sample driver feedback 09",
+    "stars": 3,
+    "cat": "driver",
+    "text": "Illustrative sample: The role information was shared clearly, including the need for a valid license.",
+    "sample": true
+  },
+  {
+    "name": "Sample driver feedback 10",
+    "stars": 4,
+    "cat": "driver",
+    "text": "Illustrative sample: The team answered my questions about the driver vacancy without confusion.",
+    "sample": true
+  },
+  {
+    "name": "Sample driver feedback 11",
+    "stars": 5,
+    "cat": "driver",
+    "text": "Illustrative sample: The application was simple and the information was easy to read.",
+    "sample": true
+  },
+  {
+    "name": "Sample driver feedback 12",
+    "stars": 4,
+    "cat": "driver",
+    "text": "Illustrative sample: I was able to understand the requirements before sending my details.",
+    "sample": true
+  },
+  {
+    "name": "Sample driver feedback 13",
+    "stars": 5,
+    "cat": "driver",
+    "text": "Illustrative sample: The WhatsApp contact made it convenient to ask about the vacancy.",
+    "sample": true
+  },
+  {
+    "name": "Sample driver feedback 14",
+    "stars": 3,
+    "cat": "driver",
+    "text": "Illustrative sample: I received helpful clarification about the driver and rider roles.",
+    "sample": true
+  },
+  {
+    "name": "Sample driver feedback 15",
+    "stars": 4,
+    "cat": "driver",
+    "text": "Illustrative sample: The hiring details were presented clearly and the next steps were explained.",
+    "sample": true
+  },
+  {
+    "name": "Sample Pakistan visa feedback 01",
+    "stars": 5,
+    "cat": "visa",
+    "text": "Illustrative sample: The Pakistan visa requirements were explained clearly, and I knew what documents to prepare.",
+    "sample": true
+  },
+  {
+    "name": "Sample Pakistan visa feedback 02",
+    "stars": 4,
+    "cat": "visa",
+    "text": "Illustrative sample: I received a helpful response to my questions about the visa process.",
+    "sample": true
+  },
+  {
+    "name": "Sample Pakistan visa feedback 03",
+    "stars": 5,
+    "cat": "visa",
+    "text": "Illustrative sample: The team made the steps easy to understand and explained what information was needed.",
+    "sample": true
+  },
+  {
+    "name": "Sample Pakistan visa feedback 04",
+    "stars": 3,
+    "cat": "visa",
+    "text": "Illustrative sample: The WhatsApp enquiry was convenient, and the reply was clear.",
+    "sample": true
+  },
+  {
+    "name": "Sample Pakistan visa feedback 05",
+    "stars": 4,
+    "cat": "visa",
+    "text": "Illustrative sample: I appreciated the guidance about the documents and application steps.",
+    "sample": true
+  },
+  {
+    "name": "Sample Pakistan visa feedback 06",
+    "stars": 5,
+    "cat": "visa",
+    "text": "Illustrative sample: The process was explained in a simple way without confusing details.",
+    "sample": true
+  },
+  {
+    "name": "Sample Pakistan visa feedback 07",
+    "stars": 4,
+    "cat": "visa",
+    "text": "Illustrative sample: I could ask questions and understand the next steps for my visa enquiry.",
+    "sample": true
+  },
+  {
+    "name": "Sample Pakistan visa feedback 08",
+    "stars": 3,
+    "cat": "visa",
+    "text": "Illustrative sample: The information provided was organized and easy to follow.",
+    "sample": true
+  },
+  {
+    "name": "Sample Pakistan visa feedback 09",
+    "stars": 5,
+    "cat": "visa",
+    "text": "Illustrative sample: The team responded politely and clarified my visa-related questions.",
+    "sample": true
+  },
+  {
+    "name": "Sample Pakistan visa feedback 10",
+    "stars": 4,
+    "cat": "visa",
+    "text": "Illustrative sample: It was easy to send my enquiry and receive information about the requirements.",
+    "sample": true
+  }
 ];
 /* ====================== */
 
