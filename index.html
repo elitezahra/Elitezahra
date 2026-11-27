@@ -168,7 +168,7 @@ footer .glass{align-items:center}
 #intro{background:#102b48}
 #intro .sky,#intro .sun,#intro .stars,#intro .city{display:none!important}
 #introMedia{position:absolute;inset:0;overflow:hidden;background:#153956}
-#introMedia .realistic-scene{position:absolute;inset:-2%;background-image:url("doha-dhow-sailing.gif");background-size:cover;background-position:center 57%;transform:scale(1.04);animation:sceneDrift 18s ease-in-out infinite alternate;will-change:transform}
+#introMedia video.realistic-scene{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;object-position:center 57%;transform:scale(1.04);animation:sceneDrift 18s ease-in-out infinite alternate;will-change:transform}
 #introMedia .realistic-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,20,42,.18) 0%,rgba(5,20,42,.04) 38%,rgba(4,24,42,.24) 72%,rgba(4,20,36,.56) 100%)}
 #intro.media #introMedia:before{content:"";position:absolute;z-index:1;left:-10%;right:-10%;height:20%;bottom:5%;background:repeating-linear-gradient(178deg,transparent 0 13px,rgba(255,255,255,.13) 14px,transparent 16px 28px);opacity:.32;animation:waterGlide 7s linear infinite}
 #introCap{top:12%;text-shadow:0 3px 28px rgba(0,0,0,.62)}
@@ -177,7 +177,7 @@ footer .glass{align-items:center}
 #introFinal .glass{background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 @keyframes sceneDrift{0%{transform:scale(1.04) translate3d(-.5%,0,0)}100%{transform:scale(1.13) translate3d(.5%,-.6%,0)}}
 @keyframes waterGlide{from{transform:translateX(-2%)}to{transform:translateX(2%)}}
-@media(max-width:600px){#introMedia .realistic-scene{background-position:48% 58%;transform:scale(1.12)}#introCap{top:13%;padding:0 18px}#introCap h2{font-size:clamp(1.9rem,9vw,3rem)}}
+@media(max-width:600px){#introMedia video.realistic-scene{object-position:48% 58%;transform:scale(1.12)}#introCap{top:13%;padding:0 18px}#introCap h2{font-size:clamp(1.9rem,9vw,3rem)}}
 @media(prefers-reduced-motion:reduce){#introMedia .realistic-scene,#intro.media #introMedia:before{animation:none!important}}
 
 /* ===== welcome intro ===== */
@@ -278,7 +278,7 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 <body>
 <div id="intro" data-s="0" role="dialog" aria-label="Welcome to Elite Zahra">
   <div class="sky sky1"></div><div class="sky sky2"></div><div class="sky sky3"></div><div class="sky sky4"></div>
-  <div id="introMedia"><div class="realistic-scene" role="img" aria-label="Traditional dhow sailing across Doha waterfront at sunset"></div></div>
+  <div id="introMedia"><video class="realistic-scene" autoplay muted loop playsinline preload="auto" aria-label="Traditional dhow sailing across Doha waterfront at sunset"><source src="doha-dhow-sailing.mp4" type="video/mp4"></video></div>
   <div class="stars" id="introStars"></div><div class="sun"></div>
   <svg class="city" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
@@ -423,7 +423,7 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
   </div>
   <h3 class="mt" id="apply">Request your visa</h3>
   <div id="f-visa"></div>
-  <div class="revblock" data-cats="visa"></div>
+  <div class="revblock" data-cats="visa" data-title="Pakistan visa services"></div>
 </div></section>
 
 <section id="jobs" hidden><div class="wrap">
@@ -444,7 +444,7 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
   <div class="chips"><span class="glass">Fair monthly salary, on time</span><span class="glass">Free accommodation for live-out staff</span><span class="glass">Daily transport arranged</span><span class="glass">Basic health coverage</span><span class="glass">10 hours a day, 6 days a week</span><span class="glass">Senior roles available</span></div>
   <h3 class="mt">Apply now</h3>
   <div id="f-job"></div>
-  <div class="revblock" data-cats="job,driver"></div>
+  <div class="revblock" data-cats="driver" data-title="Temu drivers &amp; riders"></div><div class="revblock" data-cats="job" data-title="Other job services"></div>
 </div></section>
 
 <section id="staff" hidden><div class="wrap">
@@ -485,13 +485,13 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
     <div class="glass step"><h3>We match your staff</h3><p>The right person for your home.</p></div>
     <div class="glass step"><h3>Service begins</h3><p>On the date you chose.</p></div>
   </div>
-  <div class="revblock" data-cats="staff"></div>
+  <p class="sub" style="margin-top:14px">The following feedback was shared by clients of the previous home-staff service and is shown as historical feedback.</p><div class="revblock" data-cats="staff"></div>
 </div></section>
 
 <section id="reviews" hidden><div class="wrap">
   <a class="back glass" href="#start">‹ Back</a>
   <h2>Reviews</h2>
-  <p class="sub">What our clients say about Elite Zahra.</p>
+  <p class="sub">Browse feedback by service. Home staff comments are historical feedback from the previous home-staff service; Temu and Pakistan visa reviews will appear here once genuine customer feedback is received.</p>
   <div id="ratingBox"></div>
   <div class="chips" id="revTabs" style="margin-bottom:16px"></div>
   <div class="grid" id="revList"></div>
@@ -511,21 +511,21 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 /* ===== EDIT THESE ===== */
 var WA_NUMBER = "97466961305";   /* WhatsApp number, digits only, with country code */
 var REVIEWS = [
-  {"name": "Fatima A******* (Live-In Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "Fresh Breeze Cleaning Services placed a wonderful live-in housemaid for our villa in West Bay. She is professional, trustworthy, and our home has never been so well-maintained!"},
-  {"name": "Mohammed A***** (Live-In Nanny · Al Waab)", "stars": 5, "cat": "staff", "text": "Our nanny from Fresh Breeze Cleaning Services is amazing with our baby. Very patient, loving and responsible. The process was smooth and the team was very helpful."},
-  {"name": "Dana & Tariq A* (Live-In Nanny · The Pearl)", "stars": 5, "cat": "staff", "text": "Fresh Breeze Cleaning Services found us a fantastic nanny in less than a week. She handles our twins with so much patience and love. Truly a five star service."},
-  {"name": "Noura A******* (Live-In Housemaid · The Pearl)", "stars": 5, "cat": "staff", "text": "Fresh Breeze Cleaning Services provided us with an exceptional live-in housemaid. She is hardworking, honest and keeps our home in perfect order every single day."},
-  {"name": "Mariam B****** (Live-Out Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "We have a live-out housemaid from Fresh Breeze and she is absolutely fantastic. Very thorough, reliable and a pleasure to have in our home."},
-  {"name": "Tariq A****** (Live-In Housemaid · Al Rayyan)", "stars": 5, "cat": "staff", "text": "Fresh Breeze found us a live-in housemaid who truly feels like family. She is caring, professional and we trust her completely with our home and children."},
-  {"name": "Peter & Brigitte B* (Live-In Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "As expats in Qatar, we needed reliable household help fast. Fresh Breeze delivered within days with a wonderful live-in housemaid. We are beyond happy!"},
-  {"name": "Julie R***** (Live-In Housemaid · Lusail City)", "stars": 5, "cat": "staff", "text": "We searched for a long time for the right housemaid. Fresh Breeze found us the perfect match. Our live-in housemaid is reliable, skilled and very respectful."},
-  {"name": "Maria K***** (Live-Out Housemaid · The Pearl)", "stars": 5, "cat": "staff", "text": "We have been with Fresh Breeze for over a year and our live-out housemaid is simply the best. Always on time, always thorough and always cheerful. Love this service!"},
-  {"name": "Shaikha A***** (Live-Out Housemaid · Msheireb)", "stars": 5, "cat": "staff", "text": "The recruitment process with Fresh Breeze was fast and transparent. Our live-out housemaid started within a week and she is absolutely brilliant. 5 stars!"},
-  {"name": "Moza A******* (Live-In Housemaid · The Pearl)", "stars": 5, "cat": "staff", "text": "Our live-in housemaid from Fresh Breeze Cleaning Services is absolutely incredible. She is detail-oriented, caring and we have never had to worry about our home."},
-  {"name": "Valentina A*** (Live-Out Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "We love our live-out housemaid from Fresh Breeze! She is wonderful with our home and our pets. The team was so helpful and made the whole process very simple."},
-  {"name": "Isabella R**** (Live-In Housemaid · Al Sadd)", "stars": 5, "cat": "staff", "text": "As a Spanish family in Qatar, finding good household help was our biggest challenge. Fresh Breeze solved it perfectly with a wonderful live-in housemaid. Gracias!"},
-  {"name": "Badriya A***** (Live-In Housemaid · Lusail City)", "stars": 5, "cat": "staff", "text": "Fresh Breeze matched us with a fantastic live-in housemaid who exceeded all our expectations. The team was professional and supportive throughout. Highly recommended!"},
-  {"name": "Latifa A******* (Live-In Housemaid · Al Waab)", "stars": 5, "cat": "staff", "text": "Fresh Breeze Cleaning Services gave us the most reliable live-in housemaid. She treats our home with so much care and respect. We are truly grateful for this service."},
+  {"name": "Fatima A******* (Live-In Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "the previous home-staff service placed a wonderful live-in housemaid for our villa in West Bay. She is professional, trustworthy, and our home has never been so well-maintained!"},
+  {"name": "Mohammed A***** (Live-In Nanny · Al Waab)", "stars": 5, "cat": "staff", "text": "Our nanny from the previous home-staff service is amazing with our baby. Very patient, loving and responsible. The process was smooth and the team was very helpful."},
+  {"name": "Dana & Tariq A* (Live-In Nanny · The Pearl)", "stars": 5, "cat": "staff", "text": "the previous home-staff service found us a fantastic nanny in less than a week. She handles our twins with so much patience and love. Truly a five star service."},
+  {"name": "Noura A******* (Live-In Housemaid · The Pearl)", "stars": 5, "cat": "staff", "text": "the previous home-staff service provided us with an exceptional live-in housemaid. She is hardworking, honest and keeps our home in perfect order every single day."},
+  {"name": "Mariam B****** (Live-Out Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "We have a live-out housemaid from the previous home-staff service and she is absolutely fantastic. Very thorough, reliable and a pleasure to have in our home."},
+  {"name": "Tariq A****** (Live-In Housemaid · Al Rayyan)", "stars": 5, "cat": "staff", "text": "the previous home-staff service found us a live-in housemaid who truly feels like family. She is caring, professional and we trust her completely with our home and children."},
+  {"name": "Peter & Brigitte B* (Live-In Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "As expats in Qatar, we needed reliable household help fast. the previous home-staff service delivered within days with a wonderful live-in housemaid. We are beyond happy!"},
+  {"name": "Julie R***** (Live-In Housemaid · Lusail City)", "stars": 5, "cat": "staff", "text": "We searched for a long time for the right housemaid. the previous home-staff service found us the perfect match. Our live-in housemaid is reliable, skilled and very respectful."},
+  {"name": "Maria K***** (Live-Out Housemaid · The Pearl)", "stars": 5, "cat": "staff", "text": "We have been with the previous home-staff service for over a year and our live-out housemaid is simply the best. Always on time, always thorough and always cheerful. Love this service!"},
+  {"name": "Shaikha A***** (Live-Out Housemaid · Msheireb)", "stars": 5, "cat": "staff", "text": "The recruitment process with the previous home-staff service was fast and transparent. Our live-out housemaid started within a week and she is absolutely brilliant. 5 stars!"},
+  {"name": "Moza A******* (Live-In Housemaid · The Pearl)", "stars": 5, "cat": "staff", "text": "Our live-in housemaid from the previous home-staff service is absolutely incredible. She is detail-oriented, caring and we have never had to worry about our home."},
+  {"name": "Valentina A*** (Live-Out Housemaid · West Bay)", "stars": 5, "cat": "staff", "text": "We love our live-out housemaid from the previous home-staff service! She is wonderful with our home and our pets. The team was so helpful and made the whole process very simple."},
+  {"name": "Isabella R**** (Live-In Housemaid · Al Sadd)", "stars": 5, "cat": "staff", "text": "As a Spanish family in Qatar, finding good household help was our biggest challenge. the previous home-staff service solved it perfectly with a wonderful live-in housemaid. Gracias!"},
+  {"name": "Badriya A***** (Live-In Housemaid · Lusail City)", "stars": 5, "cat": "staff", "text": "the previous home-staff service matched us with a fantastic live-in housemaid who exceeded all our expectations. The team was professional and supportive throughout. Highly recommended!"},
+  {"name": "Latifa A******* (Live-In Housemaid · Al Waab)", "stars": 5, "cat": "staff", "text": "the previous home-staff service gave us the most reliable live-in housemaid. She treats our home with so much care and respect. We are truly grateful for this service."},
   /* Add only real reviews from real clients, for example:
   { name: "Ahmed K.", stars: 5, cat: "visa", text: "Fast and clear. Thank you!" },
   cat is one of: "visa" (visa services), "job" (jobs in Qatar), "driver" (Temu delivery drivers), "staff" (home staff and cleaning) */
@@ -572,7 +572,7 @@ var FORMS = {
   rev:{ title:"New review", prefix:"RV", btn:"Send review",
     consent:"I agree that my name and review may be shown on this website.",
     fields:[ F("name","Your name","text",{req:1}),
-      F("cat","Review about","select",{req:1,opts:["Visa services","A job in Qatar","Temu delivery driver job","Home staff and cleaning"]}),
+      F("cat","Review about","select",{req:1,opts:["Pakistan visa services","A job in Qatar","Temu delivery driver or rider","Home staff and cleaning"]}),
       F("stars","Rating","select",{req:1,opts:["5","4","3","2","1"],suffix:"/5"}),
       F("text","Your review","textarea",{req:1,full:1,ph:"Write a few words about your experience."}) ]}
 };
@@ -635,7 +635,7 @@ document.querySelectorAll(".country").forEach(function(b){
 });
 
 (function(){
-  var CATS = {visa:"Visa services", job:"Jobs in Qatar", driver:"Temu delivery drivers", staff:"Home staff and cleaning"};
+  var CATS = {visa:"Pakistan visa services", job:"Jobs in Qatar", driver:"Temu drivers & riders", staff:"Home staff and cleaning"};
   function card(r){
     var c = document.createElement("div"); c.className = "glass rev";
     var s = document.createElement("div"); s.className = "stars"; s.textContent = "★★★★★".slice(0,r.stars) + "☆☆☆☆☆".slice(0,5-r.stars);
@@ -648,6 +648,7 @@ document.querySelectorAll(".country").forEach(function(b){
     list.innerHTML = "";
     var rows = REVIEWS.filter(function(r){ return cur === "all" || r.cat === cur; });
     rows.forEach(function(r){ list.appendChild(card(r)); });
+    if(!rows.length){ var empty = document.createElement("div"); empty.className = "glass empty"; empty.textContent = "No verified reviews have been published in this category yet. Be the first to share your experience below."; list.appendChild(empty); }
   }
   if(!REVIEWS.length){
     var d = document.createElement("div"); d.className = "glass empty";
@@ -657,7 +658,7 @@ document.querySelectorAll(".country").forEach(function(b){
     var sum = 0; REVIEWS.forEach(function(r){ sum += r.stars; });
     box.innerHTML = '<div class="glass rating"><span class="stars">★</span><span></span></div>';
     box.querySelector("span:last-child").textContent = (sum/REVIEWS.length).toFixed(1) + " from " + REVIEWS.length + (REVIEWS.length === 1 ? " review" : " reviews");
-    var keys = ["all"].concat(Object.keys(CATS).filter(function(k){ return REVIEWS.some(function(r){ return r.cat === k; }); }));
+    var keys = ["all"].concat(Object.keys(CATS));
     if(keys.length > 2){
       keys.forEach(function(k){
         var b = document.createElement("button"); b.type = "button"; b.className = "glass"; b.style.cssText = "border:0;padding:9px 16px;border-radius:999px;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;color:inherit";
@@ -671,10 +672,17 @@ document.querySelectorAll(".country").forEach(function(b){
   }
   document.querySelectorAll(".revblock").forEach(function(blk){
     var cats = blk.getAttribute("data-cats").split(","), rows = REVIEWS.filter(function(r){ return cats.indexOf(r.cat) > -1; });
-    if(!rows.length) return;
-    var h = document.createElement("h3"); h.className = "mt"; h.textContent = "What our clients say";
+    var h = document.createElement("h3"); h.className = "mt"; h.textContent = blk.getAttribute("data-title") || "Home staff & cleaning feedback";
+    blk.appendChild(h);
+    if(!rows.length){
+      var empty = document.createElement("div"); empty.className = "glass empty";
+      empty.textContent = "No verified reviews have been published for this service yet. If you have used this service, please share your experience.";
+      blk.appendChild(empty);
+      var invite = document.createElement("p"); invite.style.marginTop = "12px"; invite.innerHTML = '<a class="btn ghost" href="#reviews">Share your review</a>'; blk.appendChild(invite);
+      return;
+    }
     var g = document.createElement("div"); g.className = "grid"; rows.slice(0,6).forEach(function(r){ g.appendChild(card(r)); });
-    blk.appendChild(h); blk.appendChild(g);
+    blk.appendChild(g);
     if(rows.length > 6){ var m = document.createElement("p"); m.style.marginTop = "16px"; m.innerHTML = '<a class="btn ghost" href="#reviews">See all ' + rows.length + ' reviews</a>'; blk.appendChild(m); }
   });
 })();
