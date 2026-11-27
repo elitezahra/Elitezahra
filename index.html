@@ -168,7 +168,7 @@ footer .glass{align-items:center}
 #intro{background:#102b48}
 #intro .sky,#intro .sun,#intro .stars,#intro .city{display:none!important}
 #introMedia{position:absolute;inset:0;overflow:hidden;background:#153956}
-#introMedia img.realistic-scene{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;object-position:center 57%;transform:scale(1.04);animation:sceneDrift 18s ease-in-out infinite alternate;will-change:transform}
+#introMedia video.realistic-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center}
 #introMedia .realistic-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,20,42,.18) 0%,rgba(5,20,42,.04) 38%,rgba(4,24,42,.24) 72%,rgba(4,20,36,.56) 100%)}
 #intro.media #introMedia:before{content:"";position:absolute;z-index:1;left:-10%;right:-10%;height:20%;bottom:5%;background:repeating-linear-gradient(178deg,transparent 0 13px,rgba(255,255,255,.13) 14px,transparent 16px 28px);opacity:.32;animation:waterGlide 7s linear infinite}
 #introCap{top:12%;text-shadow:0 3px 28px rgba(0,0,0,.62)}
@@ -177,7 +177,7 @@ footer .glass{align-items:center}
 #introFinal .glass{background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 @keyframes sceneDrift{0%{transform:scale(1.04) translate3d(-.5%,0,0)}100%{transform:scale(1.13) translate3d(.5%,-.6%,0)}}
 @keyframes waterGlide{from{transform:translateX(-2%)}to{transform:translateX(2%)}}
-@media(max-width:600px){#introMedia img.realistic-scene{object-position:48% 58%;transform:scale(1.12)}#introCap{top:13%;padding:0 18px}#introCap h2{font-size:clamp(1.9rem,9vw,3rem)}}
+@media(max-width:600px){#introCap{top:13%;padding:0 18px}#introCap h2{font-size:clamp(1.9rem,9vw,3rem)}}
 @media(prefers-reduced-motion:reduce){#introMedia .realistic-scene,#intro.media #introMedia:before{animation:none!important}}
 
 /* ===== welcome intro ===== */
@@ -278,7 +278,7 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 <body>
 <div id="intro" data-s="0" role="dialog" aria-label="Welcome to Elite Zahra">
   <div class="sky sky1"></div><div class="sky sky2"></div><div class="sky sky3"></div><div class="sky sky4"></div>
-  <div id="introMedia"><img class="realistic-scene" src="doha-dhow-animated.gif" alt="Traditional dhow sailing across Doha waterfront at sunset" width="414" height="464"></div>
+  <div id="introMedia"><video class="realistic-scene" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="elite-zahra-intro.mp4" type="video/mp4"></video></div>
   <div class="stars" id="introStars"></div><div class="sun"></div>
   <svg class="city" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
