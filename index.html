@@ -36,6 +36,15 @@ body::before{
   box-shadow:0 10px 34px rgba(30,40,90,.08),0 0 0 .5px var(--line),inset 0 1px 0 rgba(255,255,255,.95);
 }
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* ===== glossy glass ===== */
+.glass{position:relative;
+  background:linear-gradient(135deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.40) 42%,rgba(255,255,255,.68) 100%);
+  -webkit-backdrop-filter:blur(30px) saturate(210%);backdrop-filter:blur(30px) saturate(210%);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 24px 58px rgba(11,45,107,.17),0 3px 8px rgba(11,45,107,.07),inset 0 2px 0 #fff,inset 0 -2px 8px rgba(255,255,255,.55),inset 0 0 28px rgba(255,255,255,.35)}
+.glass::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 70% at 10% 0%,rgba(255,255,255,.9),rgba(255,255,255,0) 55%),linear-gradient(118deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 34%)}
 section{padding:54px 0 8px}
 h1{font-size:clamp(2.2rem,6.4vw,3.8rem);line-height:1.06;letter-spacing:-.03em;font-weight:700}
 h2{font-size:clamp(1.55rem,4vw,2.1rem);letter-spacing:-.02em;font-weight:700;margin-bottom:8px}
@@ -205,6 +214,36 @@ footer .glass{align-items:center}
 #introBar{position:absolute;z-index:5;left:0;top:0;height:3px;width:0;background:#ff7a00}
 #intro[data-run="1"] #introBar{width:100%;transition:width 9.8s linear}
 @media(prefers-reduced-motion:reduce){#intro *{animation:none!important}}
+
+/* ===== floating, gloss buttons, orbs, views ===== */
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes fl2{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.opt,.country,.card,.step,.rev{animation:fl 7s ease-in-out infinite}
+.chips span{animation:fl2 5.5s ease-in-out infinite}
+.grid>*:nth-child(2n){animation-duration:8.4s;animation-delay:-2.6s}
+.grid>*:nth-child(3n){animation-duration:9.6s;animation-delay:-5.1s}
+.chips span:nth-child(2n){animation-duration:6.7s;animation-delay:-1.7s}
+.chips span:nth-child(3n){animation-delay:-3.4s}
+.opt:hover,.country:hover,.card:hover,.step:hover{animation-play-state:paused;box-shadow:0 34px 74px rgba(11,45,107,.24),inset 0 2px 0 #fff,inset 0 0 28px rgba(255,255,255,.5)}
+.orb{position:fixed;z-index:-1;border-radius:50%;filter:blur(48px);pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.o1{width:360px;height:360px;left:-90px;top:14%;background:#0b2d6b;opacity:.26}
+.o2{width:420px;height:420px;right:-130px;top:38%;background:#ff7a00;opacity:.25;animation-duration:23s}
+.o3{width:320px;height:320px;left:32%;bottom:-100px;background:#2fc4c9;opacity:.22;animation-duration:27s}
+@keyframes drift{to{transform:translate(46px,-64px) scale(1.14)}}
+.btn{background:linear-gradient(180deg,#2a62b9 0%,#0b2d6b 100%);box-shadow:0 12px 26px rgba(11,45,107,.34),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn:hover{background:linear-gradient(180deg,#1f54a6 0%,#071f4d 100%)}
+.btn.ghost{background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.5));box-shadow:0 10px 24px rgba(11,45,107,.14),inset 0 1px 0 #fff}
+input,select,textarea{box-shadow:inset 0 1px 3px rgba(11,45,107,.08),inset 0 1px 0 #fff}
+main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
+.back{display:inline-block;text-decoration:none;color:var(--ink);font-weight:600;font-size:.92rem;padding:9px 18px;border-radius:999px;margin-bottom:20px}
+#intro .city{transition:opacity 1.2s,filter 1.4s}
+#intro[data-s="1"] .city{filter:brightness(1.05) saturate(1.2)}
+#intro[data-s="2"] .city{filter:brightness(1.25) saturate(1.05)}
+#intro[data-s="3"] .city{filter:brightness(.7) saturate(1.15)}
+#intro .city{height:64%}
+#intro .dhow{animation:sail var(--d,24s) linear infinite}
+@keyframes sail{from{transform:translateX(-300px)}to{transform:translateX(2100px)}}
+@media(prefers-reduced-motion:reduce){.opt,.country,.card,.step,.rev,.chips span,.orb{animation:none!important}}
 </style>
 </head>
 <body>
@@ -212,17 +251,34 @@ footer .glass{align-items:center}
   <div class="sky sky1"></div><div class="sky sky2"></div><div class="sky sky3"></div><div class="sky sky4"></div>
   <div id="introMedia"></div>
   <div class="stars" id="introStars"></div><div class="sun"></div>
-  <svg class="city" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <g><rect class="bld" x="0" y="230" width="50" height="150" fill="#143f8f" opacity=".55"/><rect class="bld" x="95" y="190" width="40" height="190" fill="#143f8f" opacity=".55"/><rect class="bld" x="210" y="210" width="36" height="170" fill="#143f8f" opacity=".55"/><rect class="bld" x="300" y="170" width="52" height="210" fill="#143f8f" opacity=".55"/><rect class="bld" x="440" y="220" width="46" height="160" fill="#143f8f" opacity=".55"/><rect class="bld" x="540" y="150" width="44" height="230" fill="#143f8f" opacity=".55"/><rect class="bld" x="655" y="190" width="40" height="190" fill="#143f8f" opacity=".55"/><rect class="bld" x="760" y="210" width="60" height="170" fill="#143f8f" opacity=".55"/><rect class="bld" x="880" y="170" width="44" height="210" fill="#143f8f" opacity=".55"/><rect class="bld" x="990" y="200" width="50" height="180" fill="#143f8f" opacity=".55"/><rect class="bld" x="1090" y="160" width="40" height="220" fill="#143f8f" opacity=".55"/><rect class="bld" x="1150" y="220" width="50" height="160" fill="#143f8f" opacity=".55"/></g>
-  <g><rect class="bld" data-b="1" x="40" y="270" width="60" height="110" fill="#0b2d6b"/><rect class="bld" data-b="1" x="110" y="220" width="46" height="160" fill="#0b2d6b"/><rect class="bld" data-b="1" x="165" y="260" width="38" height="120" fill="#0b2d6b"/><rect class="bld" data-b="1" x="250" y="230" width="56" height="150" fill="#0b2d6b"/><rect class="bld" data-b="1" x="320" y="280" width="44" height="100" fill="#0b2d6b"/><rect class="bld" data-b="1" x="380" y="210" width="60" height="170" fill="#0b2d6b"/><rect class="bld" data-b="1" x="450" y="250" width="40" height="130" fill="#0b2d6b"/><rect class="bld" data-b="1" x="490" y="190" width="50" height="190" fill="#0b2d6b"/><rect class="bld" data-b="1" x="560" y="180" width="40" height="200" fill="#0b2d6b"/><rect class="bld" data-b="1" x="612" y="140" width="46" height="240" fill="#0b2d6b"/><rect class="bld" data-b="1" x="668" y="200" width="40" height="180" fill="#0b2d6b"/><rect class="bld" data-b="1" x="718" y="165" width="36" height="215" fill="#0b2d6b"/><rect class="bld" data-b="1" x="766" y="220" width="48" height="160" fill="#0b2d6b"/><rect class="bld" data-b="1" x="824" y="175" width="40" height="205" fill="#0b2d6b"/><rect class="bld" data-b="1" x="1060" y="230" width="50" height="150" fill="#0b2d6b"/><rect class="bld" data-b="1" x="1120" y="265" width="44" height="115" fill="#0b2d6b"/><rect class="bld" data-b="1" x="1170" y="210" width="40" height="170" fill="#0b2d6b"/>
-    <rect class="bld" x="190" y="130" width="16" height="250" fill="#0b2d6b"/><ellipse class="bld" cx="198" cy="122" rx="22" ry="30" fill="#0b2d6b"/>
-    <rect class="bld" data-b="1" x="880" y="318" width="170" height="62" fill="#0b2d6b"/><path class="bld" d="M920 318a40 40 0 0 1 80 0z" fill="#0b2d6b"/>
-    <polygon class="bld" points="1010,380 1030,150 1060,150 1048,380" fill="#0b2d6b"/>
-  </g>
-  <g id="wins"></g>
-  <rect x="0" y="376" width="1200" height="50" fill="#0a2559"/>
-  <g class="dhow"><path d="M0 392l16-14h74l14 14z" fill="#ff7a00"/><path d="M48 376V320l38 52z" fill="#fff6e8"/><path d="M44 376V334l-26 40z" fill="#ffe2bd"/></g>
-  <path class="wave" d="M0 404q50-8 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+  <svg class="city" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#0b2d6b"/><stop offset=".6" stop-color="#1d4f9f"/><stop offset="1" stop-color="#6c9be0"/></linearGradient>
+    <linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="#16397a"/><stop offset=".55" stop-color="#2c66b6"/><stop offset="1" stop-color="#93b9ee"/></linearGradient>
+    <linearGradient id="gC" x1="0" x2="1"><stop offset="0" stop-color="#bdae92"/><stop offset="1" stop-color="#f3e8d0"/></linearGradient>
+    <linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8aa6d2"/><stop offset="1" stop-color="#c3d5ee"/></linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".38"/></linearGradient>
+    <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3074"/><stop offset="1" stop-color="#051433"/></linearGradient>
+    <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="rm"><rect x="0" y="470" width="1600" height="130" fill="url(#rg)"/></mask>
+    <pattern id="pg" width="8" height="10" patternUnits="userSpaceOnUse"><path d="M0 0H8M0 0V10" stroke="#fff" stroke-opacity=".11" stroke-width=".8" fill="none"/></pattern>
+    <pattern id="pl" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0L14 14M14 0L0 14" stroke="#fff" stroke-opacity=".3" stroke-width="1.1"/></pattern>
+    <g id="sl"><polygon class="bld" points="101,470 105,205 115,205 119,470" fill="url(#gA)"/><path class="bld" d="M110 118C80 140 84 192 104 200L116 200C136 192 140 140 110 118Z" fill="url(#gA)"/><path d="M110 118V96" stroke="#0b2d6b" stroke-width="2"/><rect x="212" y="452" width="222" height="18" fill="#0a2559"/><rect class="bld" x="226" y="418" width="34" height="34" fill="url(#gC)"/><rect class="bld" x="252" y="398" width="124" height="54" fill="url(#gC)"/><rect class="bld" x="272" y="370" width="84" height="28" fill="url(#gC)"/><rect class="bld" x="292" y="346" width="44" height="24" fill="url(#gC)"/><rect class="bld" x="308" y="296" width="12" height="50" fill="url(#gC)"/><path d="M314 296V276" stroke="#cdbfa6" stroke-width="2"/><rect x="296" y="418" width="36" height="34" fill="#13294f" opacity=".75"/><polygon class="bld" points="470,470 536,250 584,250 650,470" fill="url(#gB)"/><polygon points="470,470 536,250 584,250 650,470" fill="url(#pg)"/><path d="M524 290H596" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><path d="M512 330H608" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><path d="M500 370H620" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><path d="M488 410H632" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><path d="M476 450H644" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><rect x="536" y="243" width="48" height="7" fill="#0b2d6b"/><rect class="bld" x="20" y="408" width="36" height="62" fill="url(#gB)"/><rect x="20" y="408" width="36" height="62" fill="url(#pg)"/><rect class="bld" x="60" y="388" width="34" height="82" fill="url(#gB)"/><rect x="60" y="388" width="34" height="82" fill="url(#pg)"/><rect class="bld" x="150" y="398" width="30" height="72" fill="url(#gB)"/><rect x="150" y="398" width="30" height="72" fill="url(#pg)"/><rect class="bld" x="180" y="388" width="30" height="82" fill="url(#gB)"/><rect x="180" y="388" width="30" height="82" fill="url(#pg)"/><rect class="bld" x="438" y="378" width="28" height="92" fill="url(#gB)"/><rect x="438" y="378" width="28" height="92" fill="url(#pg)"/><rect class="bld" x="655" y="360" width="40" height="110" fill="url(#gB)"/><rect x="655" y="360" width="40" height="110" fill="url(#pg)"/><rect class="bld" x="1440" y="330" width="44" height="140" fill="url(#gB)"/><rect x="1440" y="330" width="44" height="140" fill="url(#pg)"/><rect class="bld" x="1490" y="300" width="50" height="170" fill="url(#gB)"/><rect x="1490" y="300" width="50" height="170" fill="url(#pg)"/><rect class="bld" x="1545" y="350" width="40" height="120" fill="url(#gB)"/><rect x="1545" y="350" width="40" height="120" fill="url(#pg)"/><path class="bld" d="M701 470C706 420 713 390 713 360C713 320 703 260 703 200C703 188 712 180 725 176C738 180 747 188 747 200C747 260 737 320 737 360C737 390 744 420 749 470Z" fill="url(#gA)"/><path d="M701 470C706 420 713 390 713 360C713 320 703 260 703 200C703 188 712 180 725 176C738 180 747 188 747 200C747 260 737 320 737 360C737 390 744 420 749 470Z" fill="url(#pg)"/><path class="bld" d="M774 470V182C774 162 788 150 805 140C822 150 836 162 836 182V470Z" fill="url(#gA)"/><path d="M774 470V182C774 162 788 150 805 140C822 150 836 162 836 182V470Z" fill="url(#pl)"/><path d="M805 140V114" stroke="#0b2d6b" stroke-width="2.5"/><polygon class="bld" points="866,470 866,218 878,186 912,168 912,470" fill="url(#gB)"/><polygon points="866,470 866,218 878,186 912,168 912,470" fill="url(#pg)"/><polygon class="bld" points="920,470 920,218 932,186 966,168 966,470" fill="url(#gB)"/><polygon points="920,470 920,218 932,186 966,168 966,470" fill="url(#pg)"/><polygon class="bld" points="992,470 992,204 1008,162 1052,162 1068,204 1068,470" fill="url(#gA)"/><polygon points="992,470 992,204 1008,162 1052,162 1068,204 1068,470" fill="url(#pg)"/><rect x="1010" y="150" width="40" height="12" fill="#0b2d6b"/><polygon class="bld" points="1096,470 1096,228 1136,206 1136,470" fill="url(#gB)"/><polygon points="1096,470 1096,228 1136,206 1136,470" fill="url(#pg)"/><polygon class="bld" points="1142,470 1142,206 1182,228 1182,470" fill="url(#gB)"/><polygon points="1142,470 1142,206 1182,228 1182,470" fill="url(#pg)"/><rect x="1136" y="300" width="6" height="18" fill="#0b2d6b"/><polygon class="bld" points="1212,470 1212,244 1256,190 1256,470" fill="url(#gA)"/><polygon points="1212,470 1212,244 1256,190 1256,470" fill="url(#pg)"/><polygon class="bld" points="1262,470 1262,190 1306,244 1306,470" fill="url(#gA)"/><polygon points="1262,470 1262,190 1306,244 1306,470" fill="url(#pg)"/><polygon class="bld" points="1340,470 1340,262 1372,236 1372,470" fill="url(#gB)"/><polygon points="1340,470 1340,262 1372,236 1372,470" fill="url(#pg)"/><polygon class="bld" points="1384,470 1384,236 1416,262 1416,470" fill="url(#gB)"/><polygon points="1384,470 1384,236 1416,262 1416,470" fill="url(#pg)"/></g><g id="palm"><path d="M0 0C4-30 9-60 6-94" stroke="#071a3f" stroke-width="5" fill="none"/><path d="M6 -94C-14 -104 -34 -96 -46 -76" stroke="#071a3f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M6 -94C-6 -112 -20 -118 -34 -110" stroke="#071a3f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M6 -94C8 -116 10 -124 20 -124" stroke="#071a3f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M6 -94C18 -108 34 -110 46 -98" stroke="#071a3f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M6 -94C20 -98 38 -92 48 -76" stroke="#071a3f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M6 -94C-10 -96 -30 -84 -38 -62" stroke="#071a3f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M6 -94C24 -92 40 -78 44 -58" stroke="#071a3f" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
+    <g id="dh"><path d="M0 -6Q4 4 22 6H104Q128 4 146 -26Q126 -10 108 -10H10Q4 -10 0 -6Z" fill="#4a2008"/><path d="M8 -3H120" stroke="#ff9a3d" stroke-width="1.6"/><rect x="26" y="-24" width="42" height="14" fill="#5b2a0d"/><rect x="22" y="-27" width="50" height="4" fill="#3a1706"/><path d="M96 -10V-40l16 8-16 8" fill="#ff7a00"/></g>
+  </defs>
+  <g><rect x="0" y="330" width="56" height="140" fill="url(#gF)" opacity=".85"/><rect x="60" y="295" width="44" height="175" fill="url(#gF)" opacity=".85"/><rect x="150" y="350" width="40" height="120" fill="url(#gF)" opacity=".85"/><rect x="430" y="320" width="46" height="150" fill="url(#gF)" opacity=".85"/><rect x="655" y="270" width="44" height="200" fill="url(#gF)" opacity=".85"/><rect x="745" y="300" width="30" height="170" fill="url(#gF)" opacity=".85"/><rect x="960" y="310" width="34" height="160" fill="url(#gF)" opacity=".85"/><rect x="1190" y="280" width="40" height="190" fill="url(#gF)" opacity=".85"/><rect x="1310" y="300" width="36" height="170" fill="url(#gF)" opacity=".85"/><rect x="1420" y="330" width="50" height="140" fill="url(#gF)" opacity=".85"/><rect x="1500" y="280" width="44" height="190" fill="url(#gF)" opacity=".85"/><rect x="1560" y="320" width="40" height="150" fill="url(#gF)" opacity=".85"/></g>
+  <use href="#sl"/>
+  <rect x="0" y="350" width="1600" height="120" fill="url(#haze)"/>
+  <g><rect class="wz" x="520" y="300" width="70" height="150" fill="none"/><rect class="wz" x="714" y="214" width="22" height="236" fill="none"/><rect class="wz" x="780" y="170" width="50" height="290" fill="none"/><rect class="wz" x="870" y="200" width="36" height="250" fill="none"/><rect class="wz" x="924" y="200" width="36" height="250" fill="none"/><rect class="wz" x="996" y="182" width="68" height="270" fill="none"/><rect class="wz" x="1100" y="232" width="32" height="226" fill="none"/><rect class="wz" x="1146" y="232" width="32" height="226" fill="none"/><rect class="wz" x="1216" y="230" width="36" height="230" fill="none"/><rect class="wz" x="1266" y="230" width="36" height="230" fill="none"/><rect class="wz" x="1344" y="262" width="24" height="196" fill="none"/><rect class="wz" x="1388" y="262" width="24" height="196" fill="none"/><rect class="wz" x="1494" y="320" width="42" height="140" fill="none"/><rect class="wz" x="1444" y="340" width="36" height="120" fill="none"/><rect class="wz" x="660" y="370" width="30" height="90" fill="none"/><rect class="wz" x="442" y="390" width="20" height="70" fill="none"/></g><g id="wins"></g>
+  <rect x="0" y="470" width="1600" height="130" fill="url(#wat)"/>
+  <g mask="url(#rm)"><g transform="translate(0 940) scale(1 -1)"><use href="#sl"/></g></g>
+  <path class="wave" d="M0 500q50-8 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
+  <path class="wave" style="animation-delay:-1.4s" d="M0 540q60-10 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2"/>
+  <g transform="translate(0 508) scale(.8)"><g class="dhow" style="--d:30s"><use href="#dh"/></g></g>
+  <g transform="translate(0 566) scale(1.25)"><g class="dhow" style="--d:22s;animation-delay:-9s"><use href="#dh"/></g></g>
+  <rect x="0" y="470" width="1600" height="14" fill="#071a3f"/>
+  <use href="#palm" transform="translate(44 486)"/><use href="#palm" transform="translate(112 486) scale(.82)"/>
+  <use href="#palm" transform="translate(1486 486)"/><use href="#palm" transform="translate(1548 486) scale(.85)"/>
 </svg>
   <div id="introBar"></div>
   <button id="introSkip" class="glass" type="button">Skip</button>
@@ -248,9 +304,9 @@ footer .glass{align-items:center}
   var $ = function(i){ return document.getElementById(i); }, cap = $("introCap"), t = [];
   // lit windows on the front buildings
   var wins = $("wins"), ns = "http://www.w3.org/2000/svg";
-  el.querySelectorAll('.bld[data-b]').forEach(function(b){
+  el.querySelectorAll('.wz').forEach(function(b){
     var x = +b.getAttribute("x"), y = +b.getAttribute("y"), w = +b.getAttribute("width"), h = +b.getAttribute("height");
-    for(var i=0;i<Math.floor(w*h/900);i++){
+    for(var i=0;i<Math.floor(w*h/320);i++){
       var r = document.createElementNS(ns,"rect");
       r.setAttribute("class","win"); r.setAttribute("width","4"); r.setAttribute("height","6");
       r.setAttribute("x", x + 6 + Math.random()*(w-14)); r.setAttribute("y", y + 8 + Math.random()*(h-20));
@@ -306,24 +362,27 @@ footer .glass{align-items:center}
 })();
 </script>
 
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <nav><div class="bar glass">
-  <a class="brand" href="#top"><img src="logo-mark.png" alt="" width="44" height="20" style="height:26px;width:auto"><span>Elite Zahra</span></a>
-  <div class="links"><a href="#visas">Visas</a><a href="#jobs">Jobs</a><a href="#home">Home staff</a><a href="#reviews">Reviews</a><a class="pill" id="waNav" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+  <a class="brand" href="#start"><img src="logo-mark.png" alt="" width="44" height="20" style="height:26px;width:auto"><span>Elite Zahra</span></a>
+  <div class="links"><a href="#visas">Visas</a><a href="#jobs">Jobs</a><a href="#staff">Home staff</a><a href="#reviews">Reviews</a><a class="pill" id="waNav" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
 </div></nav>
 
 <main id="top">
-<section class="hero"><div class="wrap">
+<section class="hero" id="start"><div class="wrap">
   <h1>Visas, jobs and home staff in Qatar</h1>
   <p class="lead">One trusted partner in Qatar. Choose what you need and we reply on WhatsApp.</p>
   <h3 class="mt">I am looking for</h3>
   <div class="grid">
     <a class="glass opt" href="#visas"><span class="ic">🛂</span><h3>Visa services</h3><p>Pakistan, Philippines, Bangladesh and Nepal.</p><span class="go">See visa options</span></a>
     <a class="glass opt" href="#jobs"><span class="ic">💼</span><h3>A job in Qatar</h3><p>Full-time housemaid, nanny and cleaner roles.</p><span class="go">See jobs</span></a>
-    <a class="glass opt" href="#home"><span class="ic">🏠</span><h3>Home staff and cleaning</h3><p>Housemaids, nannies and cleaning for homes and offices.</p><span class="go">See services</span></a>
+    <a class="glass opt" href="#staff"><span class="ic">🏠</span><h3>Home staff and cleaning</h3><p>Housemaids, nannies and cleaning for homes and offices.</p><span class="go">See services</span></a>
   </div>
+  <p style="margin-top:20px"><a class="btn ghost" href="#reviews">Client reviews</a></p>
 </div></section>
 
-<section id="visas"><div class="wrap">
+<section id="visas" hidden><div class="wrap">
+  <a class="back glass" href="#start">‹ Back</a>
   <h2>Visa services</h2>
   <p class="sub">Choose a country and we will fill it in for you.</p>
   <div class="grid">
@@ -336,7 +395,8 @@ footer .glass{align-items:center}
   <div id="f-visa"></div>
 </div></section>
 
-<section id="jobs"><div class="wrap">
+<section id="jobs" hidden><div class="wrap">
+  <a class="back glass" href="#start">‹ Back</a>
   <h2>Jobs in Qatar</h2>
   <p class="sub">We are hiring full-time staff. 2-year contract under Qatari labor law. Open to local and overseas applicants.</p>
   <div class="grid">
@@ -353,7 +413,8 @@ footer .glass{align-items:center}
   <div id="f-job"></div>
 </div></section>
 
-<section id="home"><div class="wrap">
+<section id="staff" hidden><div class="wrap">
+  <a class="back glass" href="#start">‹ Back</a>
   <h2>Home staff and cleaning</h2>
   <p class="sub">Everything your home and family need, from professional cleaning to dedicated full-time home staff.</p>
   <div class="grid">
@@ -392,7 +453,8 @@ footer .glass{align-items:center}
   </div>
 </div></section>
 
-<section id="reviews"><div class="wrap">
+<section id="reviews" hidden><div class="wrap">
+  <a class="back glass" href="#start">‹ Back</a>
   <h2>Reviews</h2>
   <p class="sub">What our clients say about Elite Zahra.</p>
   <div id="ratingBox"></div>
@@ -537,6 +599,16 @@ document.querySelectorAll(".country").forEach(function(b){
   });
   box.innerHTML = '<div class="glass rating"><span class="stars">★</span><span></span></div>';
   box.querySelector("span:last-child").textContent = (sum/REVIEWS.length).toFixed(1) + " from " + REVIEWS.length + (REVIEWS.length === 1 ? " review" : " reviews");
+})();
+
+(function(){
+  var V = ["visas","jobs","staff","reviews"], first = true;
+  function show(){
+    var h = location.hash.slice(1), v = V.indexOf(h) > -1 ? h : "start";
+    ["start"].concat(V).forEach(function(id){ $(id).hidden = (id !== v); });
+    if(!first){ window.scrollTo(0,0); } first = false;
+  }
+  window.addEventListener("hashchange", show); show();
 })();
 </script>
 </body>
