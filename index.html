@@ -168,7 +168,7 @@ footer .glass{align-items:center}
 #intro{background:#102b48}
 #intro .sky,#intro .sun,#intro .stars,#intro .city{display:none!important}
 #introMedia{position:absolute;inset:0;overflow:hidden;background:#153956}
-#introMedia video.realistic-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center}
+#introMedia video.realistic-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
 #introMedia .realistic-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,20,42,.18) 0%,rgba(5,20,42,.04) 38%,rgba(4,24,42,.24) 72%,rgba(4,20,36,.56) 100%)}
 #intro.media #introMedia:before{content:"";position:absolute;z-index:1;left:-10%;right:-10%;height:20%;bottom:5%;background:repeating-linear-gradient(178deg,transparent 0 13px,rgba(255,255,255,.13) 14px,transparent 16px 28px);opacity:.32;animation:waterGlide 7s linear infinite}
 #introCap{top:12%;text-shadow:0 3px 28px rgba(0,0,0,.62)}
@@ -273,6 +273,18 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 .lock{display:inline-grid;place-items:center}.lock svg{width:20px;height:20px}
 .fab{background:#25D366!important;border:0}.fab svg{width:30px;height:30px}
 .pill .waic{width:16px;height:16px;margin-right:6px;vertical-align:-3px}
+/* ===== landscape homepage video banner ===== */
+.heroVid{position:relative;aspect-ratio:16/9;width:100%;border-radius:24px;overflow:hidden;margin:0 0 28px;background:#153956;box-shadow:0 18px 50px rgba(5,20,42,.28)}
+.heroVid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.heroVid:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,20,42,.45) 0%,rgba(5,20,42,.12) 45%,rgba(4,20,36,.6) 100%)}
+.heroVidCap{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 18px;color:#fff;text-shadow:0 3px 24px rgba(0,0,0,.6)}
+.heroVidCap .k{font-size:clamp(.7rem,2vw,1rem);letter-spacing:.32em;text-transform:uppercase;opacity:0;animation:rise .9s .3s cubic-bezier(.2,.7,.2,1) forwards}
+.heroVidCap .t{font-size:clamp(1.6rem,6.2vw,3.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:8px 0;opacity:0;animation:rise .9s .9s cubic-bezier(.2,.7,.2,1) forwards}
+.heroVidCap .s{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:clamp(.85rem,2.6vw,1.4rem);font-weight:600}
+.heroVidCap .s span{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.heroVidCap .s span:nth-child(1){animation-delay:1.7s}.heroVidCap .s span:nth-child(2){animation-delay:2.3s}.heroVidCap .s span:nth-child(3){animation-delay:2.9s}
+@media(prefers-reduced-motion:reduce){.heroVidCap *{animation:none!important;opacity:1!important}}
+
 </style>
 </head>
 <body>
@@ -400,6 +412,8 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 
 <main id="top">
 <section class="hero" id="start"><div class="wrap">
+  <div class="heroVid"><video autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="elite-zahra-intro.mp4" type="video/mp4"></video>
+    <div class="heroVidCap"><div class="k">Welcome to</div><div class="t">Elite Zahra</div><div class="s"><span>Visas.</span><span>Jobs.</span><span>Home staff.</span></div></div></div>
   <h1>Visas, jobs and home staff in Qatar</h1>
   <p class="lead">One trusted partner in Qatar. Choose what you need and we reply on WhatsApp.</p>
   <h3 class="mt">I am looking for</h3>
