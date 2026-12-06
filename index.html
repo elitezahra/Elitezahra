@@ -282,7 +282,7 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 .heroVidCap .t{font-size:clamp(1.6rem,6.2vw,3.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:8px 0;opacity:0;animation:rise .9s .9s cubic-bezier(.2,.7,.2,1) forwards}
 .heroVidCap .s{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:clamp(.85rem,2.6vw,1.4rem);font-weight:600}
 .heroVidCap .s span{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
-.heroVidCap .s span:nth-child(1){animation-delay:1.7s}.heroVidCap .s span:nth-child(2){animation-delay:2.3s}.heroVidCap .s span:nth-child(3){animation-delay:2.9s}
+.heroVidCap .s span:nth-child(1){animation-delay:1.7s}.heroVidCap .s span:nth-child(2){animation-delay:2.3s}.heroVidCap .s span:nth-child(3){animation-delay:2.9s}.heroVidCap .s span:nth-child(4){animation-delay:3.5s}
 @media(prefers-reduced-motion:reduce){.heroVidCap *{animation:none!important;opacity:1!important}}
 
 </style>
@@ -382,8 +382,9 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
     el.setAttribute("data-s", n);
     if(n === 1) say("Welcome to Qatar", "Welcome to Elite Zahra");
     if(n === 2) say("We connect people and homes across Qatar");
-    if(n === 3) say("", "", ["Visa Assistance.","Job Opportunities."]);
-    if(n === 4) cap.innerHTML = "";
+    if(n === 3) say("", "", ["Visa Assistance", "Job Opportunities"]);
+    if(n === 4) say("", "", ["Housemaid / Nanny", "Temu Drivers & Riders"]);
+    if(n === 5) cap.innerHTML = "";
   }
   function close(){
     t.forEach(clearTimeout);
@@ -400,7 +401,8 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.setAttribute("data-run","1"); }); });
   t.push(setTimeout(function(){ scene(2); }, 3200));
   t.push(setTimeout(function(){ scene(3); }, 6400));
-  t.push(setTimeout(function(){ scene(4); }, 9800));
+  t.push(setTimeout(function(){ scene(4); }, 9000));
+  t.push(setTimeout(function(){ scene(5); }, 11800));
 })();
 </script>
 
@@ -413,7 +415,7 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 <main id="top">
 <section class="hero" id="start"><div class="wrap">
   <div class="heroVid"><video autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="elite-zahra-intro.mp4" type="video/mp4"></video>
-    <div class="heroVidCap"><div class="k">Welcome to</div><div class="t">Elite Zahra</div><div class="s"><span>Visa Assistance</span><span>Job Opportunities</span></div></div></div>
+    <div class="heroVidCap"><div class="k">Welcome to</div><div class="t">Elite Zahra</div><div class="s"><span>Visa Assistance</span><span>Job Opportunities</span><span>Housemaid / Nanny</span><span>Temu Drivers &amp; Riders</span></div></div></div>
   <h1>Visa Assistance &amp; Job Opportunities in Qatar</h1>
   <p class="lead">Your trusted connection for visa assistance and employment opportunities in Qatar. Choose a service to get started.</p>
   <h3 class="mt">I am looking for</h3>
