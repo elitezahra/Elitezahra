@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<title>Elite Zahra — Visas, jobs and home staff in Qatar</title>
-<meta name="description" content="Elite Zahra, your trusted partner in Qatar: visa services for Pakistan, Philippines, Bangladesh and Nepal, jobs, and housemaid, nanny and cleaning services.">
+<title>Elite Zahra — Visa Assistance &amp; Job Opportunities in Qatar</title>
+<meta name="description" content="Elite Zahra provides visa assistance and job opportunities in Qatar, including housemaid recruitment and Temu driver and rider opportunities.">
 <style>
 :root{
   --ink:#1d1d1f; --mute:#6e6e73; --blue:#0b2d6b; --blue-d:#071f4d; --orange:#ff7a00; --line:rgba(0,0,0,.08);
@@ -282,7 +282,12 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 .heroVidCap .t{font-size:clamp(1.6rem,6.2vw,3.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:8px 0;opacity:0;animation:rise .9s .9s cubic-bezier(.2,.7,.2,1) forwards}
 .heroVidCap .s{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:clamp(.85rem,2.6vw,1.4rem);font-weight:600}
 .heroVidCap .s span{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+ .heroVidCap .s{margin-top:4px;gap:4px 12px}
 .heroVidCap .s span:nth-child(1){animation-delay:1.7s}.heroVidCap .s span:nth-child(2){animation-delay:2.3s}.heroVidCap .s span:nth-child(3){animation-delay:2.9s}
+.service-popups{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:20px}
+.service-popups span{display:inline-flex;align-items:center;padding:9px 15px;border:1px solid rgba(255,255,255,.72);border-radius:999px;background:rgba(7,31,77,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:clamp(.68rem,1.7vw,.94rem);font-weight:650;letter-spacing:.01em;opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.service-popups span:nth-child(1){animation-delay:3.6s}.service-popups span:nth-child(2){animation-delay:4.2s}
+@media(max-width:620px){.service-popups{gap:7px;margin-top:14px}.service-popups span{padding:7px 11px}}
 @media(prefers-reduced-motion:reduce){.heroVidCap *{animation:none!important;opacity:1!important}}
 
 </style>
@@ -326,7 +331,7 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
   <div id="introCap" aria-live="polite"></div>
   <div id="introFinal"><div class="glass">
     <img src="logo-full.png" alt="Elite Zahra">
-    <p>Visas, jobs and home staff in Qatar.</p>
+    <p>Visa assistance and job opportunities in Qatar.</p>
     <button class="btn" id="introEnter" type="button">Enter site</button>
   </div></div>
 </div>
@@ -382,7 +387,7 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
     el.setAttribute("data-s", n);
     if(n === 1) say("Welcome to Qatar", "Welcome to Elite Zahra");
     if(n === 2) say("We connect people and homes across Qatar");
-    if(n === 3) say("", "", ["Visas.","Jobs.","Home staff."]);
+    if(n === 3) say("We provide", "Visa Assistance · Job Opportunities");
     if(n === 4) cap.innerHTML = "";
   }
   function close(){
@@ -407,20 +412,20 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <nav><div class="bar glass">
   <a class="brand" href="#start"><img src="logo-mark.png" alt="" width="44" height="20" style="height:26px;width:auto"><span>Elite Zahra</span></a>
-  <div class="links"><a href="#visas">Visas</a><a href="#jobs">Jobs</a><a href="#staff">Home staff</a><a href="#reviews">Reviews</a><a class="pill" id="waNav" href="#" target="_blank" rel="noopener"><svg class="waic" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200z"/></svg>WhatsApp</a></div>
+  <div class="links"><a href="#visas">Visas</a><a href="#jobs">Jobs</a><a href="#staff">Housemaid Recruitment</a><a href="#reviews">Reviews</a><a class="pill" id="waNav" href="#" target="_blank" rel="noopener"><svg class="waic" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200z"/></svg>WhatsApp</a></div>
 </div></nav>
 
 <main id="top">
 <section class="hero" id="start"><div class="wrap">
   <div class="heroVid"><video autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="elite-zahra-intro.mp4" type="video/mp4"></video>
-    <div class="heroVidCap"><div class="k">Welcome to</div><div class="t">Elite Zahra</div><div class="s"><span>Visas.</span><span>Jobs.</span><span>Home staff.</span></div></div></div>
-  <h1>Visas, jobs and home staff in Qatar</h1>
-  <p class="lead">One trusted partner in Qatar. Choose what you need and we reply on WhatsApp.</p>
+    <div class="heroVidCap"><div class="k">Welcome to</div><div class="t">Elite Zahra</div><div class="s"><span>We provide</span><span>Visa Assistance</span><span>Job Opportunities</span></div><div class="service-popups"><span>Housemaid Recruitment</span><span>Temu Drivers &amp; Riders</span></div></div></div>
+  <h1>Visa Assistance &amp; Job Opportunities in Qatar</h1>
+  <p class="lead">Your trusted partner for visa assistance, recruitment and job opportunities in Qatar. Choose a service and contact us on WhatsApp.</p>
   <h3 class="mt">I am looking for</h3>
   <div class="grid">
     <a class="glass opt" href="#visas"><span class="ic"><span class="tile" style="--a:#4da3ff;--b:#0a5fd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M9 16.5h6"/></svg></span></span><h3>Visa services</h3><p>Pakistan, Philippines, Bangladesh and Nepal.</p><span class="go">See visa options</span></a>
     <a class="glass opt" href="#jobs"><span class="ic"><span class="tile" style="--a:#ffb340;--b:#ff7a00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/></svg></span></span><h3>A job in Qatar</h3><p>Full-time housemaid, nanny and cleaner roles.</p><span class="go">See jobs</span></a>
-    <a class="glass opt" href="#staff"><span class="ic"><span class="tile" style="--a:#5ad1e0;--b:#0a8fa6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M10 21v-6h4v6"/></svg></span></span><h3>Home staff and cleaning</h3><p>Housemaids, nannies and cleaning for homes and offices.</p><span class="go">See services</span></a>
+    <a class="glass opt" href="#staff"><span class="ic"><span class="tile" style="--a:#5ad1e0;--b:#0a8fa6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M10 21v-6h4v6"/></svg></span></span><h3>Housemaid Recruitment</h3><p>Housemaid and nanny placement, plus residential and commercial cleaning services.</p><span class="go">See services</span></a>
   </div>
   <p style="margin-top:20px"><a class="btn ghost" href="#reviews">Client reviews</a></p>
 </div></section>
@@ -463,8 +468,8 @@ main>section:not(.hero){padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
 
 <section id="staff" hidden><div class="wrap">
   <a class="back glass" href="#start">‹ Back</a>
-  <h2>Home staff and cleaning</h2>
-  <p class="sub">Everything your home and family need, from professional cleaning to dedicated full-time home staff.</p>
+  <h2>Housemaid Recruitment &amp; Home Services</h2>
+  <p class="sub">Housemaid and nanny placement, together with professional cleaning services for homes and offices.</p>
   <div class="grid">
     <div class="glass card"><h3><span class="tile" style="--a:#5ad1e0;--b:#0a8fa6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M10 21v-6h4v6"/></svg></span> Residential cleaning</h3><p>Thorough home cleaning by trained professionals. Kitchens, bathrooms and bedrooms, done right.</p></div>
     <div class="glass card"><h3><span class="tile" style="--a:#3b5b92;--b:#14284b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/></svg></span> Commercial cleaning</h3><p>Office and commercial space cleaning, from small offices to large facilities.</p></div>
